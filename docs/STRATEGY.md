@@ -18,21 +18,21 @@ Repo: `CaLLMe-Champ` for now, renamed to `CaLLMe-Champ-<Product>` right after th
 | deadline − 15 min at the latest | SUBMIT | Arif |
 | [FILL] | Final jury pitch | Arif |
 
-## Proposed plan (from docs/research.md; the team decides, track may be assigned)
-- **Track:** Health & Well-being (backup: Sustainability). Privacy makes local a necessity, and Focoos has a pose model.
-- **Build:** Focoos `rtmo` pose on the laptop camera → events (rep counted, angle wrong) → a small language model coaches in plain words. Offline, CPU only.
-- **Tech:** Python · `focoos[onnx-cpu]` · a local SLM via LM Studio's local server (Uluhan's suggestion; Ollama as fallback) · Ultralytics YOLO as the vision fallback · links in docs/resources.md · a simple UI (`focoos gradio` / Streamlit, decide after a speed test).
-- **Proof:** Wi-Fi off on stage · FPS, response time, model size and RAM measured on our laptop · rep-count accuracy on ~10 recorded clips · failure cases shown · backup video.
+## What we know going in (the idea is picked by the team at kick-off)
+- **Track:** [FILL at kick-off]. Choose or assigned: not known yet.
+- **Idea:** open. No idea is chosen before the event.
+- **Tech options:** Python · Focoos (the sponsor's vision library) · a small local LLM via LM Studio's local server (Uluhan's suggestion; Ollama as fallback) · Ultralytics YOLO as a vision fallback · links in docs/resources.md.
+- **Proof the jury will want:** Wi-Fi off on stage · speed, model size and RAM measured on our laptop · a small test with a real number · failure cases shown · backup video.
 - **Jury:** technical (Focoos CTO, MALTO/DAUIN researchers) plus probably one product voice (Focoos CEO). Go deep on tech, with one clear "who pays" slide.
 
-## Who does what (proposed: confirm with Uluhan and Ayşe)
+## Who does what (confirm with Uluhan and Ayşe)
 | Part | Who |
 |---|---|
-| Vision: Focoos pose model, events, measuring FPS and accuracy | Uluhan [confirm] |
-| Language: local SLM, prompts, coaching text, offline setup | [FILL: Arif or Ayşe] |
+| Vision: the camera model, measuring speed and accuracy | Uluhan [confirm] |
+| Language: the small local LLM, prompts, offline setup | [FILL: Arif or Ayşe] |
 | App/UI + demo flow + backup video | [FILL] |
 | Pitch: facts sheet, script, deck, rehearsal | Arif (starts at research, not at the end) |
-| Ayşe's strengths | [ask her: ML, design, front end, health background?] |
+| Ayşe's strengths | [ask her: ML, design, front end?] |
 
 ## The one-line idea
 [FILL after the idea pick]
