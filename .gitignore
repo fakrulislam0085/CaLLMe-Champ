@@ -8,3 +8,6 @@ __pycache__/
 state/
 .DS_Store
 *.log
+
+# private: profiles real people (judges), stays out of the public repo
+docs/research.md

@@ -52,3 +52,6 @@ Team **Token Mafia**: Arif (Fakrul Islam), Uluhan Simsek, Ayşe Naz Karakuyu.
 6. Are there model limits (size, open weights only, Focoos models required or encouraged)? Are cloud APIs allowed at all?
 7. Are datasets or hardware (cameras, boards) provided?
 8. Must the code be public, and may we use code written before the event?
+9. Who is on the jury?
+10. Is the focoos library (or a Focoos Hub API key) expected or provided?
+11. What are the prizes?
