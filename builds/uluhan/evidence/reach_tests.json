@@ -94,7 +94,7 @@
   {
    "test": "no frame queue growth (latest-frame buffer)",
    "pass": true,
-   "detail": "single slot by construction; dropped_frames=0"
+   "detail": "single slot by construction; dropped_frames=1"
   },
   {
    "test": "VLM unavailable -> graceful fallback",
@@ -104,36 +104,36 @@
   {
    "test": "audio stream runs (real device)",
    "pass": true,
-   "detail": "{\"n\": 41, \"p50_ms\": 5.50308299716562, \"p95_ms\": 10.034457998699509, \"pulses\": 4, \"samplerate\": 48000, \"active\": true}"
+   "detail": "{\"n\": 41, \"p50_ms\": 4.833333994611166, \"p95_ms\": 9.797874998184852, \"pulses\": 4, \"samplerate\": 48000, \"active\": true}"
   }
  ],
  "engine_summary": {
   "det_ms": {
-   "n": 90,
-   "p50": 0.003083001502091065,
-   "p95": 15.281085296737729
+   "n": 86,
+   "p50": 0.00520850153407082,
+   "p95": 26.84942749874608
   },
   "hand_ms": {
-   "n": 93,
-   "p50": 0.001582993718329817,
-   "p95": 0.0036749988794326774
+   "n": 88,
+   "p50": 0.0018124992493540049,
+   "p95": 0.0037335517845349373
   },
   "e2e_ms": {
-   "n": 93,
-   "p50": 2.232124999864027,
-   "p95": 17.24837520014262
+   "n": 88,
+   "p50": 2.1810420003021136,
+   "p95": 33.72759789635891
   },
   "frame_ms": {
-   "n": 93,
-   "p50": 0.05120800051372498,
-   "p95": 15.38955879805144
+   "n": 88,
+   "p50": 0.2959375015052501,
+   "p95": 30.940112503230885
   },
   "counters": {
-   "frames": 93,
-   "det_calls": 92,
+   "frames": 88,
+   "det_calls": 88,
    "id_switches": 0,
    "loss_events": 2,
-   "dropped_frames": 0,
+   "dropped_frames": 1,
    "guidance_while_invalid": 0
   }
  }

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import html
 import json
 import os
 import time
@@ -68,10 +69,22 @@ document.addEventListener('keydown',e=>{const t=e.target;
  if(e.code==='Escape'){document.querySelector('#btn-pause')?.click();}
  if(e.key==='r'){document.querySelector('#btn-repeat')?.click();}});
 </script>"""
-    css = ".gradio-container{background:#000!important;color:#fff!important} button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #ffd400!important}"
+    css = """
+.gradio-container{background:#05070a!important;color:#fff!important;max-width:1280px!important}
+#banner{border-radius:18px;padding:18px 24px;font-size:2.2rem;font-weight:800;letter-spacing:.02em;line-height:1.2;border:4px solid #fff}
+#banner small{display:block;font-size:1.05rem;font-weight:500;opacity:.9;margin-top:6px}
+.st-IDLE{background:#1c2430;color:#fff}.st-ACQUIRING{background:#4a3b00;color:#ffe066;border-color:#ffe066!important}
+.st-AMBIGUOUS{background:#4a3b00;color:#ffe066;border-color:#ffe066!important}.st-PAUSED{background:#17304d;color:#9cd0ff;border-color:#9cd0ff!important}
+.st-GUIDING{background:#06351c;color:#6dffa3;border-color:#6dffa3!important}.st-ALIGNED{background:#0d5a2a;color:#fff;border-color:#fff!important}
+.st-OCCLUDED{background:#4d2a00;color:#ffb347;border-color:#ffb347!important}.st-LOST{background:#4d0b0b;color:#ff8a8a;border-color:#ff8a8a!important}
+button{font-size:1.15rem!important;min-height:52px!important;font-weight:700!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:4px solid #ffd400!important;outline-offset:2px}
+#footer-note{opacity:.8;font-size:.95rem}
+"""
     with gr.Blocks(title="REACH") as demo:
         gr.Markdown("# REACH — the audio cursor for the physical world\nRuns fully on this computer. "
                     "Space = start/resume, Esc = pause, R = repeat status. Projected alignment only — not verified contact.")
+        banner = gr.HTML(elem_id="banner")
         with gr.Row():
             with gr.Column(scale=3):
                 img = gr.Image(label="Camera (judge view)", interactive=False, format="jpeg")
@@ -93,7 +106,7 @@ document.addEventListener('keydown',e=>{const t=e.target;
                 msg = gr.Textbox(label="Messages", interactive=False)
         with gr.Accordion("Developer diagnostics", open=False):
             diag = gr.JSON(label="Measured telemetry (live)")
-        local = gr.Markdown("Local execution: YOLO11n + MediaPipe + audio on-device; network only used for optional local LM Studio at 127.0.0.1.")
+        local = gr.Markdown(elem_id="footer-note", value="Local execution: YOLO11n + MediaPipe + audio on-device; network only used for optional local LM Studio at 127.0.0.1.")
 
         def select(c):
             engine.select_target(c); return f"Looking for {c}…"
@@ -132,10 +145,19 @@ document.addEventListener('keydown',e=>{const t=e.target;
             s = engine.summary()
             d = {"state": engine.state, "hand_impl": engine.hand.name, "imgsz": engine.cfg.imgsz,
                  "rss_mb_process": round(proc.memory_info().rss / 1e6), "audio": audio.stats(), **s}
-            return (None if f is None else cv2.cvtColor(f, cv2.COLOR_BGR2RGB)), engine.status_text(), d
+            st = engine.state
+            big = {"IDLE": "Select a target", "ACQUIRING": "Looking for target…", "AMBIGUOUS": "Several matches — choose one",
+                   "PAUSED": "Ready — press Start", "GUIDING": (engine.g.direction.upper() if engine.g.valid else "GUIDING"),
+                   "ALIGNED": "ALIGNED (projected)", "OCCLUDED": "Target hidden — last known only",
+                   "LOST": "TRACKING LOST — guidance stopped"}.get(st, st)
+            sub = html.escape(engine.reason)
+            bn = (f'<div class="st-{st}" role="status" aria-live="polite" style="border-radius:14px;padding:10px 14px;'
+                  f'font-size:2.4rem;font-weight:800;line-height:1.15">{html.escape(big)}'
+                  f'<div style="font-size:1.1rem;font-weight:500;margin-top:6px;opacity:.95">{sub}</div></div>')
+            return (None if f is None else cv2.cvtColor(f, cv2.COLOR_BGR2RGB)), engine.status_text(), d, bn
 
         t = gr.Timer(0.1)
-        t.tick(tick, None, [img, status, diag])
+        t.tick(tick, None, [img, status, diag, banner])
     demo._reach_head, demo._reach_css = head, css
     return demo
 

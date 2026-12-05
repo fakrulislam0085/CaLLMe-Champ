@@ -212,6 +212,8 @@ class Engine:
         self.miss_t = None
         self.direction = "none"
         self.g = Guidance()
+        from concurrent.futures import ThreadPoolExecutor
+        self._pool = ThreadPoolExecutor(max_workers=1)
         self.want_acquire = False
         self.seen = []
         self.last_acq = 0.0
@@ -293,8 +295,16 @@ class Engine:
     def shutdown(self):
         self.running = False
         time.sleep(0.1)
+        self._pool.shutdown(wait=False)
         self._audio_off()
         self.cam.stop()
+
+    def _timed_detect(self, frame, cls):
+        td = time.perf_counter()
+        d = self.det.detect(frame, classes={cls})
+        self.stats["det_ms"].append((time.perf_counter() - td) * 1000)
+        self.counters["det_calls"] += 1
+        return d
 
     def _acquire(self, frame):
         alld = self.det.detect(frame)
@@ -343,9 +353,21 @@ class Engine:
             last_seq = seq
             t0 = time.perf_counter()
             H, W = frame.shape[:2]
+            # Detector and hand landmarker run concurrently (both release the GIL in native code).
+            with self.lock:
+                st0, cls0, has_box = self.state, self.target_cls, self.box is not None
+            fut = None
+            if st0 in (GUIDING, OCCLUDED, ALIGNED, LOST) and cls0 and has_box and n % cfg.det_every == 0:
+                fut = self._pool.submit(self._timed_detect, frame, cls0)
             th = time.perf_counter()
             tip = self.hand.fingertip(frame)
             self.stats["hand_ms"].append((time.perf_counter() - th) * 1000)
+            dets_now = None
+            if fut is not None:
+                try:
+                    dets_now = fut.result(timeout=2.0)   # always joined before anything else touches the model
+                except Exception:
+                    dets_now = None
             with self.lock:
                 st = self.state
                 want_acq = self.want_acquire
@@ -355,15 +377,13 @@ class Engine:
                 self.want_acquire = False
                 self._acquire(frame)
             elif st in (GUIDING, OCCLUDED, ALIGNED, LOST) and self.target_cls and self.box is not None:
-                if n % cfg.det_every == 0:
-                    td = time.perf_counter()
-                    cached_dets = self.det.detect(frame, classes={self.target_cls})
-                    self.stats["det_ms"].append((time.perf_counter() - td) * 1000)
-                    self.counters["det_calls"] += 1
-                    fresh = True
+                if dets_now is not None and cls0 == self.target_cls:
+                    self._step(frame, ts, tip, dets_now, W, H)
+                elif fut is None and n % cfg.det_every == 0:   # state changed mid-iteration: detect synchronously
+                    d = self._timed_detect(frame, self.target_cls)
+                    self._step(frame, ts, tip, d, W, H)
                 else:
-                    fresh = False
-                self._step(frame, ts, tip, cached_dets if fresh else None, W, H)
+                    self._step(frame, ts, tip, None, W, H)
             n += 1
             self.counters["frames"] += 1
             self.stats["frame_ms"].append((time.perf_counter() - t0) * 1000)
