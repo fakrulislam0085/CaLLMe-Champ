@@ -39,7 +39,7 @@ RHYTHM_CSS = """
 """
 
 C = {"hand": "#0072B2", "cup": "#E69F00", "lost": "#D55E00", "reminder": "#CC79A7", "grey": "#6b7280", "ok": "#009E73"}
-W, H, PAD_L, PAD_R = 1000, 200, 110, 20
+W, H, PAD_L, PAD_R = 1000, 215, 175, 24
 LANES = {"hand": 40, "cup": 80, "track": 120, "cfg": 160}      # y centres
 
 
@@ -48,7 +48,20 @@ def _x(t: float, now: float, window_s: float = WINDOW_S) -> float:
     return PAD_L + max(0.0, min(1.0, frac)) * (W - PAD_L - PAD_R)
 
 
+_LANE_OF = {"gesture": "hand", "cup": "cup", "short_interval": "hand", "reminder": "cfg", "discarded": "track",
+            "pause": "cfg", "resume": "cfg", "recovered": "track"}
+
+
 def _mark(kind: str, x: float, label: str) -> str:
+    """Draw one marker, enlarged 1.4x about its own lane position so it stays readable on a projector."""
+    inner = _mark_raw(kind, x, label)
+    if not inner:
+        return ""
+    ly = LANES[_LANE_OF.get(kind, "hand")]
+    return f'<g transform="translate({x:.1f} {ly}) scale(1.4) translate({-x:.1f} {-ly})">{inner}</g>'
+
+
+def _mark_raw(kind: str, x: float, label: str) -> str:
     t = f"<title>{e(label)}</title>"
     if kind == "gesture":      # filled circle on the hand lane
         return f'<g>{t}<circle cx="{x:.1f}" cy="{LANES["hand"]}" r="9" fill="{C["hand"]}" stroke="#fff" stroke-width="2"/></g>'
@@ -85,12 +98,12 @@ def timeline_svg(events: list[dict], now: float, window_s: float = WINDOW_S) -> 
     for lane, label in (("hand", "Hand to mouth"), ("cup", "Cup to mouth"), ("track", "Tracking"), ("cfg", "Configured")):
         y = LANES[lane]
         out.append(f'<line x1="{PAD_L}" y1="{y}" x2="{W - PAD_R}" y2="{y}" stroke="#d1d5db" stroke-width="1"/>'
-                   f'<text x="6" y="{y + 5}" font-size="15" fill="#111827" font-family="system-ui,sans-serif">{label}</text>')
+                   f'<text x="8" y="{y + 7}" font-size="22" font-weight="700" fill="#12292f" font-family="system-ui,sans-serif">{label}</text>')
     step = max(5, int(window_s // 4))
     for k in range(0, int(window_s) + 1, step):      # time axis: seconds ago
         x = _x(now - k, now, window_s)
-        out.append(f'<line x1="{x:.1f}" y1="22" x2="{x:.1f}" y2="{H - 22}" stroke="#e5e7eb"/>'
-                   f'<text x="{x:.1f}" y="{H - 6}" font-size="13" text-anchor="middle" fill="#374151" font-family="system-ui,sans-serif">'
+        out.append(f'<line x1="{x:.1f}" y1="20" x2="{x:.1f}" y2="{H - 30}" stroke="#e5e7eb"/>'
+                   f'<text x="{x:.1f}" y="{H - 8}" font-size="18" text-anchor="middle" fill="#3f545b" font-family="system-ui,sans-serif">'
                    f'{"now" if k == 0 else f"-{k}s"}</text>')
     # tracking-interruption spans
     start = None

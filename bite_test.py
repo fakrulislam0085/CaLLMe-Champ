@@ -30,7 +30,8 @@ def selftest():
     import unittest
     suite = unittest.defaultTestLoader.loadTestsFromNames(["safeplate.tests.test_pacing", "safeplate.tests.test_vision",
                                                            "safeplate.tests.test_render",
-                                                           "safeplate.tests.test_rhythm", "safeplate.tests.test_speech_gate"])
+                                                           "safeplate.tests.test_rhythm", "safeplate.tests.test_speech_gate",
+                                                           "safeplate.tests.test_theme"])
     res = unittest.TextTestRunner(verbosity=0).run(suite)
     if not res.wasSuccessful():
         sys.exit(1)
@@ -55,7 +56,7 @@ import gradio as gr  # noqa: E402
 
 import plate  # noqa: E402
 import speak  # noqa: E402  (offline voice)
-from safeplate import render, rhythm, replay  # noqa: E402
+from safeplate import render, replay, rhythm, theme  # noqa: E402
 from safeplate.speech_gate import SpeechGate  # noqa: E402
 from safeplate.pacing import Meal, PacingConfig  # noqa: E402
 from safeplate.vision import FrameState, Perception, PerceptionUnavailable  # noqa: E402
@@ -248,7 +249,7 @@ def check_plate(path):
 def theme_kwargs():
     t = gr.themes.Soft(primary_hue="blue", radius_size="lg",
                        font=["system-ui", "Segoe UI", "sans-serif"], font_mono=["ui-monospace", "Consolas", "monospace"])
-    return {"theme": t, "css": render.CSS + rhythm.RHYTHM_CSS, "js": FIT_JS}
+    return {"theme": t, "css": render.CSS + rhythm.RHYTHM_CSS + theme.THEME_CSS, "js": FIT_JS}
 
 
 # Light theme, and scale the whole page to big screens and projectors (same fix as Arif's LabelGuard).
@@ -272,20 +273,20 @@ _BLOCKS_TAKES_THEME = "theme" in inspect.signature(gr.Blocks.__init__).parameter
 with gr.Blocks(title="SafePlate", analytics_enabled=False, delete_cache=(120, 900),
                **(_KW if _BLOCKS_TAKES_THEME else {})) as demo:
     sess_state = gr.State(None)
-    gr.Markdown("# SafePlate\n**An experimental meal-observation and pacing-support aid for people with swallowing "
-                "difficulties and their carers.** It runs on this computer; the camera image is not sent anywhere or saved.")
-    gr.HTML('<div class="sp-banner sp-muted">SafePlate cannot see swallowing, cannot tell whether food was eaten, and does not '
-            "judge whether food is suitable. Counts are camera-based estimates. It does not replace your care plan or clinician.</div>")
-    with gr.Row():
-        speak_box = gr.Checkbox(value=True, label="Speak configured reminders and tracking status (offline voice)")
-        confirm_box = gr.Checkbox(value=False, label="Also speak a short confirmation for each estimated gesture")
+    gr.HTML(theme.hero_html())
+    gr.HTML(theme.note_html())
+    with gr.Row(equal_height=True):
+        text_size = gr.Radio(["Normal", "Large", "Extra large"], value="Normal", label="Text size", scale=2)
+        speak_box = gr.Checkbox(value=True, label="Speak configured reminders and tracking status (offline voice)", scale=3)
+        confirm_box = gr.Checkbox(value=False, label="Also speak a short confirmation for each estimated gesture", scale=3)
+    text_size.change(None, text_size, None, js=theme.TEXT_SIZE_JS)
     with gr.Tab("1 · Before the meal"):
         with gr.Row(equal_height=True):
             with gr.Column():
                 photo = gr.Image(sources=["webcam", "upload"], type="filepath", height=320, label="Photo of the plate")
                 check_btn = gr.Button("Look at my plate", variant="primary")
-            plate_card = gr.HTML('<div class="sp-banner sp-muted">The model\'s observations will appear here, '
-                                 "to be reviewed against your care plan.</div>")
+            plate_card = gr.HTML('<div class="sp-banner sp-muted">Plate check<small>The model\'s observations will appear here, '
+                                 "to be reviewed against your care plan.</small></div>")
         check_btn.click(check_plate, photo, plate_card)
         speak_box.change(set_speak, speak_box, None)
         confirm_box.change(set_confirm, confirm_box, None)
