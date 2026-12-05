@@ -1,0 +1,17 @@
+scenario,truth_hand,truth_cup,old_hand,old_cup,new_hand,new_cup,new_discarded,old_correct,new_correct
+normal_bites_x3,3,0,3,0,3,0,{},True,True
+cup_sips_x2,0,2,0,2,0,2,{},True,True
+repeated_fast_x3,3,0,3,0,3,0,{},True,True
+brief_hand_to_face_1frame,0,0,1,0,0,0,"{""too_brief"": 1}",False,True
+resting_chin_8s,0,0,0,0,0,0,"{""too_long"": 1}",True,True
+hand_disappears_mid_gesture,0,0,1,0,0,0,"{""tracking_lost"": 1}",False,True
+camera_obstruction_5s,0,0,1,0,0,0,"{""tracking_lost"": 1}",False,True
+face_hidden_mid_gesture,0,0,1,0,0,0,"{""tracking_lost"": 1}",False,True
+multiple_people_during_gesture,0,0,1,0,0,0,"{""multiple_people"": 1}",False,True
+camera_gap_during_gesture,0,0,0,0,0,0,"{""camera_gap"": 1}",True,True
+camera_recovery_then_real_bite,1,0,2,0,1,0,{},False,True
+cup_left_at_face_30s,0,0,0,0,0,0,"{""too_long"": 1}",True,True
+cup_at_face_at_start_then_real_sip,0,1,0,1,0,1,{},True,True
+flicker_inside_one_bite,1,0,1,0,1,0,{},True,True
+low_fps_4fps_real_bite,1,0,1,0,1,0,{},True,True
+real_fast_bite_seen_in_1_frame_at_4fps,1,0,1,0,0,0,"{""too_brief"": 1}",True,False

@@ -1,0 +1,226 @@
+{
+ "kind": "SCRIPTED SIMULATION of the decision logic (no camera, no detector, no real eating)",
+ "baseline": "Meal class from team commit 79c95ef",
+ "scenarios": 16,
+ "scenarios_correct": {
+  "old": 10,
+  "new": 15
+ },
+ "gesture_level": {
+  "old": {
+   "TP": 13,
+   "FP": 6,
+   "FN": 0,
+   "precision": 0.684,
+   "recall": 1.0
+  },
+  "new": {
+   "TP": 12,
+   "FP": 0,
+   "FN": 1,
+   "precision": 1.0,
+   "recall": 0.923
+  }
+ },
+ "caveats": [
+  "Scenarios were written by the same people who wrote the fix, so they show the fixes work as designed, not that real-world accuracy is high.",
+  "The multi-person baseline case assumes the old code keeps following the nearest person (it never reports ambiguity).",
+  "Real detector accuracy on real meals is NOT measured here."
+ ],
+ "rows": [
+  {
+   "scenario": "normal_bites_x3",
+   "truth_hand": 3,
+   "truth_cup": 0,
+   "old_hand": 3,
+   "old_cup": 0,
+   "new_hand": 3,
+   "new_cup": 0,
+   "new_discarded": "{}",
+   "old_correct": true,
+   "new_correct": true
+  },
+  {
+   "scenario": "cup_sips_x2",
+   "truth_hand": 0,
+   "truth_cup": 2,
+   "old_hand": 0,
+   "old_cup": 2,
+   "new_hand": 0,
+   "new_cup": 2,
+   "new_discarded": "{}",
+   "old_correct": true,
+   "new_correct": true
+  },
+  {
+   "scenario": "repeated_fast_x3",
+   "truth_hand": 3,
+   "truth_cup": 0,
+   "old_hand": 3,
+   "old_cup": 0,
+   "new_hand": 3,
+   "new_cup": 0,
+   "new_discarded": "{}",
+   "old_correct": true,
+   "new_correct": true
+  },
+  {
+   "scenario": "brief_hand_to_face_1frame",
+   "truth_hand": 0,
+   "truth_cup": 0,
+   "old_hand": 1,
+   "old_cup": 0,
+   "new_hand": 0,
+   "new_cup": 0,
+   "new_discarded": "{\"too_brief\": 1}",
+   "old_correct": false,
+   "new_correct": true
+  },
+  {
+   "scenario": "resting_chin_8s",
+   "truth_hand": 0,
+   "truth_cup": 0,
+   "old_hand": 0,
+   "old_cup": 0,
+   "new_hand": 0,
+   "new_cup": 0,
+   "new_discarded": "{\"too_long\": 1}",
+   "old_correct": true,
+   "new_correct": true
+  },
+  {
+   "scenario": "hand_disappears_mid_gesture",
+   "truth_hand": 0,
+   "truth_cup": 0,
+   "old_hand": 1,
+   "old_cup": 0,
+   "new_hand": 0,
+   "new_cup": 0,
+   "new_discarded": "{\"tracking_lost\": 1}",
+   "old_correct": false,
+   "new_correct": true
+  },
+  {
+   "scenario": "camera_obstruction_5s",
+   "truth_hand": 0,
+   "truth_cup": 0,
+   "old_hand": 1,
+   "old_cup": 0,
+   "new_hand": 0,
+   "new_cup": 0,
+   "new_discarded": "{\"tracking_lost\": 1}",
+   "old_correct": false,
+   "new_correct": true
+  },
+  {
+   "scenario": "face_hidden_mid_gesture",
+   "truth_hand": 0,
+   "truth_cup": 0,
+   "old_hand": 1,
+   "old_cup": 0,
+   "new_hand": 0,
+   "new_cup": 0,
+   "new_discarded": "{\"tracking_lost\": 1}",
+   "old_correct": false,
+   "new_correct": true
+  },
+  {
+   "scenario": "multiple_people_during_gesture",
+   "truth_hand": 0,
+   "truth_cup": 0,
+   "old_hand": 1,
+   "old_cup": 0,
+   "new_hand": 0,
+   "new_cup": 0,
+   "new_discarded": "{\"multiple_people\": 1}",
+   "old_correct": false,
+   "new_correct": true
+  },
+  {
+   "scenario": "camera_gap_during_gesture",
+   "truth_hand": 0,
+   "truth_cup": 0,
+   "old_hand": 0,
+   "old_cup": 0,
+   "new_hand": 0,
+   "new_cup": 0,
+   "new_discarded": "{\"camera_gap\": 1}",
+   "old_correct": true,
+   "new_correct": true
+  },
+  {
+   "scenario": "camera_recovery_then_real_bite",
+   "truth_hand": 1,
+   "truth_cup": 0,
+   "old_hand": 2,
+   "old_cup": 0,
+   "new_hand": 1,
+   "new_cup": 0,
+   "new_discarded": "{}",
+   "old_correct": false,
+   "new_correct": true
+  },
+  {
+   "scenario": "cup_left_at_face_30s",
+   "truth_hand": 0,
+   "truth_cup": 0,
+   "old_hand": 0,
+   "old_cup": 0,
+   "new_hand": 0,
+   "new_cup": 0,
+   "new_discarded": "{\"too_long\": 1}",
+   "old_correct": true,
+   "new_correct": true
+  },
+  {
+   "scenario": "cup_at_face_at_start_then_real_sip",
+   "truth_hand": 0,
+   "truth_cup": 1,
+   "old_hand": 0,
+   "old_cup": 1,
+   "new_hand": 0,
+   "new_cup": 1,
+   "new_discarded": "{}",
+   "old_correct": true,
+   "new_correct": true
+  },
+  {
+   "scenario": "flicker_inside_one_bite",
+   "truth_hand": 1,
+   "truth_cup": 0,
+   "old_hand": 1,
+   "old_cup": 0,
+   "new_hand": 1,
+   "new_cup": 0,
+   "new_discarded": "{}",
+   "old_correct": true,
+   "new_correct": true
+  },
+  {
+   "scenario": "low_fps_4fps_real_bite",
+   "truth_hand": 1,
+   "truth_cup": 0,
+   "old_hand": 1,
+   "old_cup": 0,
+   "new_hand": 1,
+   "new_cup": 0,
+   "new_discarded": "{}",
+   "old_correct": true,
+   "new_correct": true
+  },
+  {
+   "scenario": "real_fast_bite_seen_in_1_frame_at_4fps",
+   "truth_hand": 1,
+   "truth_cup": 0,
+   "old_hand": 1,
+   "old_cup": 0,
+   "new_hand": 0,
+   "new_cup": 0,
+   "new_discarded": "{\"too_brief\": 1}",
+   "old_correct": true,
+   "new_correct": false
+  }
+ ],
+ "generated": "2026-12-05 13:49:48",
+ "python": "3.13.3"
+}
