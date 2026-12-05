@@ -1,0 +1,232 @@
+{
+  "summary": {
+    "label": "Arif's laptop (Intel Core Ultra 7, 16 GB, iGPU), LM Studio qwen3-vl-4b-instruct, contended if the app was in use (Arif's LabelGuard app on 7860 was running)",
+    "backend": "lmstudio",
+    "model": "qwen3-vl-4b-instruct",
+    "max_side": 896,
+    "runs": 3,
+    "photos": [
+      "food-biryani.jpg",
+      "pasta-pollo.jpg",
+      "food-curry..jpg"
+    ],
+    "calls": 9,
+    "errors": 0,
+    "seconds_median": 3.43,
+    "seconds_p90": 4.64,
+    "prompt_tokens_median": 783,
+    "completion_tokens_median": 83,
+    "peak_model_server_rss_mb": 2049,
+    "measured_at": "2026-12-05 13:32",
+    "how": "plate.read_plate per photo, wall-clock seconds incl. image encoding and HTTP; tokens from the server's usage fields; RSS = psutil sum over model-server processes, 0.5 s sampling."
+  },
+  "calls": [
+    {
+      "photo": "food-biryani.jpg",
+      "run": 1,
+      "seconds": 4.17,
+      "prompt_tokens": 783,
+      "completion_tokens": 83,
+      "image_size": [
+        896,
+        672
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "rice",
+          "AVOID"
+        ],
+        [
+          "fried onions",
+          "CHECK"
+        ]
+      ]
+    },
+    {
+      "photo": "pasta-pollo.jpg",
+      "run": 1,
+      "seconds": 4.79,
+      "prompt_tokens": 755,
+      "completion_tokens": 122,
+      "image_size": [
+        633,
+        896
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "penne pasta",
+          "OK"
+        ],
+        [
+          "chicken pieces",
+          "CHECK"
+        ],
+        [
+          "red bell pepper slices",
+          "OK"
+        ]
+      ]
+    },
+    {
+      "photo": "food-curry..jpg",
+      "run": 1,
+      "seconds": 3.37,
+      "prompt_tokens": 783,
+      "completion_tokens": 47,
+      "image_size": [
+        672,
+        896
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "chicken pieces",
+          "OK"
+        ]
+      ]
+    },
+    {
+      "photo": "food-biryani.jpg",
+      "run": 2,
+      "seconds": 3.43,
+      "prompt_tokens": 783,
+      "completion_tokens": 83,
+      "image_size": [
+        896,
+        672
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "rice",
+          "AVOID"
+        ],
+        [
+          "fried onions",
+          "CHECK"
+        ]
+      ]
+    },
+    {
+      "photo": "pasta-pollo.jpg",
+      "run": 2,
+      "seconds": 4.48,
+      "prompt_tokens": 755,
+      "completion_tokens": 122,
+      "image_size": [
+        633,
+        896
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "penne pasta",
+          "OK"
+        ],
+        [
+          "chicken pieces",
+          "CHECK"
+        ],
+        [
+          "red bell pepper slices",
+          "OK"
+        ]
+      ]
+    },
+    {
+      "photo": "food-curry..jpg",
+      "run": 2,
+      "seconds": 2.1,
+      "prompt_tokens": 783,
+      "completion_tokens": 47,
+      "image_size": [
+        672,
+        896
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "chicken pieces",
+          "OK"
+        ]
+      ]
+    },
+    {
+      "photo": "food-biryani.jpg",
+      "run": 3,
+      "seconds": 3.34,
+      "prompt_tokens": 783,
+      "completion_tokens": 83,
+      "image_size": [
+        896,
+        672
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "rice",
+          "AVOID"
+        ],
+        [
+          "fried onions",
+          "CHECK"
+        ]
+      ]
+    },
+    {
+      "photo": "pasta-pollo.jpg",
+      "run": 3,
+      "seconds": 4.64,
+      "prompt_tokens": 755,
+      "completion_tokens": 122,
+      "image_size": [
+        633,
+        896
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "penne pasta",
+          "OK"
+        ],
+        [
+          "chicken pieces",
+          "CHECK"
+        ],
+        [
+          "red bell pepper slices",
+          "OK"
+        ]
+      ]
+    },
+    {
+      "photo": "food-curry..jpg",
+      "run": 3,
+      "seconds": 2.08,
+      "prompt_tokens": 783,
+      "completion_tokens": 47,
+      "image_size": [
+        672,
+        896
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "chicken pieces",
+          "OK"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "summary": {
+    "label": "Arif's laptop (Intel Core Ultra 7, 16 GB, iGPU), LM Studio qwen3-vl-4b-instruct, contended if the app was in use (Arif's LabelGuard app on 7860 was running)",
+    "backend": "lmstudio",
+    "model": "qwen3-vl-4b-instruct",
+    "max_side": 448,
+    "runs": 3,
+    "photos": [
+      "food-biryani.jpg",
+      "pasta-pollo.jpg",
+      "food-curry..jpg"
+    ],
+    "calls": 9,
+    "errors": 0,
+    "seconds_median": 2.22,
+    "seconds_p90": 3.06,
+    "prompt_tokens_median": 335,
+    "completion_tokens_median": 47,
+    "peak_model_server_rss_mb": 1493,
+    "measured_at": "2026-12-05 13:33",
+    "how": "plate.read_plate per photo, wall-clock seconds incl. image encoding and HTTP; tokens from the server's usage fields; RSS = psutil sum over model-server processes, 0.5 s sampling."
+  },
+  "calls": [
+    {
+      "photo": "food-biryani.jpg",
+      "run": 1,
+      "seconds": 2.22,
+      "prompt_tokens": 335,
+      "completion_tokens": 45,
+      "image_size": [
+        448,
+        336
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "rice",
+          "AVOID"
+        ]
+      ]
+    },
+    {
+      "photo": "pasta-pollo.jpg",
+      "run": 1,
+      "seconds": 3.35,
+      "prompt_tokens": 335,
+      "completion_tokens": 84,
+      "image_size": [
+        316,
+        448
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "penne pasta",
+          "OK"
+        ],
+        [
+          "chicken pieces",
+          "CHECK"
+        ]
+      ]
+    },
+    {
+      "photo": "food-curry..jpg",
+      "run": 1,
+      "seconds": 2.22,
+      "prompt_tokens": 335,
+      "completion_tokens": 47,
+      "image_size": [
+        336,
+        448
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "chicken pieces",
+          "OK"
+        ]
+      ]
+    },
+    {
+      "photo": "food-biryani.jpg",
+      "run": 2,
+      "seconds": 1.77,
+      "prompt_tokens": 335,
+      "completion_tokens": 45,
+      "image_size": [
+        448,
+        336
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "rice",
+          "AVOID"
+        ]
+      ]
+    },
+    {
+      "photo": "pasta-pollo.jpg",
+      "run": 2,
+      "seconds": 2.92,
+      "prompt_tokens": 335,
+      "completion_tokens": 84,
+      "image_size": [
+        316,
+        448
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "penne pasta",
+          "OK"
+        ],
+        [
+          "chicken pieces",
+          "CHECK"
+        ]
+      ]
+    },
+    {
+      "photo": "food-curry..jpg",
+      "run": 2,
+      "seconds": 1.88,
+      "prompt_tokens": 335,
+      "completion_tokens": 47,
+      "image_size": [
+        336,
+        448
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "chicken pieces",
+          "OK"
+        ]
+      ]
+    },
+    {
+      "photo": "food-biryani.jpg",
+      "run": 3,
+      "seconds": 1.77,
+      "prompt_tokens": 335,
+      "completion_tokens": 45,
+      "image_size": [
+        448,
+        336
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "rice",
+          "AVOID"
+        ]
+      ]
+    },
+    {
+      "photo": "pasta-pollo.jpg",
+      "run": 3,
+      "seconds": 3.06,
+      "prompt_tokens": 335,
+      "completion_tokens": 84,
+      "image_size": [
+        316,
+        448
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "penne pasta",
+          "OK"
+        ],
+        [
+          "chicken pieces",
+          "CHECK"
+        ]
+      ]
+    },
+    {
+      "photo": "food-curry..jpg",
+      "run": 3,
+      "seconds": 1.93,
+      "prompt_tokens": 335,
+      "completion_tokens": 47,
+      "image_size": [
+        336,
+        448
+      ],
+      "error": null,
+      "load_seconds": null,
+      "verdicts": [
+        [
+          "chicken pieces",
+          "OK"
+        ]
+      ]
+    }
+  ]
+}

@@ -40,15 +40,23 @@ Official times: coding 11:30–15:30, slides due 15:30, mentor rounds 12:00 and 
 
 **What we already have measured on Arif's laptop** (`prep/RESULTS.md`): YOLO11n on GPU 101 FPS vs CPU 15 FPS; Qwen 2.5 3B 0.46 s per answer vs Qwen3 4B 0.56 s; localhost → 127.0.0.1 fix took a summary from ~2.7 s to ~0.5 s. Same style of baseline-vs-ours today.
 
-## The track and idea
-- **Track:** [FILL at 11:55]
-- **Idea (one line):** [FILL at 11:55]
-- **Who benefits / the moment it helps:** [FILL]
-- **Why local:** [FILL]
-- **Baseline we measure against:** [FILL, e.g. the same task on the CPU / a bigger model / no small-model filter]
-- **Edge case we show:** [FILL]
+## The track and idea (decided 13:20)
+- **Track:** Health & Well-being.
+- **Build:** **SafePlate** (Ayşe's solo build, chosen by the team after the red team compare; report: `docs/red-team/compare-2026-12-05.md`). The one presented build from now on is **`builds/safeplate/`**: Ayşe's SafePlate plus grafts. Solo folders stay as they are.
+- **Idea (one line):** a local pacing coach for people with swallowing difficulty (dysphagia): checks the plate before the meal against the therapist's list, then counts bites and sips live and reminds "slow down, swallow first" / "time for a sip".
+- **Who benefits / the moment:** the person eating at home, often alone, and their carer and speech and language therapist; every meal, when the therapist is not there.
+- **Why local:** a camera watching a vulnerable person eat (privacy); "slow down" must come before the next bite (latency); 20–40 min of video three times a day (cost, Wi-Fi).
+- **Baseline we measure against:** plate check with Gemma 3 4B on CPU (Ayşe's laptop, 53–64 s) vs Qwen3-VL-4B in LM Studio with a downscaled image (being measured); live loop with the detector on every frame vs 1 frame in 3 at 320 px.
+- **Edge case we show:** an unknown or liquid texture gives "Ask first", never OK; a model failure gives "can't check, retake", never a crash or a guess.
 
-Options proposed (11:40, see the chat and `docs/ideas.md`): "Show your working" tutor (Learning, VLM reads handwritten steps, code finds the first wrong step, SLM asks a guiding question) · Empty-room energy watch (Sustainability) · Posture/rehab coach + VLM (Health).
+### Grafts into builds/safeplate (credit by name)
+| From | What | Status |
+|---|---|---|
+| Arif (LabelGuard) | Never crash on a model problem; second vision backend (Qwen3-VL-4B, image downscale, token counts); offline spoken reminders; measurement script | being added |
+| Uluhan (REACH) | Offline proof (0 outside network attempts, evidence file); "abstain, never guess" when the detector is unsure; DEMO.md method (every spoken number traced to a file, a "do not say" list) | being added |
+| Ayşe (SafePlate) | The base: plate check, live bite/sip pacing, therapist rules as code, her measurements | base |
+
+Fix list for the builders: `docs/safeplate-fixes.md`.
 
 ## Who does what (confirm with Uluhan and Ayşe at 11:55)
 | Part | Who |
