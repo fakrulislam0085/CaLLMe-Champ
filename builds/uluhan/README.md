@@ -9,7 +9,7 @@ guides the hand. Projected alignment only — no 3D distance, no contact verific
 cd builds/uluhan
 .venv/bin/python app.py --source 0 --imgsz 320              # live camera (needs camera permission for the launching app)
 .venv/bin/python app.py --source evidence/fixture_bus.mp4   # file fixture (no hand => LOST)
-.venv/bin/python test_reach.py       # 24 scenario tests (real YOLO, scripted fingertip) + 640/320 detector bench -> evidence/
+.venv/bin/python test_reach.py       # 29 scenario tests (real YOLO, scripted fingertip) + 640/320 detector bench -> evidence/
 .venv/bin/python test_vlm.py         # 23 connector/phrase tests (MOCK server + synthetic crops) -> evidence/vlm_logic_tests.json
 .venv/bin/python bench_pipeline.py 20  # full-engine baseline vs optimized -> evidence/reach_pipeline_bench.json
 .venv/bin/python offline_guard.py test_reach.py   # same, with all non-loopback network blocked + logged
@@ -45,3 +45,9 @@ colour crops and on real YOLO candidates from a fixture; not on real mugs.
 | `vlm_logic_tests.json` | connector tests against a MOCK server (logic only) |
 | `offline_guard_*.json` | software-level offline check (Python sockets blocked); not a Wi-Fi-off run |
 | `live_125036.json`, `live_125309.json` | single teammate live sessions (real camera/hand/audio), before later fixes; not a user study |
+
+## Known limitations
+- Identity is class + overlap/position continuity only (no appearance model): two identical objects swapped in place cannot be told apart.
+- Target point is the box centre, not a grasp point; no 3D depth; projected alignment only.
+- Guidance never uses a verified box older than 0.5 s, and audio falls silent if guidance is not refreshed for 0.5 s (dead-man's switch).
+- Counters `id_switches` / `guidance_while_invalid` in older evidence JSON were constants (never incremented): ignore them. See `evidence/NOTES.md`.

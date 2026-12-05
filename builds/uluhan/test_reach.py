@@ -25,8 +25,10 @@ class ScriptedHand:
 
 class GatedDet:
     """Wraps the real detector; can hide detections to simulate target disappearance."""
-    def __init__(self, d): self.d, self.hide, self.cfg, self.names = d, False, d.cfg, d.names
-    def detect(self, f, classes=None, imgsz=None): return [] if self.hide else self.d.detect(f, classes, imgsz)
+    def __init__(self, d): self.d, self.hide, self.fail, self.cfg, self.names = d, False, False, d.cfg, d.names
+    def detect(self, f, classes=None, imgsz=None):
+        if self.fail: raise RuntimeError("simulated detector failure")
+        return [] if self.hide else self.d.detect(f, classes, imgsz)
 
 
 class FakeAudio:
@@ -84,6 +86,16 @@ hand.pos = (0.02, 0.05)
 rec("target disappears, hand far -> LOST", wait(lambda: eng.state == T.LOST), f"{eng.state}: {eng.reason}")
 det.hide = False
 rec("reacquire same object (IoU) resumes", wait(lambda: eng.state == T.GUIDING, 4), eng.state)
+# detector failure: a stale observation must stop guidance, then recover
+det.fail = True
+rec("detector failure -> stale observation -> LOST + audio off", wait(lambda: eng.state == T.LOST, 4) and au.calls[-1] == ("off",), f"{eng.state}: {eng.reason}")
+det.fail = False
+rec("detector recovers -> guidance resumes", wait(lambda: eng.state == T.GUIDING, 4), eng.state)
+# camera stall: frozen frames must stop guidance, then recover
+_orig = eng.cam.read; _f0, _t0, _s0 = _orig(); eng.cam.read = lambda: (_f0, _t0, _s0)
+rec("camera stall -> LOST + audio off", wait(lambda: eng.state == T.LOST, 3) and au.calls[-1] == ("off",), f"{eng.state}: {eng.reason}")
+eng.cam.read = _orig
+rec("camera resumes -> guidance resumes", wait(lambda: eng.state == T.GUIDING, 4), eng.state)
 # pause
 eng.pause(); rec("pause -> PAUSED + audio off", eng.state == T.PAUSED and au.calls[-1] == ("off",))
 eng.stop(); rec("stop -> IDLE", eng.state == T.IDLE)
@@ -121,6 +133,13 @@ if a.active:
     rec("audio stream runs (real device)", s["pulses"] > 0, json.dumps(s))
 else:
     rec("audio stream runs (real device)", False, "no output stream")
+a2 = AudioCursor(speak=False)
+if a2.active:
+    a2.set_guidance(0.1, 0.1, 1.0, "left"); time.sleep(0.3); p1 = a2.pulse_count
+    time.sleep(1.0); p2 = a2.pulse_count; time.sleep(0.5); p3 = a2.pulse_count; a2.close()
+    rec("audio watchdog: guidance older than 0.5s falls silent", p1 > 0 and p3 == p2, f"pulses at 0.3s={p1}, 1.3s={p2}, 1.8s={p3}")
+else:
+    rec("audio watchdog: guidance older than 0.5s falls silent", False, "no output stream")
 
 json.dump({"note": "SIMULATION: scripted hand, real YOLO11n@320 on fixture video; not camera/human validation",
            "results": results, "engine_summary": summ}, open(EV / "reach_tests.json", "w"), indent=1)

@@ -44,6 +44,8 @@ class Config:
     occl_memory_s: float = 2.0         # last-known target memory
     reacq_iou: float = 0.30            # reacquisition must overlap the last reliable box this much
     miss_grace_s: float = 0.3          # bridge single-frame detector flicker with the last verified box (bounded)
+    max_box_age_s: float = 0.5         # never guide from a verified box older than this (detector stalled/failed)
+    stale_frame_s: float = 0.5         # no new camera frame for this long -> LOST + silence
     smooth_alpha: float = 0.5          # EMA on fingertip (reset on loss)
     dir_hyst: float = 1.35             # dominant axis must exceed the other by this factor to flip direction
 
@@ -221,8 +223,8 @@ class Engine:
         self.overlay = None
         self.stats = {"det_ms": deque(maxlen=300), "hand_ms": deque(maxlen=300), "e2e_ms": deque(maxlen=300),
                       "frame_ms": deque(maxlen=300)}
-        self.counters = {"frames": 0, "det_calls": 0, "id_switches": 0, "loss_events": 0, "dropped_frames": 0,
-                         "guidance_while_invalid": 0}
+        self.counters = {"frames": 0, "det_calls": 0, "loss_events": 0, "dropped_frames": 0,
+                         "ambiguity_events": 0, "stale_frame_events": 0, "stale_box_events": 0}
         self.log = []              # (t, state) transitions for tests
 
     # ---- control API (thread-safe) ----
@@ -343,10 +345,14 @@ class Engine:
 
     def _loop(self):
         cfg, last_seq, n = self.cfg, -1, 0
+        last_new = time.monotonic()
         while self.running:
             frame, ts, seq = self.cam.read()
             if frame is None or seq == last_seq:
+                if time.monotonic() - last_new > cfg.stale_frame_s:
+                    self._on_stall()
                 time.sleep(0.002); continue
+            last_new = time.monotonic()
             if last_seq >= 0 and seq - last_seq > 1:
                 self.counters["dropped_frames"] += seq - last_seq - 1
             last_seq = seq
@@ -389,6 +395,15 @@ class Engine:
             self.stats["e2e_ms"].append((time.monotonic() - ts) * 1000)
             self._draw(frame, tip, W, H)
 
+    def _on_stall(self):
+        """No fresh camera frame: silence immediately and stop guiding (never keep pulsing on stale data)."""
+        with self.lock:
+            if self.state in (GUIDING, OCCLUDED, ALIGNED):
+                self._audio_off()
+                self.tip, self.align_n = None, 0
+                self.counters["stale_frame_events"] += 1
+                self._set(LOST, "camera frames stale or disconnected" + (f" ({self.cam.error})" if self.cam.error else ""))
+
     def _step(self, frame, ts, tip, dets, W, H):
         cfg, now = self.cfg, time.monotonic()
         with self.lock:
@@ -413,13 +428,11 @@ class Engine:
             if dets is not None:
                 match, ambiguous = self._associate(dets)
                 if ambiguous:
-                    self.counters["id_switches"] += 0  # never silently switch
+                    self.counters["ambiguity_events"] += 1
                     self._audio_off(); self._set(LOST, "ambiguous target — reselect"); self.align_n = 0
                     return
                 if match is not None:
                     self.box, self.box_ts, self.box_verified = match["box"], now, True
-                    if self.state in (OCCLUDED, LOST) and self.reason != "hand not visible":
-                        pass
                 elif now - self.box_ts < cfg.miss_grace_s:
                     pass  # detector flicker: bounded bridge using last verified box (<= miss_grace_s old)
                 else:
@@ -439,6 +452,12 @@ class Engine:
                     return
             elif not self.box_verified:
                 return  # between detections while unverified: no guidance
+            elif now - self.box_ts > cfg.max_box_age_s:
+                # no fresh detection for too long (detector failed/stalled): never guide from an old box
+                self._audio_off(); self.box_verified = False; self.align_n = 0
+                self.counters["stale_box_events"] += 1
+                self._set(LOST, "target observation too old (detector stalled?)")
+                return
             # --- guidance (only with verified target + hand) ---
             tx, ty = target_point(self.box)
             ex, ey = tx - self.tip[0], ty - self.tip[1]
@@ -462,7 +481,7 @@ class Engine:
                     self._set(ALIGNED, "projected alignment (not verified contact)")
                     if self.audio: self.audio.set_mode("aligned")
                 return
-            if self.state in (LOST, OCCLUDED, ALIGNED) and not inside or self.state == LOST:
+            if self.state in (LOST, OCCLUDED) or (self.state == ALIGNED and not inside):
                 self._set(GUIDING, "guiding")
             if self.state == GUIDING and self.audio:
                 self.audio.set_guidance(dxn, dyn, prox, cand)

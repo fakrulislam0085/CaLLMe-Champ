@@ -22,8 +22,9 @@ PITCH = {"forward": 880.0, "back": 440.0, "left": 660.0, "right": 660.0, "none":
 
 
 class AudioCursor:
-    def __init__(self, volume=0.25, min_ms=100, max_ms=900, blocksize=256, enabled=True, speak=True):
+    def __init__(self, volume=0.25, min_ms=100, max_ms=900, blocksize=256, enabled=True, speak=True, max_age_s=0.5):
         self.volume, self.min_ms, self.max_ms = volume, min_ms, max_ms
+        self.max_age_s = max_age_s              # dead-man's switch: guidance not refreshed for this long -> silence
         self.mode = "off"
         self.pan, self.freq, self.prox = 0.0, 660.0, 0.0
         self.version = 0
@@ -122,6 +123,9 @@ class AudioCursor:
             self._event = None if pos >= sum(total) else (kind, pos)
             return
         if self.mode != "guide":
+            self._pulse_pos = None
+            return
+        if time.perf_counter() - self.set_t > self.max_age_s:   # stale control data (engine stalled): never keep pulsing
             self._pulse_pos = None
             return
         plen = int(0.06 * self.sr)

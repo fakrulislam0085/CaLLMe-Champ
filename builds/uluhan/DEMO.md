@@ -15,7 +15,7 @@ Every number said aloud must come from `evidence/*.json`. Say "simulation" for a
 | 5 | Park fingertip on the cup | "Chime = projected alignment, not verified contact." | ALIGNED chime |
 | 6 | Intentional loss: pull hand out of view | "Hand gone: audio stops immediately, no stale guidance." | LOST, silence |
 | 7 | Hand back, then cover the cup with the hand | "Occluded: it says last-known, no directional claims." | OCCLUDED |
-| 8 | Swap two cups while hand is away, bring hand back | "It will not silently switch to another cup." | LOST/ambiguous, needs reselect |
+| 8 | Take the target cup off the table (hand away) | "If the target vanishes it stops; it never guides toward a guess." | LOST "target not visible" (logic tested in simulation; confirm live first). Swapping two IDENTICAL cups in place is NOT detected (identity = class + overlap continuity) - do not claim it |
 | 9 | Esc | "Pause works instantly." | PAUSED, silent |
 | 10 | Open Developer diagnostics | Quote ONLY measured values (FPS, p50/p95, RSS) from the live panel/`live_*.json` | |
 

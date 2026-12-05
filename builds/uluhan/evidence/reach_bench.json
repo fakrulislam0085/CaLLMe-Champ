@@ -4,11 +4,11 @@
  "input": "bus.jpg 640x480 fixture",
  "runs": {
   "640": {
-   "det_p50_ms": 35.86433350210427,
-   "det_p95_ms": 36.56416280209669,
+   "det_p50_ms": 35.71487500084913,
+   "det_p95_ms": 36.50693925228552,
    "n": 100,
-   "hand_p50_ms": 25.219145503797336,
-   "pipeline_fps_p50": 16.371038720688855,
+   "hand_p50_ms": 25.02570849901531,
+   "pipeline_fps_p50": 16.463457253456113,
    "detections": [
     "bus",
     "person",
@@ -16,14 +16,14 @@
     "person",
     "person"
    ],
-   "rss_mb": 431
+   "rss_mb": 525
   },
   "320": {
-   "det_p50_ms": 13.199728502513608,
-   "det_p95_ms": 13.948727048773433,
+   "det_p50_ms": 13.182479498937028,
+   "det_p95_ms": 14.543111048988067,
    "n": 100,
-   "hand_p50_ms": 25.38393750000978,
-   "pipeline_fps_p50": 25.917703100959862,
+   "hand_p50_ms": 25.11129149934277,
+   "pipeline_fps_p50": 26.113907665163644,
    "detections": [
     "bus",
     "person",
@@ -31,9 +31,9 @@
     "person",
     "person"
    ],
-   "rss_mb": 411
+   "rss_mb": 466
   }
  },
- "speedup_det": 2.717050846559054,
+ "speedup_det": 2.7092683894353113,
  "quality_note": "detections at 640 vs 320 on this single fixture: ['bus', 'person', 'person', 'person', 'person'] vs ['bus', 'person', 'person', 'person', 'person']"
 }
