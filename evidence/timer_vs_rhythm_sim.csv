@@ -1,0 +1,11 @@
+seed,method,prompts_total,prompts_per_min,prompts_in_inactivity,prompts_in_interruption,short_intervals_true,short_interval_caught,repeats,explainable
+1,fixed_timer,51,3.96,44,1,4,1,0,0
+1,activity_aware,7,0.54,0,0,4,4,2,7
+2,fixed_timer,54,3.97,51,1,3,1,0,0
+2,activity_aware,6,0.44,0,0,3,3,1,6
+3,fixed_timer,48,3.94,44,1,5,0,0,0
+3,activity_aware,9,0.74,1,0,5,4,1,9
+4,fixed_timer,50,3.93,45,3,6,1,0,0
+4,activity_aware,10,0.79,0,0,6,6,1,10
+5,fixed_timer,51,3.94,43,0,1,0,0,0
+5,activity_aware,5,0.39,0,0,1,1,0,5

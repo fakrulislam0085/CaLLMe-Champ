@@ -31,7 +31,7 @@ def selftest():
     suite = unittest.defaultTestLoader.loadTestsFromNames(["safeplate.tests.test_pacing", "safeplate.tests.test_vision",
                                                            "safeplate.tests.test_render",
                                                            "safeplate.tests.test_rhythm", "safeplate.tests.test_speech_gate",
-                                                           "safeplate.tests.test_theme"])
+                                                           "safeplate.tests.test_theme", "safeplate.tests.test_timer_vs_rhythm"])
     res = unittest.TextTestRunner(verbosity=0).run(suite)
     if not res.wasSuccessful():
         sys.exit(1)

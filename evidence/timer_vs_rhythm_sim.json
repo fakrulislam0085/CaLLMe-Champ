@@ -1,0 +1,150 @@
+{
+ "label": "SIMULATION of decision logic on staged sessions, not real recordings",
+ "period_s": 15.0,
+ "min_gap_s": 15.0,
+ "seeds": 5,
+ "mean_per_session": {
+  "fixed_timer": {
+   "prompts_total": 50.8,
+   "prompts_per_min": 3.95,
+   "prompts_in_inactivity": 45.4,
+   "prompts_in_interruption": 1.2,
+   "short_intervals_true": 3.8,
+   "short_interval_caught": 0.6,
+   "repeats": 0,
+   "explainable": 0
+  },
+  "activity_aware": {
+   "prompts_total": 7.4,
+   "prompts_per_min": 0.58,
+   "prompts_in_inactivity": 0.2,
+   "prompts_in_interruption": 0,
+   "short_intervals_true": 3.8,
+   "short_interval_caught": 3.6,
+   "repeats": 1,
+   "explainable": 7.4
+  }
+ },
+ "sessions": [
+  {
+   "seed": 1,
+   "duration_s": 771.9,
+   "fixed_timer": {
+    "prompts_total": 51,
+    "prompts_per_min": 3.96,
+    "prompts_in_inactivity": 44,
+    "prompts_in_interruption": 1,
+    "short_intervals_true": 4,
+    "short_interval_caught": 1,
+    "repeats": 0,
+    "explainable": 0
+   },
+   "activity_aware": {
+    "prompts_total": 7,
+    "prompts_per_min": 0.54,
+    "prompts_in_inactivity": 0,
+    "prompts_in_interruption": 0,
+    "short_intervals_true": 4,
+    "short_interval_caught": 4,
+    "repeats": 2,
+    "explainable": 7
+   }
+  },
+  {
+   "seed": 2,
+   "duration_s": 816.0,
+   "fixed_timer": {
+    "prompts_total": 54,
+    "prompts_per_min": 3.97,
+    "prompts_in_inactivity": 51,
+    "prompts_in_interruption": 1,
+    "short_intervals_true": 3,
+    "short_interval_caught": 1,
+    "repeats": 0,
+    "explainable": 0
+   },
+   "activity_aware": {
+    "prompts_total": 6,
+    "prompts_per_min": 0.44,
+    "prompts_in_inactivity": 0,
+    "prompts_in_interruption": 0,
+    "short_intervals_true": 3,
+    "short_interval_caught": 3,
+    "repeats": 1,
+    "explainable": 6
+   }
+  },
+  {
+   "seed": 3,
+   "duration_s": 731.8,
+   "fixed_timer": {
+    "prompts_total": 48,
+    "prompts_per_min": 3.94,
+    "prompts_in_inactivity": 44,
+    "prompts_in_interruption": 1,
+    "short_intervals_true": 5,
+    "short_interval_caught": 0,
+    "repeats": 0,
+    "explainable": 0
+   },
+   "activity_aware": {
+    "prompts_total": 9,
+    "prompts_per_min": 0.74,
+    "prompts_in_inactivity": 1,
+    "prompts_in_interruption": 0,
+    "short_intervals_true": 5,
+    "short_interval_caught": 4,
+    "repeats": 1,
+    "explainable": 9
+   }
+  },
+  {
+   "seed": 4,
+   "duration_s": 764.2,
+   "fixed_timer": {
+    "prompts_total": 50,
+    "prompts_per_min": 3.93,
+    "prompts_in_inactivity": 45,
+    "prompts_in_interruption": 3,
+    "short_intervals_true": 6,
+    "short_interval_caught": 1,
+    "repeats": 0,
+    "explainable": 0
+   },
+   "activity_aware": {
+    "prompts_total": 10,
+    "prompts_per_min": 0.79,
+    "prompts_in_inactivity": 0,
+    "prompts_in_interruption": 0,
+    "short_intervals_true": 6,
+    "short_interval_caught": 6,
+    "repeats": 1,
+    "explainable": 10
+   }
+  },
+  {
+   "seed": 5,
+   "duration_s": 777.4,
+   "fixed_timer": {
+    "prompts_total": 51,
+    "prompts_per_min": 3.94,
+    "prompts_in_inactivity": 43,
+    "prompts_in_interruption": 0,
+    "short_intervals_true": 1,
+    "short_interval_caught": 0,
+    "repeats": 0,
+    "explainable": 0
+   },
+   "activity_aware": {
+    "prompts_total": 5,
+    "prompts_per_min": 0.39,
+    "prompts_in_inactivity": 0,
+    "prompts_in_interruption": 0,
+    "short_intervals_true": 1,
+    "short_interval_caught": 1,
+    "repeats": 0,
+    "explainable": 5
+   }
+  }
+ ]
+}
