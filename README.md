@@ -31,7 +31,7 @@ At home these rules are easy to forget, especially when hungry, tired or alone. 
 | Find the wrists, nose and shoulders, live | **YOLO11n-pose** (17 body keypoints) | Fast enough for live video on a CPU |
 | Find a cup, bottle, spoon or fork at the mouth | **YOLO11n** (COCO classes 39, 41, 42, 44 only) | Only 4 of 80 classes, and run on 1 frame in 3 |
 | **Decide**: bite or sip, too fast, avoid or OK | **Plain Python rules** (`Meal` class, `plate.decide`) | Health decisions must be predictable and testable, not guessed by a model |
-| Turn a decision into a kind sentence | **Qwen 2.5 3B** (LM Studio) | Only called when there is something to warn about |
+| Turn a decision into a sentence | **Plain Python** (`plate.explain`) | Built from the validated rows and the care-plan list; no model call and no model-written advice. An optional Qwen rewrite exists behind `SAFEPLATE_LLM_SENTENCE=1` (off) |
 | Say the reminder out loud | **Windows System.Speech** (built in, offline) | No download, no cloud voice; cached per sentence; never blocks the camera loop |
 
 **Design rule: the models perceive, the code decides, the small LLM only explains.**
@@ -73,7 +73,10 @@ So 448 px saves 57 % of the prompt tokens but misses foods, and a missed food is
 - **A thin liquid, a firm food, a texture the model did not name or a word outside the 7 textures, or the model says it is not sure** → *Ask first*, never *OK*. Thin liquids are a classic swallowing risk, and many patients are prescribed thickened drinks.
 - **The camera sees a person but not their face and shoulders clearly** → "not sure": nothing is counted, no warning, and the card says so quietly (abstain, never guess).
 - **Detection boxes flicker** → an event ends only after 0.7 s without the hand or cup at the mouth, so one sip is not counted six times.
-- **Other people in the frame** → only the biggest (closest) person is tracked.
+- **Other people in the frame** → if a second person is at least half as big as the closest one, the app says "several people in view", counts nothing and discards any open gesture (it no longer silently picks one). A small person far behind is ignored.
+- **Tracking lost / camera stalls or disconnects mid-gesture** → the open gesture is discarded and listed as uncertain; no timer is shown while tracking is unavailable. After a reset, a resume or a recovery, something already at the mouth is ignored until it has moved away once.
+- **One noisy frame** → a gesture needs 2 near-mouth frames. Cost: a real bite caught in only one frame is discarded, so counts can be too low (`evidence/gesture_sim.json`).
+- **A cup left near the face** → not counted as drinking (cup-to-mouth needs the cup to arrive, and longer than 6 s is discarded).
 - **Resting the chin on the hand** (> 4 s) → not a bite. **Hand at the forehead or eyes** → not a bite (the wrist must be below the nose).
 - **Known limit:** the pose model sees wrists, not fingers, so in *finger-food* mode touching the nose can count as a bite. In *spoon/fork* mode a bite needs a spoon or fork at the mouth, which removes this.
 - **What we do not claim:** SafePlate cannot see swallowing and does not prevent choking. It reminds people of their therapist's pacing rules. The food list and the timings are example values that a therapist would set.
@@ -86,7 +89,7 @@ From the repo root:
 ```
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
-python bite_test.py --selftest      # pacing rules, no camera
+python bite_test.py --selftest      # 49 tests: pacing state machine, pose geometry, UI states; no camera
 python plate.py --selftest          # plate rules + every model failure, no server
 python bite_test.py                 # the app: http://127.0.0.1:7860
 ```
@@ -114,7 +117,9 @@ PowerShell example for Ayşe's laptop: `$env:SAFEPLATE_LM_URL="http://127.0.0.1:
 **Offline proof:** `python offline_guard.py plate.py photo.jpg` (or any script) → `evidence\offline_check_plate.json`. The app installs the same guard itself at start-up → `evidence\offline_check_app.json`. Today on Arif's laptop: 0 outside attempts, in the self-tests, in a real plate check against LM Studio, and while the app was serving.
 
 ## Files
-- `bite_test.py`: the app (Gradio UI) and the live pacing rules (`Meal` class)
+- `bite_test.py`: the app (Gradio UI, one session per meal)
+- `safeplate/`: the live part. `pacing.py` (state machine, no models, no wall clock), `vision.py` (pose geometry), `render.py` (UI states), `tests/`, `eval/gesture_sim.py` (paired simulation)
+- `EVIDENCE.md`: every claim with its evidence and limits · `DEMO.md`: 90 s script and checklist
 - `plate.py`: the plate check (vision model → rules → Qwen), both backends, the therapist's food list (`AVOID`)
 - `speak.py`: offline spoken reminders
 - `offline_guard.py`: blocks and logs every non-local connection
