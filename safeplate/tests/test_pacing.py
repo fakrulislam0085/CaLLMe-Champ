@@ -48,6 +48,13 @@ class TestPacing(unittest.TestCase):
         self.assertEqual(d.m.gestures, 0)
         self.assertEqual(d.m.discarded.get("too_brief"), 1)
 
+    def test_two_stray_frames_close_together_are_not_a_gesture(self):
+        d = Driver().ready()
+        d.run(0.1, near=True); d.run(0.3, near=False); d.run(0.1, near=True)   # 2 near frames, not consecutive, <0.7 s apart
+        d.away(1.0)
+        self.assertEqual(d.m.gestures, 0)
+        self.assertEqual(d.m.discarded.get("too_brief"), 1)
+
     def test_flicker_does_not_double_count(self):
         d = Driver().ready()
         d.run(0.5, near=True); d.run(0.2, near=False); d.run(0.5, near=True)   # 0.2 s gap < end_gap 0.7 s

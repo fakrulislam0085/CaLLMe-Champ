@@ -1,0 +1,264 @@
+{
+ "mode": "SIMULATION: scripted staged protocol through the real pacing engine; NOT a camera or detector result",
+ "camera_validation": "PENDING (no recorded clips with annotations yet)",
+ "protocol": "20 hand + 10 cup + 10 decoys + 5 interruptions per seed, seeded noise",
+ "tolerance_s": 1.0,
+ "seeds": 5,
+ "summary": {
+  "hand": {
+   "TP": 100,
+   "FP": 0,
+   "FN": 0,
+   "duplicates": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "F1": 1.0,
+   "timing_error_mean_abs_s": 0.01
+  },
+  "cup": {
+   "TP": 50,
+   "FP": 0,
+   "FN": 0,
+   "duplicates": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "F1": 1.0,
+   "timing_error_mean_abs_s": 0.014
+  },
+  "decoy_false_positives": "0/50",
+  "counted_inside_interruptions": "0/25 interruptions",
+  "tracking_interruptions_detected": "25 for 25 annotated"
+ },
+ "per_seed": [
+  {
+   "tolerance_s": 1.0,
+   "classes": {
+    "hand": {
+     "annotated": 20,
+     "predicted": 20,
+     "TP": 20,
+     "FP": 0,
+     "FN": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "F1": 1.0,
+     "duplicates": 0,
+     "timing_error_mean_s": 0.005,
+     "timing_error_mean_abs_s": 0.005,
+     "timing_error_max_abs_s": 0.1
+    },
+    "cup": {
+     "annotated": 10,
+     "predicted": 10,
+     "TP": 10,
+     "FP": 0,
+     "FN": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "F1": 1.0,
+     "duplicates": 0,
+     "timing_error_mean_s": 0.01,
+     "timing_error_mean_abs_s": 0.01,
+     "timing_error_max_abs_s": 0.1
+    }
+   },
+   "decoy_false_positives": 0,
+   "decoys": 10,
+   "interruptions_annotated": 5,
+   "gestures_counted_inside_interruptions": 0,
+   "tracking_interruptions_detected": 5,
+   "discarded_incomplete_events": {
+    "too_brief": 24,
+    "tracking_lost": 5,
+    "too_long": 1
+   },
+   "uncertain_seconds": 14.6,
+   "seed": 1
+  },
+  {
+   "tolerance_s": 1.0,
+   "classes": {
+    "hand": {
+     "annotated": 20,
+     "predicted": 20,
+     "TP": 20,
+     "FP": 0,
+     "FN": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "F1": 1.0,
+     "duplicates": 0,
+     "timing_error_mean_s": 0.005,
+     "timing_error_mean_abs_s": 0.005,
+     "timing_error_max_abs_s": 0.1
+    },
+    "cup": {
+     "annotated": 10,
+     "predicted": 10,
+     "TP": 10,
+     "FP": 0,
+     "FN": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "F1": 1.0,
+     "duplicates": 0,
+     "timing_error_mean_s": -0.04,
+     "timing_error_mean_abs_s": 0.06,
+     "timing_error_max_abs_s": 0.5
+    }
+   },
+   "decoy_false_positives": 0,
+   "decoys": 10,
+   "interruptions_annotated": 5,
+   "gestures_counted_inside_interruptions": 0,
+   "tracking_interruptions_detected": 5,
+   "discarded_incomplete_events": {
+    "too_brief": 35,
+    "tracking_lost": 5,
+    "too_long": 3
+   },
+   "uncertain_seconds": 14.5,
+   "seed": 2
+  },
+  {
+   "tolerance_s": 1.0,
+   "classes": {
+    "hand": {
+     "annotated": 20,
+     "predicted": 20,
+     "TP": 20,
+     "FP": 0,
+     "FN": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "F1": 1.0,
+     "duplicates": 0,
+     "timing_error_mean_s": -0.025,
+     "timing_error_mean_abs_s": 0.035,
+     "timing_error_max_abs_s": 0.5
+    },
+    "cup": {
+     "annotated": 10,
+     "predicted": 10,
+     "TP": 10,
+     "FP": 0,
+     "FN": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "F1": 1.0,
+     "duplicates": 0,
+     "timing_error_mean_s": 0.0,
+     "timing_error_mean_abs_s": 0.0,
+     "timing_error_max_abs_s": 0.0
+    }
+   },
+   "decoy_false_positives": 0,
+   "decoys": 10,
+   "interruptions_annotated": 5,
+   "gestures_counted_inside_interruptions": 0,
+   "tracking_interruptions_detected": 5,
+   "discarded_incomplete_events": {
+    "too_brief": 26,
+    "tracking_lost": 5,
+    "too_long": 1
+   },
+   "uncertain_seconds": 14.6,
+   "seed": 3
+  },
+  {
+   "tolerance_s": 1.0,
+   "classes": {
+    "hand": {
+     "annotated": 20,
+     "predicted": 20,
+     "TP": 20,
+     "FP": 0,
+     "FN": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "F1": 1.0,
+     "duplicates": 0,
+     "timing_error_mean_s": 0.0,
+     "timing_error_mean_abs_s": 0.0,
+     "timing_error_max_abs_s": 0.0
+    },
+    "cup": {
+     "annotated": 10,
+     "predicted": 10,
+     "TP": 10,
+     "FP": 0,
+     "FN": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "F1": 1.0,
+     "duplicates": 0,
+     "timing_error_mean_s": 0.0,
+     "timing_error_mean_abs_s": 0.0,
+     "timing_error_max_abs_s": 0.0
+    }
+   },
+   "decoy_false_positives": 0,
+   "decoys": 10,
+   "interruptions_annotated": 5,
+   "gestures_counted_inside_interruptions": 0,
+   "tracking_interruptions_detected": 5,
+   "discarded_incomplete_events": {
+    "tracking_lost": 5,
+    "too_brief": 29,
+    "too_long": 1
+   },
+   "uncertain_seconds": 13.6,
+   "seed": 4
+  },
+  {
+   "tolerance_s": 1.0,
+   "classes": {
+    "hand": {
+     "annotated": 20,
+     "predicted": 20,
+     "TP": 20,
+     "FP": 0,
+     "FN": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "F1": 1.0,
+     "duplicates": 0,
+     "timing_error_mean_s": 0.005,
+     "timing_error_mean_abs_s": 0.005,
+     "timing_error_max_abs_s": 0.1
+    },
+    "cup": {
+     "annotated": 10,
+     "predicted": 10,
+     "TP": 10,
+     "FP": 0,
+     "FN": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "F1": 1.0,
+     "duplicates": 0,
+     "timing_error_mean_s": 0.0,
+     "timing_error_mean_abs_s": 0.0,
+     "timing_error_max_abs_s": 0.0
+    }
+   },
+   "decoy_false_positives": 0,
+   "decoys": 10,
+   "interruptions_annotated": 5,
+   "gestures_counted_inside_interruptions": 0,
+   "tracking_interruptions_detected": 5,
+   "discarded_incomplete_events": {
+    "tracking_lost": 5,
+    "too_brief": 32,
+    "too_long": 2
+   },
+   "uncertain_seconds": 14.8,
+   "seed": 5
+  }
+ ],
+ "caveats": [
+  "The generator and the engine were written by the same people; noise is injected but a real detector's errors are not modelled.",
+  "Decoys that the detector would report as 'not near' (forehead, hair) are fed as 'not near', so they cannot fail here."
+ ],
+ "generated": "2026-12-05 13:58:15"
+}

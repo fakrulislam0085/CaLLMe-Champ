@@ -63,6 +63,8 @@ class _Open:
     start: float
     last_near: float
     frames: int = 0
+    run: int = 0               # current run of consecutive near frames
+    max_run: int = 0
     drink_frames: int = 0
     utensil_frames: int = 0
     discarded: str = ""            # reason once it can no longer count
@@ -180,6 +182,7 @@ class Meal:
         self._armed, self._away_since = False, None
         self.message = QUALITY_TEXT.get(o.quality, "Tracking unavailable")
         if self._ev is not None:
+            self._ev.run = 0
             if o.quality == MULTI_PERSON or o.t - self._invalid_since >= self.cfg.loss_grace_s:
                 self._drop_open("multiple_people" if o.quality == MULTI_PERSON else "tracking_lost", o.t)
 
@@ -194,6 +197,8 @@ class Meal:
         ev = self._ev
         ev.last_near = o.t
         ev.frames += 1
+        ev.run += 1
+        ev.max_run = max(ev.max_run, ev.run)
         ev.drink_frames += o.drink
         ev.utensil_frames += o.utensil
         limit = self.cfg.max_drink_s if ev.drink_frames else self.cfg.max_gesture_s
@@ -204,6 +209,7 @@ class Meal:
     def _on_away(self, o: Obs):
         ev = self._ev
         if ev is not None:
+            ev.run = 0                                   # a far frame breaks the consecutive run
             if o.t - ev.last_near < self.cfg.end_gap_s:
                 return                                   # flicker: the gesture is still open
             self._ev = None
@@ -219,7 +225,7 @@ class Meal:
 
     def _finish(self, ev: _Open, now: float):
         c = self.cfg
-        if ev.frames < c.min_frames:
+        if ev.max_run < c.min_frames:                    # needs consecutive frames: two stray frames do not add up
             self._log(ev, False, "too_brief")
             self.message = "Brief movement ignored"
             return
