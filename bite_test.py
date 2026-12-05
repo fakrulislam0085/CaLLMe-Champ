@@ -362,8 +362,9 @@ with gr.Blocks(title="SafePlate", theme=THEME, css=CSS) as demo:
         mode.change(reset, mode, status)
         cam.stream(process, cam, [out, status], stream_every=0.1, time_limit=600)
     with gr.Tab("3 · Why SafePlate"):
-        gr.Markdown(open(os.path.join(HERE, "README.md"), encoding="utf-8").read()
-                    if os.path.exists(os.path.join(HERE, "README.md")) else "")
+        # the README's diagram line is for GitHub; the in-app Markdown cannot load the local image
+        gr.Markdown("\n".join(l for l in open(os.path.join(HERE, "README.md"), encoding="utf-8").read().splitlines()
+                              if not l.startswith("![")) if os.path.exists(os.path.join(HERE, "README.md")) else "")
 
 if __name__ == "__main__":
     demo.launch(server_name="127.0.0.1", server_port=int(os.environ.get("SAFEPLATE_PORT", "7860")))
