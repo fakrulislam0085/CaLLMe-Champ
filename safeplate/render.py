@@ -28,7 +28,7 @@ LEVEL = {"AVOID": ("sp-FLAGGED", "Matches a care-plan flag"),
          "OK": ("sp-NO_FLAG", "No care-plan flag found")}
 
 CSS = """
-.gradio-container{max-width:1180px!important;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+.gradio-container{max-width:1180px!important;margin:0 auto!important;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
 .sp-banner{border-radius:14px;padding:18px 22px;font-size:1.5rem;font-weight:700;line-height:1.3;border:3px solid #1f2937;margin-bottom:10px}
 .sp-banner small{display:block;font-size:1.05rem;font-weight:500;margin-top:6px}
 .sp-info{background:#e8f0fe;color:#0b2a5b;border-color:#0b2a5b}

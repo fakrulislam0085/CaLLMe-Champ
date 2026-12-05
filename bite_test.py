@@ -205,7 +205,22 @@ def check_plate(path):
 def theme_kwargs():
     t = gr.themes.Soft(primary_hue="blue", radius_size="lg",
                        font=["system-ui", "Segoe UI", "sans-serif"], font_mono=["ui-monospace", "Consolas", "monospace"])
-    return {"theme": t, "css": render.CSS, "js": "() => { document.body.classList.remove('dark'); }"}
+    return {"theme": t, "css": render.CSS, "js": FIT_JS}
+
+
+# Light theme, and scale the whole page to big screens and projectors (same fix as Arif's LabelGuard).
+FIT_JS = """
+() => {
+  document.body.classList.remove('dark');
+  const u = new URL(window.location.href);
+  if (u.searchParams.get('__theme') !== 'light') { u.searchParams.set('__theme', 'light'); window.location.replace(u.href); return; }
+  const fit = () => {
+    const z = Math.max(1, Math.min(window.innerWidth / 1300, window.innerHeight / 900, 2.6));
+    document.body.style.zoom = z.toFixed(3);
+  };
+  fit(); window.addEventListener('resize', fit);
+}
+"""
 
 
 _KW = theme_kwargs()
