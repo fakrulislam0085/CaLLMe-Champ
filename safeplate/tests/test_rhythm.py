@@ -1,0 +1,89 @@
+import re
+import unittest
+
+from safeplate import pacing as P
+from safeplate import rhythm as R
+from safeplate.replay import simulated_meal
+
+
+class TestRhythm(unittest.TestCase):
+    def test_replay_is_deterministic_and_exercises_the_engine(self):
+        (a, ta), (b, tb) = simulated_meal(), simulated_meal()
+        self.assertEqual((a.gestures, a.sips, a.too_fast, a.tracking_loss_events),
+                         (b.gestures, b.sips, b.too_fast, b.tracking_loss_events))
+        self.assertEqual(list(a.timeline), list(b.timeline))
+        self.assertEqual((a.gestures, a.sips), (3, 1))
+        self.assertGreaterEqual(a.too_fast, 1)
+        self.assertEqual(a.tracking_loss_events, 1)
+        kinds = {e["kind"] for e in a.timeline}
+        self.assertTrue({"gesture", "cup", "short_interval", "lost", "recovered", "discarded", "reminder"} <= kinds)
+
+    def test_simulation_is_labelled_and_live_is_not(self):
+        m, t = simulated_meal()
+        self.assertIn("SIMULATION", R.rhythm_html(m, t, simulation=True))
+        self.assertNotIn("SIMULATION", R.rhythm_html(m, t))
+
+    def test_every_state_renders_with_text_label_and_glyph(self):
+        m, t = simulated_meal()
+        for st in (P.IDLE, P.OBSERVING, P.GESTURE_IN_PROGRESS, P.GESTURE_RECORDED, P.INTERVAL_REMINDER, P.TRACKING_UNCERTAIN, P.PAUSED):
+            html = R.rhythm_html(m, t, state_override=st)
+            g, lab, _, _ = R.STATE_VIEW[st]
+            self.assertIn(lab, html)
+            self.assertIn(g, html)
+
+    def test_shapes_are_distinct_per_event_kind(self):
+        m, t = simulated_meal()
+        svg = R.timeline_svg(list(m.timeline), t)
+        self.assertIn("<circle", svg)      # gesture
+        self.assertIn("<rect", svg)        # cup / tracking span
+        self.assertIn("<polygon", svg)     # interval triangle
+        self.assertIn("rh-hatch", svg)     # interruption span is hatched, not only coloured
+        self.assertIn("<title>", svg)
+
+    def test_no_external_resources(self):
+        m, t = simulated_meal()
+        html = R.rhythm_html(m, t, simulation=True) + R.RHYTHM_CSS
+        self.assertNotRegex(html, r"(src|href)=")
+        self.assertNotIn("@import", html)
+        self.assertNotIn("<script", html)
+        self.assertEqual(set(re.findall(r"https?://[^\"' )]+", html)), {"http://www.w3.org/2000/svg"})
+
+    def test_countdown_is_never_presented_as_swallowing_complete(self):
+        m, t = simulated_meal()
+        html = R.rhythm_html(m, t, state_override=P.OBSERVING)
+        self.assertIn("not a sign that swallowing has finished", html)
+
+    def test_no_countdown_while_tracking_uncertain(self):
+        m = P.Meal()
+        m.update(P.Obs(1.0, P.OK)); m.update(P.Obs(1.1, P.NO_PERSON))
+        html = R.rhythm_html(m, 1.2)
+        self.assertIn("TRACKING UNCERTAIN", html)
+        self.assertNotIn("Configured interval", html)
+
+    def test_event_text_is_escaped(self):
+        m = P.Meal()
+        m._tl(10.0, "gesture", "<img src=x onerror=alert(1)>")
+        html = R.rhythm_html(m, 11.0)
+        self.assertNotIn("<img", html)
+        self.assertIn("&lt;img", html)
+
+    def test_window_drops_old_events_from_the_drawing(self):
+        evs = [{"t": 0.0, "kind": "gesture", "label": "old"}, {"t": 990.0, "kind": "gesture", "label": "new"}]
+        svg = R.timeline_svg(evs, 1000.0)
+        self.assertEqual(svg.count("<circle"), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class TestWindow(unittest.TestCase):
+    def test_short_session_uses_a_short_window(self):
+        m, t = simulated_meal()
+        html = R.timeline_html(m, t)
+        self.assertNotIn("-120s", html)           # a ~45 s session is not drawn on a 120 s axis
+
+    def test_long_session_caps_at_120s(self):
+        m = P.Meal()
+        m.update(P.Obs(0.0)); m.update(P.Obs(0.5))
+        self.assertIn("-120s", R.timeline_html(m, 400.0))

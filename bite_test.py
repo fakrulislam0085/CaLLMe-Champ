@@ -29,7 +29,8 @@ BITES_PER_SIP = 3    # drink reminder after this many gestures without a cup ges
 def selftest():
     import unittest
     suite = unittest.defaultTestLoader.loadTestsFromNames(["safeplate.tests.test_pacing", "safeplate.tests.test_vision",
-                                                           "safeplate.tests.test_render"])
+                                                           "safeplate.tests.test_render",
+                                                           "safeplate.tests.test_rhythm", "safeplate.tests.test_speech_gate"])
     res = unittest.TextTestRunner(verbosity=0).run(suite)
     if not res.wasSuccessful():
         sys.exit(1)
@@ -54,19 +55,49 @@ import gradio as gr  # noqa: E402
 
 import plate  # noqa: E402
 import speak  # noqa: E402  (offline voice)
-from safeplate import render  # noqa: E402
+from safeplate import render, rhythm, replay  # noqa: E402
+from safeplate.speech_gate import SpeechGate  # noqa: E402
 from safeplate.pacing import Meal, PacingConfig  # noqa: E402
 from safeplate.vision import FrameState, Perception, PerceptionUnavailable  # noqa: E402
 
 SPEAK = True
-SAY_FAST = "Slow down. Chew and swallow first."
-SAY_SIP = "Time for a sip of your drink."
-speak.warm([SAY_FAST, SAY_SIP])
+# Neutral wording. The interval and the drink reminder are the CARE-PLAN settings above, not advice from the system.
+SAY = {"short_interval": "Interval shorter than your configured setting.",
+       "reminder": "Configured reminder: time for a drink.",
+       "gesture": "Gesture recorded.", "cup": "Cup gesture recorded.",
+       "lost": "Tracking unavailable.", "summary": "Meal ended."}
+speak.warm(list(SAY.values()))
+CONFIRMATIONS = False
 
 
 def set_speak(on):
     global SPEAK
     SPEAK = bool(on)
+
+
+def set_confirm(on):
+    global CONFIRMATIONS
+    CONFIRMATIONS = bool(on)
+
+
+def maybe_speak(sess, now):
+    """Speak NEW timeline events through the gate: debounced, rate-limited, never queued, never outdated."""
+    if not SPEAK or sess is None:
+        return
+    sess.gate.confirmations = CONFIRMATIONS
+    for ev in list(sess.meal.timeline):
+        if ev["t"] <= sess.spoken_t:
+            continue
+        sess.spoken_t = ev["t"]
+        if now - ev["t"] > 3.0:          # outdated: never speak an old event
+            continue
+        kind = ev["kind"]
+        if kind in SAY and sess.gate.allow(kind, now):
+            speak.say(SAY[kind])
+    if sess.meal.quality != "ok" and sess.meal.timeline:
+        lost = next((ev for ev in reversed(sess.meal.timeline) if ev["kind"] == "lost"), None)
+        if lost and sess.gate.allow("lost", now, lost_for_s=now - lost["t"]):
+            speak.say(SAY["lost"])
 
 
 # --- shared models (loaded on first Start, never downloaded) and per-meal sessions -----------------------
@@ -101,7 +132,8 @@ class Session:
         self.state = "idle"            # idle | running | paused | ended
         self.lat = collections.deque(maxlen=300)
         self.frames = 0
-        self.sip_spoken = False
+        self.gate = SpeechGate()
+        self.spoken_t = -1e9
         self.error = None
 
 
@@ -110,22 +142,27 @@ def start(mode, sess):
     sess = Session(mode)
     if err:
         sess.error = err
-        return sess, render_live(sess), "", gr.update()
-    sess.state = "running"
-    return sess, render_live(sess), "", gr.update()
+    else:
+        sess.state = "running"
+    return (sess, *panels(sess), render.summary_html(None), gr.update())
 
 
-def render_live(sess):
-    if sess is None:
-        return render.live_html(None, "idle", time.monotonic())
-    if sess.error:
-        return (f'<div class="sp-banner sp-alert" role="status">Tracking unavailable<small>{sess.error}</small></div>')
-    return render.live_html(sess.meal, sess.state, time.monotonic())
+def panels(sess):
+    """(banner, counters, timeline) HTML from the engine state. Cheap: no model calls."""
+    now = time.monotonic()
+    if sess is not None and sess.error:
+        return (f'<div class="sp-banner sp-alert" role="status">Tracking unavailable<small>{sess.error}</small></div>',
+                rhythm.counters_html(None), rhythm.timeline_html(None, now))
+    meal = sess.meal if sess else None
+    if sess is not None and sess.state == "ended":
+        return ('<div class="rh-banner rh-muted" role="status"><b>Meal ended</b><small>See the summary below.</small></div>',
+                rhythm.counters_html(meal), rhythm.timeline_html(meal, now))
+    return rhythm.banner_html(meal, now), rhythm.counters_html(meal), rhythm.timeline_html(meal, now)
 
 
 def pause_resume(sess):
     if sess is None or sess.state not in ("running", "paused"):
-        return sess, render_live(sess)
+        return (sess, *panels(sess))
     now = time.monotonic()
     if sess.state == "running":
         sess.meal.pause(now)
@@ -133,43 +170,49 @@ def pause_resume(sess):
     else:
         sess.meal.resume(now)
         sess.state = "running"
-    return sess, render_live(sess)
+    return (sess, *panels(sess))
 
 
 def end_meal(sess):
     if sess is None:
-        return sess, render_live(sess), render.summary_html(None)
-    sess.meal.tick(time.monotonic())
+        return (sess, *panels(sess), render.summary_html(None))
+    now = time.monotonic()
+    sess.meal.tick(now)
     sess.state = "ended"
-    return sess, render_live(sess), render.summary_html(sess.meal)
+    if SPEAK and sess.gate.allow("summary", now):
+        speak.say(SAY["summary"])
+    return (sess, *panels(sess), render.summary_html(sess.meal))
+
+
+def play_simulation():
+    """Deterministic scripted replay through the real engine. Shown ONLY in its own panel, always labelled."""
+    m, t = replay.simulated_meal()
+    return rhythm.rhythm_html(m, t, simulation=True) + '<div class="rh-sim">SIMULATION summary</div>' + render.summary_html(m)
 
 
 def process(frame, sess, show_overlay):
-    """One camera frame. Only does work while a meal is running; always uses the newest frame."""
+    """One camera frame. Only does work while a meal is running; always uses the newest frame.
+    Returns the overlay image only: the status panels are refreshed by the 0.5 s timer from engine state."""
     if frame is None or sess is None or sess.state != "running" or _PERC is None:
-        return gr.update(), gr.update(), sess
+        return gr.update(), sess
     t0 = time.monotonic()
     obs, img = _PERC.observe(frame, t0, sess.fs, draw=bool(show_overlay))
-    before = sess.meal.too_fast
     sess.meal.update(obs)
     sess.frames += 1
-    p = sess.meal.pacing(t0)
-    if SPEAK and sess.meal.too_fast > before:
-        speak.say(SAY_FAST)
-    due = p.get("sip_reminder_due", False)
-    if SPEAK and due and not sess.sip_spoken:
-        speak.say(SAY_SIP)
-    sess.sip_spoken = due
+    maybe_speak(sess, t0)
     sess.lat.append(time.monotonic() - t0)
-    return (img if img is not None else gr.update()), render.live_html(sess.meal, sess.state, time.monotonic()), sess
+    return (img if img is not None else gr.update()), sess
 
 
 def tick(sess):
-    """Timer, 1 per second: notices a stalled or disconnected camera even when no frames arrive."""
-    if sess is None or sess.state != "running":
-        return gr.update(), gr.update()
-    sess.meal.tick(time.monotonic())
-    return render.live_html(sess.meal, sess.state, time.monotonic()), diagnostics(sess)
+    """Timer, every 0.5 s: notices a stalled camera even when no frames arrive, refreshes the Live Rhythm panels."""
+    if sess is None:
+        return gr.update(), gr.update(), gr.update(), gr.update()
+    if sess.state == "running":
+        now = time.monotonic()
+        sess.meal.tick(now)
+        maybe_speak(sess, now)
+    return (*panels(sess), diagnostics(sess))
 
 
 def diagnostics(sess):
@@ -205,7 +248,7 @@ def check_plate(path):
 def theme_kwargs():
     t = gr.themes.Soft(primary_hue="blue", radius_size="lg",
                        font=["system-ui", "Segoe UI", "sans-serif"], font_mono=["ui-monospace", "Consolas", "monospace"])
-    return {"theme": t, "css": render.CSS, "js": FIT_JS}
+    return {"theme": t, "css": render.CSS + rhythm.RHYTHM_CSS, "js": FIT_JS}
 
 
 # Light theme, and scale the whole page to big screens and projectors (same fix as Arif's LabelGuard).
@@ -233,7 +276,9 @@ with gr.Blocks(title="SafePlate", analytics_enabled=False, delete_cache=(120, 90
                 "difficulties and their carers.** It runs on this computer; the camera image is not sent anywhere or saved.")
     gr.HTML('<div class="sp-banner sp-muted">SafePlate cannot see swallowing, cannot tell whether food was eaten, and does not '
             "judge whether food is suitable. Counts are camera-based estimates. It does not replace your care plan or clinician.</div>")
-    speak_box = gr.Checkbox(value=True, label="Speak reminders (offline voice)")
+    with gr.Row():
+        speak_box = gr.Checkbox(value=True, label="Speak configured reminders and tracking status (offline voice)")
+        confirm_box = gr.Checkbox(value=False, label="Also speak a short confirmation for each estimated gesture")
     with gr.Tab("1 · Before the meal"):
         with gr.Row(equal_height=True):
             with gr.Column():
@@ -243,6 +288,7 @@ with gr.Blocks(title="SafePlate", analytics_enabled=False, delete_cache=(120, 90
                                  "to be reviewed against your care plan.</div>")
         check_btn.click(check_plate, photo, plate_card)
         speak_box.change(set_speak, speak_box, None)
+        confirm_box.change(set_confirm, confirm_box, None)
     with gr.Tab("2 · During the meal"):
         with gr.Row():
             mode = gr.Radio(["Spoon / fork", "Hands (finger food)"], value="Hands (finger food)", label="This meal is eaten with", scale=3)
@@ -251,10 +297,15 @@ with gr.Blocks(title="SafePlate", analytics_enabled=False, delete_cache=(120, 90
             start_btn = gr.Button("Start meal", variant="primary")
             pause_btn = gr.Button("Pause / resume")
             end_btn = gr.Button("End meal and show summary")
+        banner = gr.HTML(rhythm.banner_html(None, 0))
         with gr.Row(equal_height=True):
             cam = gr.Image(sources=["webcam"], type="numpy", streaming=True, height=320, label="Camera")
             out = gr.Image(height=320, label="What the tracker sees (only you, never saved)")
-        status = gr.HTML(render.live_html(None, "idle", 0))
+        counters = gr.HTML(rhythm.counters_html(None))
+        timeline = gr.HTML(rhythm.timeline_html(None, 0))
+        with gr.Accordion("Backup: SIMULATION replay (scripted, not live)", open=False):
+            sim_btn = gr.Button("Play SIMULATION replay")
+            sim_view = gr.HTML("")
     with gr.Tab("3 · After the meal"):
         summary = gr.HTML(render.summary_html(None))
     with gr.Accordion("Developer diagnostics (measured live)", open=False):
@@ -264,12 +315,14 @@ with gr.Blocks(title="SafePlate", analytics_enabled=False, delete_cache=(120, 90
         gr.Markdown("\n".join(l for l in open(os.path.join(HERE, "README.md"), encoding="utf-8").read().splitlines()
                               if not l.startswith("![")) if os.path.exists(os.path.join(HERE, "README.md")) else "")
 
-    start_btn.click(start, [mode, sess_state], [sess_state, status, summary, out])
-    pause_btn.click(pause_resume, sess_state, [sess_state, status])
-    end_btn.click(end_meal, sess_state, [sess_state, status, summary])
-    cam.stream(process, [cam, sess_state, overlay], [out, status, sess_state], stream_every=0.1, time_limit=None,
+    panel_out = [banner, counters, timeline]
+    start_btn.click(start, [mode, sess_state], [sess_state, *panel_out, summary, out])
+    pause_btn.click(pause_resume, sess_state, [sess_state, *panel_out])
+    end_btn.click(end_meal, sess_state, [sess_state, *panel_out, summary])
+    sim_btn.click(play_simulation, None, sim_view)
+    cam.stream(process, [cam, sess_state, overlay], [out, sess_state], stream_every=0.1, time_limit=None,
                concurrency_limit=1, concurrency_id="infer", show_progress="hidden")
-    gr.Timer(1.0).tick(tick, sess_state, [status, diag])
+    gr.Timer(0.5).tick(tick, sess_state, [*panel_out, diag])
 
 if __name__ == "__main__":
     demo.launch(server_name="127.0.0.1", server_port=int(os.environ.get("SAFEPLATE_PORT", "7860")), share=False,

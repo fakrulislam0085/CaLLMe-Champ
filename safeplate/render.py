@@ -140,11 +140,16 @@ def summary_html(meal: Meal | None) -> str:
     s = meal.summary()
     disc = s["discarded_or_uncertain_events"]
     med = s["median_gap_between_gestures_s"]
+    ivs = s["observed_intervals_s"]
     rows = [
+        ("Observation duration", f"{s['observation_duration_s']:.0f} s"),
         ("Estimated hand-to-mouth gestures", s["estimated_hand_to_mouth_gestures"]),
         ("Estimated cup-to-mouth gestures", s["estimated_cup_to_mouth_gestures"]),
         (f"Gestures closer together than the plan's {s['plan_min_gap_s']:.0f} s gap", s["gestures_closer_than_plan_gap"]),
         ("Median time between gestures", "not enough data" if med is None else f"{med:.0f} s"),
+        ("Observed gesture intervals", ", ".join(f"{v:.0f} s" for v in ivs) if ivs else "not enough gestures"),
+        ("Configured reminder events", s["configured_reminder_events"]),
+        ("Incomplete observations discarded", s["discarded_total"]),
         ("Events discarded or uncertain", ", ".join(f"{k.replace('_', ' ')}: {v}" for k, v in disc.items()) or "none"),
         ("Times tracking was lost", s["tracking_loss_events"]),
         ("Camera interruptions", s["camera_gap_events"]),
