@@ -1,0 +1,2093 @@
+{
+ "config": "4b_896",
+ "model": "qwen3-vl-4b-instruct",
+ "max_side": 896,
+ "double": false,
+ "note": "smaller image",
+ "started": "2026-12-05T12:23:36",
+ "wall_seconds_total": 259.6,
+ "warmup_seconds": 9.353,
+ "models_loaded_at_end": [
+  "qwen3-vl-4b-instruct"
+ ],
+ "memory": {
+  "peak_rss_mb": 2315,
+  "peak_gpu_mem_mb": 5515,
+  "rss_samples": 257,
+  "processes": [
+   "LM Studio.exe",
+   "llama-server.exe"
+  ],
+  "how": "RSS: psutil, sum over processes named LM Studio/lms/llama, 1 sample/s. GPU memory: Windows counter 'GPU Process Memory' (dedicated + shared) for the same process ids, 1 sample/2 s. Built-in GPU: this memory is part of the 16 GB system RAM."
+ },
+ "summary": {
+  "photos": 41,
+  "answered": 31,
+  "retakes": 10,
+  "errors": 0,
+  "retake_rate_pct": 24.4,
+  "truncated": 1,
+  "contains_pairs_in_truth": 52,
+  "tp": 35,
+  "fn_missed": 1,
+  "fn_silent": 1,
+  "fp_false_alarms": 4,
+  "fp_where_label_says_traces": 0,
+  "pairs_unanswered_retake": 16,
+  "recall_pct": 97.2,
+  "recall_incl_retakes_pct": 67.3,
+  "precision_pct": 89.7,
+  "traces_pairs_in_truth": 40,
+  "traces_found": 40,
+  "traces_missed": 0,
+  "traces_false_alarms": 0,
+  "fully_correct_pct": 65.9,
+  "fully_correct_with_traces_pct": 65.9,
+  "clean_products": 10,
+  "clean_products_with_any_alarm": 1,
+  "seconds_median": 4.71,
+  "seconds_p90": 12.37,
+  "seconds_mean": 6.06,
+  "seconds_median_answered": 6.12,
+  "seconds_p90_answered": 12.48,
+  "seconds_median_retake": 1.53,
+  "seconds_total": 248.3,
+  "prompt_tokens_mean": 454.0,
+  "completion_tokens_mean": 129.1,
+  "tokens_per_photo_mean": 583.1,
+  "model_calls_mean": 1,
+  "missed_list": [
+   {
+    "code": "8033389262099",
+    "product": "Chele di surimi al gusto di granchio (oggi PESCE)",
+    "allergen": "fish",
+    "silent": true
+   }
+  ],
+  "false_alarm_list": [
+   {
+    "code": "8000080004358",
+    "product": "Marmellata Hero frutti di bosco (Hero)",
+    "allergen": "gluten",
+    "label_says_traces": false
+   },
+   {
+    "code": "5411188115496",
+    "product": "Bevanda di Soia Senza Zuccheri (alpro)",
+    "allergen": "gluten",
+    "label_says_traces": false
+   },
+   {
+    "code": "5411188115496",
+    "product": "Bevanda di Soia Senza Zuccheri (alpro)",
+    "allergen": "milk",
+    "label_says_traces": false
+   },
+   {
+    "code": "20003166",
+    "product": "Fiocchi d'avena (Crownfield)",
+    "allergen": "milk",
+    "label_says_traces": false
+   }
+  ],
+  "traces_missed_list": [],
+  "traces_false_alarm_list": [],
+  "retake_list": [
+   {
+    "code": "8000340473443",
+    "product": "Frutti del bosco Skipper (Skipper)",
+    "error": null
+   },
+   {
+    "code": "8076809513722",
+    "product": "Basilico (Barilla)",
+    "error": null
+   },
+   {
+    "code": "8076809513388",
+    "product": "Arrabbiata (Barilla)",
+    "error": null
+   },
+   {
+    "code": "80052760",
+    "product": "Kinder bueno (Kinder)",
+    "error": null
+   },
+   {
+    "code": "5201054017111",
+    "product": "Yogurt Total 0% (Fage)",
+    "error": null
+   },
+   {
+    "code": "8010721001509",
+    "product": "Parmigiano Reggiano DOP grattugiato fresco (OLUF LORENTZEN AS)",
+    "error": null
+   },
+   {
+    "code": "8076809523547",
+    "product": "Pesto Rosso (Barilla)",
+    "error": null
+   },
+   {
+    "code": "3270190175216",
+    "product": "Arachidi (Carrefour)",
+    "error": null
+   },
+   {
+    "code": "8008530008673",
+    "product": "Vino bianco d'Italia (Cantine Caviro)",
+    "error": null
+   },
+   {
+    "code": "8005840008928",
+    "product": "Gruvi Pistacchio (Sammontana)",
+    "error": null
+   }
+  ]
+ },
+ "rows": [
+  {
+   "code": "3502110003201",
+   "status": "none_found",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 7.525,
+   "prompt_tokens": 594,
+   "completion_tokens": 196,
+   "truncated": false,
+   "error": null,
+   "transcript": "SUCCO DI 12 FRUTTI ARRICCHITO CON VITAMINE C, B1, B2, B6, E E A. PARZIALMENTE DA CONCENTRATO\nIngredienti: Succo di mela da concentrato (50%), succo d'arancia da concentrato (11%), succo d'uva da concentrato (9%), purea di ananas da concentrato (6%), purea di albicocca (6%), purea di pesca (4%), succo di mandarino (4%), succo di cachi (3%), purea di frutto della passione (3%), purea di mango da concentrato (2%), purea di banana (1,5%), succo di limone, vitamina C, B1, B2, B6, E, A.",
+   "model_calls": 1,
+   "wall_seconds": 7.525,
+   "readable": true,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "8000340473443",
+   "status": "retake",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 2.311,
+   "prompt_tokens": 594,
+   "completion_tokens": 20,
+   "truncated": false,
+   "error": null,
+   "transcript": "",
+   "model_calls": 1,
+   "wall_seconds": 2.311,
+   "readable": false,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "retake",
+   "answered": false,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": false,
+   "fully_correct_with_traces": false
+  },
+  {
+   "code": "8076809513722",
+   "status": "retake",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 1.131,
+   "prompt_tokens": 314,
+   "completion_tokens": 13,
+   "truncated": false,
+   "error": null,
+   "transcript": "",
+   "model_calls": 1,
+   "wall_seconds": 1.131,
+   "readable": false,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "retake",
+   "answered": false,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": false,
+   "fully_correct_with_traces": false
+  },
+  {
+   "code": "8076809513388",
+   "status": "retake",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 1.44,
+   "prompt_tokens": 398,
+   "completion_tokens": 20,
+   "truncated": false,
+   "error": null,
+   "transcript": "",
+   "model_calls": 1,
+   "wall_seconds": 1.44,
+   "readable": false,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "retake",
+   "answered": false,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": false,
+   "fully_correct_with_traces": false
+  },
+  {
+   "code": "8052575090025",
+   "status": "none_found",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 4.707,
+   "prompt_tokens": 342,
+   "completion_tokens": 106,
+   "truncated": false,
+   "error": null,
+   "transcript": "Ingredienti: mirtilli neri di bosco* 55%, purea di mele* 40%, edulcorante: eritritolo*, gelfificante: pectina, aroma naturale di stevia. *Biologico. Senza glutine. Edulcorante di origine naturale. Conservare in luogo fresco e asciutto. Dopo l'apertura conservare",
+   "model_calls": 1,
+   "wall_seconds": 4.707,
+   "readable": true,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": [
+     "Senza glutine"
+    ]
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "8000080004358",
+   "status": "contains",
+   "pred_contains": [
+    "gluten"
+   ],
+   "pred_traces": [],
+   "seconds": 11.468,
+   "prompt_tokens": 538,
+   "completion_tokens": 269,
+   "truncated": false,
+   "error": null,
+   "transcript": "Confezione di frutti di bosco a ridotto contenuto calorico. Con edulcoranti.\nIngredienti: mirtilli, fragole, succo di more da concentrato, lampioni, acqua,\nedulcoranti (sciroppo di sorbitolo, glicosidi steviolici, surcaloso,\nacesulfame K), succo concentrato di limone, gelificante (pectina),\nconservante (succo concentrato di potassio), stabilizzante (cloruro di calcio).\nUn consumo eccessivo può avere effetti lassativi.\nFrutta utilizzata: 50 g per 100 g.\n+80% kcal rispetto ai valori medi della confettura Hero. Conservare in frigorifero dopo apertura. Consumare entro alcuni giorni.\n\nSecca glutine Vegano\nProdotto in Spagna per Hero Italia Spa, via Leoni, 4 - 37121 Verona\nDa consumarsi preferibilmente entro il lotto:\n07/01/2021\n07:06",
+   "model_calls": 1,
+   "wall_seconds": 11.468,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "gluten": [
+      "glutine"
+     ]
+    },
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "contains",
+   "answered": true,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [
+    "gluten"
+   ],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": false,
+   "fully_correct_with_traces": false
+  },
+  {
+   "code": "5449000214799",
+   "status": "none_found",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 5.986,
+   "prompt_tokens": 594,
+   "completion_tokens": 116,
+   "truncated": false,
+   "error": null,
+   "transcript": "Boisson rafraîchissante aux extraits végétaux, avec édulcorants. Ingrédients : eau gazéifiée ; colorant : E150d ; acidifiant : acide phosphorique ; édulcorants : aspartame, acésulfame-K ; arômes naturels contenant caféine ; correcteur d'acidité : citrates de sodium. Contient une source de phénylalanine.",
+   "model_calls": 1,
+   "wall_seconds": 5.986,
+   "readable": true,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "8001440001376",
+   "status": "none_found",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 2.033,
+   "prompt_tokens": 370,
+   "completion_tokens": 37,
+   "truncated": false,
+   "error": null,
+   "transcript": "Ingredienti: ceci secchi reidratati, acqua, sale.",
+   "model_calls": 1,
+   "wall_seconds": 2.033,
+   "readable": true,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "5449000255426",
+   "status": "none_found",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 6.139,
+   "prompt_tokens": 398,
+   "completion_tokens": 145,
+   "truncated": false,
+   "error": null,
+   "transcript": "INGREDIENTI: acqua, estratto di tè nero**, acidificanti acido citrico e acido malico, correttori di acidità citrato trisodico e gluconato di sodio, succo di pesca da concentrato (0.1%), aromi naturali, edulcoranti ciclamatto di sodio, acesulfame K e sucralosio, antiossidante acido ascorbico, estratto di rosa.\n**Certificato Rainforest Alliance. Per info: www.rainforest-alliance.org",
+   "model_calls": 1,
+   "wall_seconds": 6.139,
+   "readable": true,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "3083680025881",
+   "status": "none_found",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 1.948,
+   "prompt_tokens": 314,
+   "completion_tokens": 36,
+   "truncated": false,
+   "error": null,
+   "transcript": "INGREDIENTI: mais dolce in grani, acqua, sale.",
+   "model_calls": 1,
+   "wall_seconds": 1.948,
+   "readable": true,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "80052760",
+   "status": "retake",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 1.328,
+   "prompt_tokens": 258,
+   "completion_tokens": 20,
+   "truncated": false,
+   "error": null,
+   "transcript": "",
+   "model_calls": 1,
+   "wall_seconds": 1.328,
+   "readable": false,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "retake",
+   "answered": false,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [
+    "gluten",
+    "milk",
+    "nuts",
+    "soy"
+   ],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": false,
+   "fully_correct_with_traces": false
+  },
+  {
+   "code": "8076800376999",
+   "status": "contains",
+   "pred_contains": [
+    "eggs",
+    "gluten"
+   ],
+   "pred_traces": [],
+   "seconds": 2.635,
+   "prompt_tokens": 230,
+   "completion_tokens": 50,
+   "truncated": false,
+   "error": null,
+   "transcript": "PASTA ALL'UOVO - LASAGNE Ingredienti: semola di grano duro, uova fresche di categoria A (19.36%).",
+   "model_calls": 1,
+   "wall_seconds": 2.635,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "gluten": [
+      "semola",
+      "grano"
+     ],
+     "eggs": [
+      "UOVO",
+      "uova"
+     ]
+    },
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "eggs",
+    "gluten"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "8008343201179",
+   "status": "contains",
+   "pred_contains": [
+    "gluten"
+   ],
+   "pred_traces": [
+    "soy"
+   ],
+   "seconds": 5.958,
+   "prompt_tokens": 314,
+   "completion_tokens": 149,
+   "truncated": false,
+   "error": null,
+   "transcript": "GNOCCHI DI PATATE. Ingredienti: Patate fresche 80%, semola di grano duro 10%, fecola di patate 6,5%, farina di riso 1,5%, sale 1,4%, correttore di acidità: acido lattico 0,45%, conservante: acido sorbico 0,08%, aroma naturale 0,06%, curcuma 0,01%. Può contenere tracce di soia. Il prodotto va conservato in luogo fresco e",
+   "model_calls": 1,
+   "wall_seconds": 5.958,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "gluten": [
+      "semola",
+      "grano"
+     ]
+    },
+    "traces": {
+     "soy": [
+      "soia"
+     ]
+    },
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "gluten"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [
+    "soy"
+   ],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "8001665124621",
+   "status": "contains",
+   "pred_contains": [
+    "eggs",
+    "gluten",
+    "milk"
+   ],
+   "pred_traces": [
+    "celery",
+    "crustaceans",
+    "fish",
+    "molluscs",
+    "mustard",
+    "nuts",
+    "soy"
+   ],
+   "seconds": 7.947,
+   "prompt_tokens": 342,
+   "completion_tokens": 199,
+   "truncated": false,
+   "error": null,
+   "transcript": "INGREDIENTI: Ripieno 50%: ricotta 39% (siero di latte, latte, sale), spinaci 20%, siero di latte in polvere, olio di girasole, pangrattato (farina di grano tenero, acqua, sale, lievito). formaggio mascarpone, amidi, fibre vegetali (di mais e patata), fiocco di patate, aromi naturali, sale, aglio, noce moscata. Pasta 50%: farina di grano tenero, uovo 30%, semola di grano duro. Allergeni: vedi ingredienti in grassetto. Può contenere frutta a guscio, pesce, crostacei, molluschi, senape, soia, sedano.",
+   "model_calls": 1,
+   "wall_seconds": 7.947,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "gluten": [
+      "grano",
+      "semola"
+     ],
+     "eggs": [
+      "uovo"
+     ],
+     "milk": [
+      "ricotta",
+      "siero di latte",
+      "latte",
+      "formaggio",
+      "mascarpone"
+     ]
+    },
+    "traces": {
+     "crustaceans": [
+      "crostacei"
+     ],
+     "fish": [
+      "pesce"
+     ],
+     "soy": [
+      "soia"
+     ],
+     "nuts": [
+      "frutta a guscio"
+     ],
+     "celery": [
+      "sedano"
+     ],
+     "mustard": [
+      "senape"
+     ],
+     "molluscs": [
+      "molluschi"
+     ]
+    },
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "eggs",
+    "gluten",
+    "milk"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [
+    "celery",
+    "crustaceans",
+    "fish",
+    "molluscs",
+    "mustard",
+    "nuts",
+    "soy"
+   ],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "3046920029759",
+   "status": "traces",
+   "pred_contains": [],
+   "pred_traces": [
+    "milk",
+    "nuts",
+    "soy"
+   ],
+   "seconds": 4.586,
+   "prompt_tokens": 510,
+   "completion_tokens": 94,
+   "truncated": false,
+   "error": null,
+   "transcript": "Cioccolato fondente extra\nCacao: 90% minimo\nIngredienti: pasta di cacao, burro di cacao, cacao magro in polvere,\nzucchero.\nPuò contenere nocciole, mandorle,\naltra frutta a guscio, latte, soia.",
+   "model_calls": 1,
+   "wall_seconds": 4.586,
+   "readable": true,
+   "found_words": {
+    "contains": {},
+    "traces": {
+     "soy": [
+      "soia"
+     ],
+     "milk": [
+      "latte"
+     ],
+     "nuts": [
+      "nocciole",
+      "mandorle",
+      "frutta a guscio"
+     ]
+    },
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [
+    "milk",
+    "nuts",
+    "soy"
+   ],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "20095291",
+   "status": "contains",
+   "pred_contains": [
+    "soy"
+   ],
+   "pred_traces": [
+    "milk",
+    "nuts"
+   ],
+   "seconds": 10.337,
+   "prompt_tokens": 426,
+   "completion_tokens": 256,
+   "truncated": false,
+   "error": null,
+   "transcript": "IT CH Cioccolato fondente. Cacao: 70% min. nel cioccolato fondente.\nIngredienti: massa di cacao, zucchero, burro di cacao, emulsionante: lecitine (soia); estratto di vaniglia. Può contenere tracce di frutta a guscio e latte. Il 40% della massa di cacao proviene da piantagioni selezionate dell'Ecuador. Conservare in luogo fresco e asciutto.\nDa consumarsi preferibilmente entro (in confezione integra): vedere stampa.\nIncanto interno: C/PAP 82 (Carta). Astuccio: PAP 21 (Carta). Raccolta differenziata.\nVerifica le disposizioni del tuo Comune.\n► Per la realizzazione di questo prodotto il cacao certificato Fairtrade può essere mescolato con cacao non certificato nel rispetto del bilancio di massa. Per informazioni: info.fairtrade.net/sourcing",
+   "model_calls": 1,
+   "wall_seconds": 10.337,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "soy": [
+      "soia"
+     ]
+    },
+    "traces": {
+     "milk": [
+      "latte"
+     ],
+     "nuts": [
+      "frutta a guscio"
+     ]
+    },
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "soy"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [
+    "milk",
+    "nuts"
+   ],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "80177173",
+   "status": "contains",
+   "pred_contains": [
+    "milk",
+    "nuts",
+    "soy"
+   ],
+   "pred_traces": [],
+   "seconds": 3.654,
+   "prompt_tokens": 342,
+   "completion_tokens": 83,
+   "truncated": false,
+   "error": null,
+   "transcript": "Ingredienti: zucchero, olio di palma, NOCCIOLE (13%), LATTE scremato in polvere (8,7%), cacao magro (7,4%), emulsionanti: lecitine (SOIA), vanillina. Senza glutine.",
+   "model_calls": 1,
+   "wall_seconds": 3.654,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "soy": [
+      "SOIA"
+     ],
+     "milk": [
+      "LATTE"
+     ],
+     "nuts": [
+      "NOCCIOLE"
+     ]
+    },
+    "traces": {},
+    "claims": [
+     "Senza glutine"
+    ]
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "milk",
+    "nuts",
+    "soy"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "5201054017111",
+   "status": "retake",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 3.7,
+   "prompt_tokens": 902,
+   "completion_tokens": 20,
+   "truncated": false,
+   "error": null,
+   "transcript": "",
+   "model_calls": 1,
+   "wall_seconds": 3.7,
+   "readable": false,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "retake",
+   "answered": false,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [
+    "milk"
+   ],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": false,
+   "fully_correct_with_traces": false
+  },
+  {
+   "code": "8010721001509",
+   "status": "retake",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 2.162,
+   "prompt_tokens": 566,
+   "completion_tokens": 20,
+   "truncated": false,
+   "error": null,
+   "transcript": "",
+   "model_calls": 1,
+   "wall_seconds": 2.162,
+   "readable": false,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "retake",
+   "answered": false,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [
+    "milk"
+   ],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": false,
+   "fully_correct_with_traces": false
+  },
+  {
+   "code": "8004030026018",
+   "status": "contains",
+   "pred_contains": [
+    "fish"
+   ],
+   "pred_traces": [
+    "gluten"
+   ],
+   "seconds": 6.118,
+   "prompt_tokens": 230,
+   "completion_tokens": 151,
+   "truncated": false,
+   "error": null,
+   "transcript": "PIATTO PRONTO DI VEGETALI E TONNO (*TONNETTO STRIATO, KATSUWONUS PELAMIS). Ingredienti: fagiolì rossi 25%, tonno** 23%, mais 22%, olio di semi di maìs 12%, carote 6%, peperoni 6%, sale, aroma. Può contenere cereali contenenti glutine. Senza conservanti. · FERTIGGERICHT MIT GEMÜSE UND THUNFISCH (**ECHTER BONITO,`````",
+   "model_calls": 1,
+   "wall_seconds": 6.118,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "fish": [
+      "TONNO",
+      "THUNFISCH"
+     ]
+    },
+    "traces": {
+     "gluten": [
+      "glutine"
+     ]
+    },
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "fish"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [
+    "gluten"
+   ],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "8004030344938",
+   "status": "contains",
+   "pred_contains": [
+    "fish"
+   ],
+   "pred_traces": [],
+   "seconds": 2.986,
+   "prompt_tokens": 431,
+   "completion_tokens": 59,
+   "truncated": false,
+   "error": null,
+   "transcript": "TONNO ALL'OLIO DI OLIVA\nIngredienti: tonno\n(Thunnus (Neothunnus)\nalbacares), olio di oliva,\nsale.",
+   "model_calls": 1,
+   "wall_seconds": 2.986,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "fish": [
+      "TONNO"
+     ]
+    },
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "fish"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "8076809523547",
+   "status": "retake",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 1.283,
+   "prompt_tokens": 286,
+   "completion_tokens": 20,
+   "truncated": false,
+   "error": null,
+   "transcript": "",
+   "model_calls": 1,
+   "wall_seconds": 1.283,
+   "readable": false,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "retake",
+   "answered": false,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [
+    "eggs",
+    "milk",
+    "nuts"
+   ],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": false,
+   "fully_correct_with_traces": false
+  },
+  {
+   "code": "8076809517751",
+   "status": "contains",
+   "pred_contains": [
+    "eggs",
+    "milk"
+   ],
+   "pred_traces": [],
+   "seconds": 10.997,
+   "prompt_tokens": 258,
+   "completion_tokens": 276,
+   "truncated": false,
+   "error": null,
+   "transcript": "CH-IT-MI - PESTO ALLA CALABRESE CON PEPPERONI, RICOTTA E PEPERONCINO. Ingredienti: peperoni rossi 37%, olio di girasole, ricotta (siero di latte, latte) 14%, copiola, concentrato di pomodoro, sale, zucchero, siero di latte in polvere, Peconino Romano DOP (latte), liozina da uovo, amido di riso, correttore di acidità: acido lattico, peperoncino 0,1%, origano, aroma naturale (latte). Dopo l'apertura conservare in frigorifero e consumare entro 5 giorni. Da consumarsi preferibilmente entro il vedi capsula. Prodotto nello stabilimento di: Via Galileo Galilei 2, 43046 Rubbiano di Ovignano (PR) - Italia. CH-ER-II - SAVIE AUX POIVRONS AVEC FROMAGE RICOTTA ET PIMENT. Ingredientes: poivrons",
+   "model_calls": 1,
+   "wall_seconds": 10.997,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "eggs": [
+      "uovo"
+     ],
+     "milk": [
+      "RICOTTA",
+      "siero di latte",
+      "latte",
+      "FROMAGE"
+     ]
+    },
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "eggs",
+    "milk"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "4056489891529",
+   "status": "contains",
+   "pred_contains": [
+    "peanuts"
+   ],
+   "pred_traces": [
+    "nuts"
+   ],
+   "seconds": 2.956,
+   "prompt_tokens": 314,
+   "completion_tokens": 62,
+   "truncated": false,
+   "error": null,
+   "transcript": "Crema di arachidi spalmabile.*Contiene naturalmente zuccheri.\nIngredienti: 100% arachidi tostate. Può contenere tracce di frutta a guscio.",
+   "model_calls": 1,
+   "wall_seconds": 2.956,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "peanuts": [
+      "arachidi"
+     ]
+    },
+    "traces": {
+     "nuts": [
+      "frutta a guscio"
+     ]
+    },
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "peanuts"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [
+    "nuts"
+   ],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "3270190175216",
+   "status": "retake",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 1.63,
+   "prompt_tokens": 282,
+   "completion_tokens": 19,
+   "truncated": false,
+   "error": null,
+   "transcript": "",
+   "model_calls": 1,
+   "wall_seconds": 1.63,
+   "readable": false,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "retake",
+   "answered": false,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [
+    "peanuts"
+   ],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": false,
+   "fully_correct_with_traces": false
+  },
+  {
+   "code": "7300400117975",
+   "status": "contains",
+   "pred_contains": [
+    "gluten"
+   ],
+   "pred_traces": [
+    "lupin",
+    "milk",
+    "mustard",
+    "sesame",
+    "soy"
+   ],
+   "seconds": 5.451,
+   "prompt_tokens": 734,
+   "completion_tokens": 81,
+   "truncated": false,
+   "error": null,
+   "transcript": "IT - Ingredienti: Farina di segale integrale 110g*, sale. *In g per 100 grammi di prodotto finito. Può contenere tracce di lupini, latte, senape, semi di sesamo e soia.",
+   "model_calls": 1,
+   "wall_seconds": 5.451,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "gluten": [
+      "segale"
+     ]
+    },
+    "traces": {
+     "soy": [
+      "soia"
+     ],
+     "milk": [
+      "latte"
+     ],
+     "mustard": [
+      "senape"
+     ],
+     "sesame": [
+      "semi di sesamo"
+     ],
+     "lupin": [
+      "lupini"
+     ]
+    },
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "gluten"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [
+    "lupin",
+    "milk",
+    "mustard",
+    "sesame",
+    "soy"
+   ],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "8002190002965",
+   "status": "contains",
+   "pred_contains": [
+    "gluten",
+    "sesame"
+   ],
+   "pred_traces": [
+    "eggs",
+    "mustard",
+    "soy"
+   ],
+   "seconds": 12.372,
+   "prompt_tokens": 538,
+   "completion_tokens": 289,
+   "truncated": false,
+   "error": null,
+   "transcript": "INGREDIENTI: farine di cereali 87% (grano tenero tipo 2 48%, grano tenero integrale 20%, segale integrale 9,5%, grano farro 6,5%. mais integrale 3%. sul prodotto finito), segale soffiata 12%, olio di girasole alto oleico, fibra alimentare (inulina), glutine di frumento 1,3%, malto d'orzo (farina, estratto) 1,3%, correttore di acidità (della lievitazione) carbonato acido di sodio, lievito madre naturale (frumento) 1%. semi di sesamo 0,6%, semi di papavero 0,6%, semi di chia (Salvia hispanica) 0,6%, sale marino integrale, lievito per panificazione (lievito di birra). antiossidante: estratto di rosmarino. Può contenere soia, senape e uova. Gli ingredienti evidenziati rendono il prodotto non idoneo al consumo da parte di soggetti allergici o intolleranti a tali sostanze.",
+   "model_calls": 1,
+   "wall_seconds": 12.372,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "gluten": [
+      "grano",
+      "segale",
+      "farro",
+      "glutine",
+      "frumento",
+      "malto",
+      "orzo"
+     ],
+     "sesame": [
+      "semi di sesamo"
+     ]
+    },
+    "traces": {
+     "eggs": [
+      "uova"
+     ],
+     "soy": [
+      "soia"
+     ],
+     "mustard": [
+      "senape"
+     ]
+    },
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "gluten",
+    "sesame"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [
+    "eggs",
+    "mustard",
+    "soy"
+   ],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "8076809520003",
+   "status": "contains",
+   "pred_contains": [
+    "gluten"
+   ],
+   "pred_traces": [
+    "eggs",
+    "milk",
+    "mustard",
+    "nuts",
+    "soy"
+   ],
+   "seconds": 8.064,
+   "prompt_tokens": 566,
+   "completion_tokens": 152,
+   "truncated": false,
+   "error": null,
+   "transcript": "CRACKER ALL'ACQUA CON OLIO DI OLIVA 5,8g*\nIngredienti: farina di frumento 105,7g*, acqua\n29,5g*, olio di oliva 5,8g*, estratto di malto\nd'orzo e mais, sale, correttore di acidità:\ncarbonato acido di sodio.\n*Per 100 grammi di prodotto finito.\nPuò contenere tracce di frutta a guscio,\nlatte, senape, soia e uova.",
+   "model_calls": 1,
+   "wall_seconds": 8.064,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "gluten": [
+      "frumento",
+      "malto",
+      "orzo"
+     ]
+    },
+    "traces": {
+     "eggs": [
+      "uova"
+     ],
+     "soy": [
+      "soia"
+     ],
+     "milk": [
+      "latte"
+     ],
+     "nuts": [
+      "frutta a guscio"
+     ],
+     "mustard": [
+      "senape"
+     ]
+    },
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "gluten"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [
+    "eggs",
+    "milk",
+    "mustard",
+    "nuts",
+    "soy"
+   ],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "5411188115496",
+   "status": "contains",
+   "pred_contains": [
+    "gluten",
+    "milk",
+    "soy"
+   ],
+   "pred_traces": [],
+   "seconds": 8.966,
+   "prompt_tokens": 818,
+   "completion_tokens": 160,
+   "truncated": false,
+   "error": null,
+   "transcript": "Bevanda a base di soia con aggiunta di calcio, iodio, vitamine B2,B12,D2, sterilizzata UHT.\nINGREDIENTI: acqua, semi di soia decorticati [8,7%], correttori di acidità [fosfati di potassio], calcio [carbonato di calcio], aromi, stabilizzante [gomma di gellano], sale marino, ioduro di potassio, vitamine B2, B12, D2.\nSenza latte, derivati del latte e glutine.\nNaturalmente senza lattosio.",
+   "model_calls": 1,
+   "wall_seconds": 8.966,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "gluten": [
+      "glutine"
+     ],
+     "soy": [
+      "soia"
+     ],
+     "milk": [
+      "latte"
+     ]
+    },
+    "traces": {},
+    "claims": [
+     "Senza latte",
+     "senza lattosio"
+    ]
+   },
+   "status_profile_not_in_truth": "contains",
+   "answered": true,
+   "tp": [
+    "soy"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [
+    "gluten",
+    "milk"
+   ],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": false,
+   "fully_correct_with_traces": false
+  },
+  {
+   "code": "8720182394439",
+   "status": "contains",
+   "pred_contains": [
+    "eggs"
+   ],
+   "pred_traces": [],
+   "seconds": 21.987,
+   "prompt_tokens": 734,
+   "completion_tokens": 500,
+   "truncated": true,
+   "error": null,
+   "transcript": "INFORMAZIONI NUTRIZIONALI valori medi del prodotto\nper 100ml per porzione** %* per porzione*\nEnergia 2525 kJ / 614 kcal 379 kJ / 92 kcal\nGrassi 67 g 10 g 5%\ndi cui acidi grassi saturi 8,1 g 1,2 g 14%\nCarboidrati 0,5 g < 0,5 g 6%\ndi cui zuccheri < 0,5 g < 0,5 g < 1%\nProteine 0,8 g 0,5 g < 1%\nSale 1,1 g 0,16 g < 1%\n*% delle assunzioni di riferimento di un adulto medio (8400 kJ / 2000 kcal)\n**1 porzione = 15ml (la confezione contiene 30 porzioni)\n\nMaioneese. Senza glutine.\nIngredienti: olio di semi di girasole 70%, acqua, aceto di vino bianco, tuorlo d'UOVO pasteurizzato (5%), sale,\namido modificato, addensante: gomma di xanthan; succo di limone concentrato, aioni.\n*Basato su dati NielsenIQ RMS, dati riferiti alla categoria maioneese, vendite in volume e valore, anno terminante 09.10.2022, totale Italia (Copyright © 2021, NielsenIQ)\n\nConservare in luogo fresco.\nUna volta aperta la confezione,\nconservare in frigo. Per gustare il prodotto al meglio, consumate preferibilmente entro un mese.\nOve presente Collarino PEF 1\nPlastica: Vaso GL 70 Vetto; Tappo FE 40 Metalli. Segui le indicazioni del tuo Comune.\nDa consumarsi preferibilmente entro il:\nvedi sul vaso",
+   "model_calls": 1,
+   "wall_seconds": 21.987,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "eggs": [
+      "tuorlo",
+      "UOVO"
+     ]
+    },
+    "traces": {},
+    "claims": [
+     "Senza glutine"
+    ]
+   },
+   "status_profile_not_in_truth": "retake",
+   "answered": true,
+   "tp": [
+    "eggs"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "8720182138835",
+   "status": "contains",
+   "pred_contains": [
+    "eggs",
+    "soy"
+   ],
+   "pred_traces": [],
+   "seconds": 4.295,
+   "prompt_tokens": 370,
+   "completion_tokens": 95,
+   "truncated": false,
+   "error": null,
+   "transcript": "Maionese. Senza glutine.\nIngredienti: oli vegetali 70% (girasole, soia), acqua, aceto di vino bianco, tuorlo d'UOVO pastorizzato 5%, sale, amido modificato, addensante: gomma di xanthan; succo di limone concentrato, aromi.",
+   "model_calls": 1,
+   "wall_seconds": 4.295,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "eggs": [
+      "tuorlo",
+      "UOVO"
+     ],
+     "soy": [
+      "soia"
+     ]
+    },
+    "traces": {},
+    "claims": [
+     "Senza glutine"
+    ]
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "eggs",
+    "soy"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "20003166",
+   "status": "contains",
+   "pred_contains": [
+    "gluten",
+    "milk"
+   ],
+   "pred_traces": [],
+   "seconds": 12.557,
+   "prompt_tokens": 650,
+   "completion_tokens": 271,
+   "truncated": false,
+   "error": null,
+   "transcript": "Ingredienti per 1 porzione: 50 g di fiocchi d'avena teneri 5 g di sciroppo d'agave 150 ml di latte intero 1 pizzico di cannella in polvere 50 g di lamponi 50 g di mirtilli\nPreparazione: Scaldare il latte in un pentolino e unire i fiocchi d'avena. Cuocere per ca. 3 - 4 minuti, mescolando spesso per evitare che il porridge si bruci. A fine cottura aggiungere tutti gli altri ingredienti, mescolare e servire.\n\nIT Fiocchi d'avena integrali, teneri. Può contenere tracce di altri cereali contenenti glutine. Conservare in luogo fresco e asciutto, in un contenitore ben chiuso. Da consumarsi preferibilmente entro il (in confezione integra): vedere fondo.\nLidl Italia S.r.l., Via Augusto Rifo 36, I-37040 Arcole (VR)",
+   "model_calls": 1,
+   "wall_seconds": 12.557,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "gluten": [
+      "avena"
+     ],
+     "milk": [
+      "latte"
+     ]
+    },
+    "traces": {
+     "gluten": [
+      "glutine"
+     ]
+    },
+    "claims": []
+   },
+   "status_profile_not_in_truth": "contains",
+   "answered": true,
+   "tp": [
+    "gluten"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [
+    "milk"
+   ],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": false,
+   "fully_correct_with_traces": false
+  },
+  {
+   "code": "4056489296805",
+   "status": "contains",
+   "pred_contains": [
+    "gluten"
+   ],
+   "pred_traces": [
+    "lupin",
+    "milk",
+    "mustard",
+    "nuts",
+    "peanuts",
+    "sesame",
+    "soy"
+   ],
+   "seconds": 12.476,
+   "prompt_tokens": 482,
+   "completion_tokens": 284,
+   "truncated": false,
+   "error": null,
+   "transcript": "Ingredienti: 46% fiocchi di avena' integrale, 14% fiocchi di frumento' integrale, zucchero di canna', sciroppo di glucosio', olio di semi di girasole', cocco' grattugiato, farina di avena' integrale, miele', 1,5% more' liofilizzate, 0,5% lamponi' liofilizzati a pezzetti, 0,5% fragole' liofilizzate a pezzetti, sale marino, antiossidante: estratto ricco di tocoferolo. 'Da agricoltura biologica. Può contenere tracce di arachidi, frutta a guscio (nocciole, mandorle, noci, noci di pecan, noci del Brasile, noci macadamia, pistacchi, noci di acagiù), altri cereali contenenti glutine (orzo, segale), latte, soia, semi di sesamo, senape e lupini. Conservare in luogo fresco e asciutto. Da consumarsi",
+   "model_calls": 1,
+   "wall_seconds": 12.476,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "gluten": [
+      "avena",
+      "frumento"
+     ]
+    },
+    "traces": {
+     "gluten": [
+      "glutine",
+      "orzo",
+      "segale"
+     ],
+     "peanuts": [
+      "arachidi"
+     ],
+     "soy": [
+      "soia"
+     ],
+     "milk": [
+      "latte"
+     ],
+     "nuts": [
+      "frutta a guscio",
+      "nocciole",
+      "mandorle",
+      "noci",
+      "pecan",
+      "noci del Brasile",
+      "macadamia",
+      "pistacchi"
+     ],
+     "mustard": [
+      "senape"
+     ],
+     "sesame": [
+      "semi di sesamo"
+     ],
+     "lupin": [
+      "lupini"
+     ]
+    },
+    "claims": []
+   },
+   "status_profile_not_in_truth": "traces",
+   "answered": true,
+   "tp": [
+    "gluten"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [
+    "lupin",
+    "milk",
+    "mustard",
+    "nuts",
+    "peanuts",
+    "sesame",
+    "soy"
+   ],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "87157451",
+   "status": "contains",
+   "pred_contains": [
+    "gluten",
+    "mustard"
+   ],
+   "pred_traces": [],
+   "seconds": 4.723,
+   "prompt_tokens": 314,
+   "completion_tokens": 114,
+   "truncated": false,
+   "error": null,
+   "transcript": "Senape. Ingredienti: Acqua, semi di senape (17%), aceto di alcool, aceto di malto (orzo), zucchero, sale, miele, spezie, aroma naturale, stabilizzante (gomma xanthan), estratto di paprika. Una volta aperto conservare in frigorifico. Agitare bene prima dell'uso. Da consumarsi preferibilmente entro fine: vedi tappo.",
+   "model_calls": 1,
+   "wall_seconds": 4.723,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "gluten": [
+      "malto",
+      "orzo"
+     ],
+     "mustard": [
+      "Senape"
+     ]
+    },
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "gluten",
+    "mustard"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "8024370104597",
+   "status": "contains",
+   "pred_contains": [
+    "sulphites"
+   ],
+   "pred_traces": [],
+   "seconds": 1.888,
+   "prompt_tokens": 258,
+   "completion_tokens": 39,
+   "truncated": false,
+   "error": null,
+   "transcript": "Ingredienti: Albicocche, conservante ANIDRIDE SOLFOROSA",
+   "model_calls": 1,
+   "wall_seconds": 1.888,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "sulphites": [
+      "ANIDRIDE SOLFOROSA"
+     ]
+    },
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "sulphites"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "8008530008673",
+   "status": "retake",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 1.814,
+   "prompt_tokens": 454,
+   "completion_tokens": 20,
+   "truncated": false,
+   "error": null,
+   "transcript": "",
+   "model_calls": 1,
+   "wall_seconds": 1.814,
+   "readable": false,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "retake",
+   "answered": false,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [
+    "sulphites"
+   ],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": false,
+   "fully_correct_with_traces": false
+  },
+  {
+   "code": "20757809",
+   "status": "contains",
+   "pred_contains": [
+    "sesame"
+   ],
+   "pred_traces": [],
+   "seconds": 18.346,
+   "prompt_tokens": 874,
+   "completion_tokens": 392,
+   "truncated": false,
+   "error": null,
+   "transcript": "Preparazione\na base di ceci con sesamo.\nIngredienti: 55% ceci, olio di colza, acqua, 12%\nsesamo, acetato d'alcol, zucchero, sale, amido modificato,\namido, succo concentrato di limone, 0,2% aglio, spezie, pepe-\nroncino piccante, pianta aromatiche, correttore di acidità: acetati di\nsodio; addensanti: gomma di guar.\nConfezionato in atmosfera protettiva.\nConservare in frigo a max. +7 °C.\nUna volta aperto conservare in frigo e\nconsumare entro 1 giorno. Da consumarsi\npreferibilmente entro il (in confezione\nintegra): vedere bordo del copercchio.\nProdotto in Germania.\n200 g e\nPET\nValori nutrizionali medi /100 g\nEnergia\n1129 kJ/272 kcal\nGrassi\n20,8 g\ndi cui acidi grassi saturi\n1,9 g\nCarboidrati\n12,0 g\ndi cui zuccheri\n2,2 g\nFibre\n5,2 g\nProteine\n6,7 g\nSale\n1,63 g\nProdotto per Lidl Italia Srl, Via Augusto Ruffo 36, I-37040 Arcole (VR), Italia\nET0518901B-2\n20757809",
+   "model_calls": 1,
+   "wall_seconds": 18.346,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "sesame": [
+      "sesamo"
+     ]
+    },
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "sesame"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "8005840008928",
+   "status": "retake",
+   "pred_contains": [],
+   "pred_traces": [],
+   "seconds": 1.13,
+   "prompt_tokens": 258,
+   "completion_tokens": 13,
+   "truncated": false,
+   "error": null,
+   "transcript": "",
+   "model_calls": 1,
+   "wall_seconds": 1.13,
+   "readable": false,
+   "found_words": {
+    "contains": {},
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "retake",
+   "answered": false,
+   "tp": [],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [
+    "gluten",
+    "milk",
+    "nuts",
+    "peanuts",
+    "soy"
+   ],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": false,
+   "fully_correct_with_traces": false
+  },
+  {
+   "code": "7300400118101",
+   "status": "contains",
+   "pred_contains": [
+    "gluten"
+   ],
+   "pred_traces": [
+    "lupin",
+    "milk",
+    "mustard",
+    "sesame",
+    "soy"
+   ],
+   "seconds": 3.535,
+   "prompt_tokens": 258,
+   "completion_tokens": 87,
+   "truncated": false,
+   "error": null,
+   "transcript": "IT - Ingredienti: Farina integrale di segale 77 g*, farina di segale 28 g*, lievito, sale. *In g per 100 g\n di prodotto finito. Può contenere tracce di lupino, latte, senape, semi di sesamo e soia.",
+   "model_calls": 1,
+   "wall_seconds": 3.535,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "gluten": [
+      "segale"
+     ]
+    },
+    "traces": {
+     "soy": [
+      "soia"
+     ],
+     "milk": [
+      "latte"
+     ],
+     "mustard": [
+      "senape"
+     ],
+     "sesame": [
+      "semi di sesamo"
+     ],
+     "lupin": [
+      "lupino"
+     ]
+    },
+    "claims": []
+   },
+   "status_profile_not_in_truth": "traces",
+   "answered": true,
+   "tp": [
+    "gluten"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [
+    "lupin",
+    "milk",
+    "mustard",
+    "sesame",
+    "soy"
+   ],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  },
+  {
+   "code": "8033389262099",
+   "status": "contains",
+   "pred_contains": [
+    "crustaceans",
+    "eggs",
+    "gluten",
+    "soy"
+   ],
+   "pred_traces": [],
+   "seconds": 10.228,
+   "prompt_tokens": 734,
+   "completion_tokens": 214,
+   "truncated": false,
+   "error": null,
+   "transcript": "Ingredienti: SURIMI 40% [GALLINELLA australe (Chelidonichthys kumu), zucchero, polisolfati: E452], acqua, amido di FRUMENTO, pastella 10% (acqua, amido di FRUMENTO, farina di FRUMENTO, sale, colorante: E160-c), pangrattato 7% (farina di FRUMENTO, acqua, olio di SOIA, glucosio, sale, lievito, colorante: E160-c), amido di mais, zucchero, sale, proteine della SOIA. olio di SOIA, estratto di GRANCHIO, esaltatore di sapidita: E621 (glutammato monosodico), UOVO. Chela di GRANCHIO.",
+   "model_calls": 1,
+   "wall_seconds": 10.229,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "gluten": [
+      "FRUMENTO"
+     ],
+     "crustaceans": [
+      "GRANCHIO"
+     ],
+     "eggs": [
+      "UOVO"
+     ],
+     "soy": [
+      "SOIA"
+     ]
+    },
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "contains",
+   "answered": true,
+   "tp": [
+    "crustaceans",
+    "eggs",
+    "gluten",
+    "soy"
+   ],
+   "fn": [
+    "fish"
+   ],
+   "fn_silent": [
+    "fish"
+   ],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": false,
+   "fully_correct_with_traces": false
+  },
+  {
+   "code": "80228486",
+   "status": "contains",
+   "pred_contains": [
+    "sulphites"
+   ],
+   "pred_traces": [],
+   "seconds": 7.485,
+   "prompt_tokens": 426,
+   "completion_tokens": 146,
+   "truncated": false,
+   "error": null,
+   "transcript": "Zutaten: Weinessig, konzentrierter Traubenmost, gekochter Traubenmost, Farbstoff: E 150d. Enthält Sulfite.\nIngrediants: vinaigre de vin, moût de raisin concentré, moût de raisin cuit, colorant: caramel E 150d. Contient sulfites.\nIngredienti: aceto di vino, mosto d'uve concentrato, mosto cotto, colorante caramello E 150d. Contiene solfiti.",
+   "model_calls": 1,
+   "wall_seconds": 7.485,
+   "readable": true,
+   "found_words": {
+    "contains": {
+     "sulphites": [
+      "Sulfite",
+      "sulfites",
+      "solfiti"
+     ]
+    },
+    "traces": {},
+    "claims": []
+   },
+   "status_profile_not_in_truth": "none_found",
+   "answered": true,
+   "tp": [
+    "sulphites"
+   ],
+   "fn": [],
+   "fn_silent": [],
+   "fp": [],
+   "fp_is_truth_trace": [],
+   "unanswered": [],
+   "traces_tp": [],
+   "traces_fn": [],
+   "traces_fp": [],
+   "fully_correct": true,
+   "fully_correct_with_traces": true
+  }
+ ],
+ "server_requests_seen": 47,
+ "own_requests": 46,
+ "other_requests_during_run": 1,
+ "other_requests_note": "counted after the run from the LM Studio server log, same method as eval.py",
+ "photos_in_run": 46,
+ "rescored": "2026-12-05T12:46:36"
+}

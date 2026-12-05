@@ -1,0 +1,5 @@
+# LabelGuard - Python 3.12
+# The pipeline itself (allergens.py, reader.py, check.py, speak.py) needs only Pillow;
+# the model call uses the standard library (urllib) and speech uses Windows' built-in voice.
+gradio==5.31.0
+pillow

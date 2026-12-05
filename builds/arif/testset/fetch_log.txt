@@ -1,0 +1,8 @@
+3560070717712: dropped, image too small (300x85)
+8017759011708: dropped, image too small (943x144)
+8005110170300: dropped, image too small (1989x151)
+8076800195057: dropped, image too small (1615x157)
+8076802085738: dropped, image too small (1126x150)
+3046920022606: dropped, image too small (261x106)
+en:tofu: wanted 1, got 0
+80970934: dropped, image too small (527x197)

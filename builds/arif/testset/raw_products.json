@@ -1,0 +1,1368 @@
+[
+ {
+  "allergens": "en:orange",
+  "allergens_tags": [
+   "en:orange"
+  ],
+  "brands": "Tropicana",
+  "categories_tags": [
+   "en:beverages-and-beverages-preparations",
+   "en:plant-based-foods-and-beverages",
+   "en:beverages",
+   "en:fruit-based-foods-and-beverages",
+   "en:plant-based-beverages",
+   "en:fruit-based-beverages",
+   "en:juices-and-nectars",
+   "en:fruit-juices",
+   "en:multifruit-juices",
+   "en:multivitamin-juices",
+   "en:squeezed-fruit-juices",
+   "en:mixed-fruits-pure-multivitamin-juice",
+   "en:squeezed-multifruit-juices"
+  ],
+  "code": "3502110003201",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/350/211/000/3201/ingredients_fr.97.400.jpg",
+  "ingredients_text": "Jus et purées de fruits (pomme, orange, raisin, ananas, abricot, pêche, mandarine, kaki, fruit de la passion, mangue, banane, citron),vitamines C, B1, B2, B6, E,bêta-carotène.",
+  "ingredients_text_it": "Succo di mela da concentrato (50%), succo d'arancia da concentrato (11%), succo d'uva da concentrato (9%), purea di ananas da concentrato (6%), purea di albicocca (6%), purea di pesca (4%), succo di mandarino (4%), succo di cachi (3%), purea di frutto della passione (3%), purea di mango da concentrato (2%), purea di banana (1,5%), succo di limone, vitamina C, B1, B2, B6, E, A.",
+  "lang": "fr",
+  "product_name": "Tropicana Multivitamines 1 L",
+  "product_name_it": "Tropicana multivitaminico",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "",
+  "allergens_tags": [],
+  "brands": "Skipper, Zuegg",
+  "categories_tags": [
+   "en:beverages-and-beverages-preparations",
+   "en:plant-based-foods-and-beverages",
+   "en:beverages",
+   "en:fruit-based-foods-and-beverages",
+   "en:plant-based-beverages",
+   "en:fruit-based-beverages",
+   "en:juices-and-nectars",
+   "en:fruit-juices"
+  ],
+  "code": "8000340473443",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/800/034/047/3443/ingredients_it.13.400.jpg",
+  "ingredients_text": "Frutta 65% (succo di mela da concentrato AS am dua rossa da concentrato 18%, puree e succhi di frutti di bosco bocetrato 12,75% (fragola, ribes nero, lampone, mirtillo)), acqua, tab d carota nera e ribes nero, aromi naturali. SENZA GLUTINE",
+  "ingredients_text_it": "Frutta 65% (succo di mela da concentrato AS am dua rossa da concentrato 18%, puree e succhi di frutti di bosco bocetrato 12,75% (fragola, ribes nero, lampone, mirtillo)), acqua, tab d carota nera e ribes nero, aromi naturali. SENZA GLUTINE",
+  "lang": "it",
+  "product_name": "Frutti del bosco Skipper",
+  "product_name_it": "Frutti del bosco Skipper",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "",
+  "allergens_tags": [],
+  "brands": "Barilla, Barilla G. e R. Fratelli SpA",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:fruits-and-vegetables-based-foods",
+   "en:vegetable-based-foods-and-beverages",
+   "en:condiments",
+   "en:vegetables-based-foods",
+   "en:tomatoes-and-their-products",
+   "en:sauces",
+   "en:meal-sauces",
+   "en:tomato-sauces",
+   "en:cooking-sauces",
+   "en:tomato-sauces-with-basil",
+   "nl:Kruidenierswaren/Droge voeding",
+   "nl:Sauzen (warm/koud)"
+  ],
+  "code": "8076809513722",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/807/680/951/3722/ingredients_fr.146.400.jpg",
+  "ingredients_text": "Pulpe de tomates 72%, concentré de tomates 14%, oignons, huile de tournesol, basilic 2%, sucre, sel, arôme naturel.",
+  "ingredients_text_it": "Polpa di pomodoro 14%, cipolla, olio di girasole, basilico 2%, zucchero, sale, aromi naturali.",
+  "lang": "fr",
+  "product_name": "Basilico",
+  "product_name_it": "Basilico",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "",
+  "allergens_tags": [],
+  "brands": "Barilla, Barilla G. e R. Fratelli SpA",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:fruits-and-vegetables-based-foods",
+   "en:vegetable-based-foods-and-beverages",
+   "en:condiments",
+   "en:vegetables-based-foods",
+   "en:tomatoes-and-their-products",
+   "en:sauces",
+   "en:pasta-sauces",
+   "en:tomato-sauces",
+   "en:arrabbiata-sauces",
+   "en:cooking-sauces"
+  ],
+  "code": "8076809513388",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/807/680/951/3388/ingredients_it.1804.400.jpg",
+  "ingredients_text": "Polpa di pomodoro 70%, concentrato di pomodoro 13%, cipolla, olio di girasole, peperoni rossi 2%, aglio, prezzemolo, sale, zucchero, peperoncino 0,1%, aroma naturale",
+  "ingredients_text_it": "Polpa di pomodoro 70%, concentrato di pomodoro 13%, cipolla, olio di girasole, peperoni rossi 2%, aglio, prezzemolo, sale, zucchero, peperoncino 0,1%, aroma naturale",
+  "lang": "it",
+  "product_name": "Arrabbiata",
+  "product_name_it": "Arrabbiata",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "",
+  "allergens_tags": [],
+  "brands": "Delizie dal Sole",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:cereals-and-potatoes",
+   "en:meals",
+   "en:seeds",
+   "en:cereals-and-their-products",
+   "en:cereal-grains",
+   "en:cereal-semolinas",
+   "en:rices",
+   "en:wheat-semolinas",
+   "en:durum-wheat-semolinas",
+   "en:parboiled-rices",
+   "en:durum-wheat-semolinas-for-couscous"
+  ],
+  "code": "8017596070340",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/801/759/607/0340/ingredients_en.51.400.jpg",
+  "ingredients_text": "Riso Integrale U Parboiled PER LE TUE INSALATE DI RISO O RISO RIBE INTEGI Origine del riso: Italia, Modalità d'uso: Cuoc % AR VALORI NUTRIZIONALI MEDI PER POVPREČNA HRANILNA VREDNOST NA PROSJEČNA HRANJIVA VRIJEDNOST NA % AR % PV % PU* ** % PV % PU* 14 minuti, Da consumarsi preferi Confezione sottovuoto Conservare in luogo fr 1493 kJ |",
+  "ingredients_text_it": "Riso Integrale U Parboiled PER LE TUE INSALATE DI RISO O RISO RIBE INTEGI Origine del riso: Italia, Modalità d'uso: Cuoc % AR VALORI NUTRIZIONALI MEDI PER POVPREČNA HRANILNA VREDNOST NA PROSJEČNA HRANJIVA VRIJEDNOST NA % AR % PV % PU* ** % PV % PU* 14 minuti, Da consumarsi preferi Confezione sottovuoto Conservare in luogo fr 1493 kJ |",
+  "lang": "it",
+  "product_name": "Riso Integrale Parboiled",
+  "product_name_it": "Riso Integrale Parboiled",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "",
+  "allergens_tags": [],
+  "brands": "Monini",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:fats",
+   "en:olive-tree-products",
+   "en:vegetable-fats",
+   "en:vegetable-oils",
+   "en:olive-oils",
+   "en:virgin-olive-oils",
+   "en:extra-virgin-olive-oils"
+  ],
+  "code": "80053835",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/000/008/005/3835/ingredients_it.98.400.jpg",
+  "ingredients_text": "Extra Virgin Olive Oil",
+  "ingredients_text_it": "Extra Virgin Olive Oil",
+  "lang": "it",
+  "product_name": "Monini\tClassico Extra Virgin Olive Oil",
+  "product_name_it": "Monini\tClassico Extra Virgin Olive Oil",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "",
+  "allergens_tags": [],
+  "brands": "Rigoni di Asiago",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:breakfasts",
+   "en:fruit-based-foods-and-beverages",
+   "en:fruits-and-vegetables-based-foods",
+   "en:spreads",
+   "en:fruit-based-foods",
+   "en:plant-based-spreads",
+   "en:sweet-spreads",
+   "en:fruit-and-vegetable-preserves",
+   "en:fruit-preserves",
+   "en:jams",
+   "en:fruit-jams",
+   "en:berry-jams",
+   "en:blueberry-jams",
+   "en:bilberry-jams",
+   "it:Marmellate di mirtilli neri"
+  ],
+  "code": "8052575090025",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/805/257/509/0025/ingredients_it.16.400.jpg",
+  "ingredients_text": "Mirtilli neri* 55%, purea di mele* 40%, edulcorante: eritritolo, gelificante: pectina, aroma naturale di stevia",
+  "ingredients_text_it": "Mirtilli neri* 55%, purea di mele* 40%, edulcorante: eritritolo, gelificante: pectina, aroma naturale di stevia",
+  "lang": "it",
+  "product_name": "Natù mirtilli neri di bosco",
+  "product_name_it": "Natù mirtilli neri di bosco",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "",
+  "allergens_tags": [],
+  "brands": "Hero",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:breakfasts",
+   "en:fruit-based-foods-and-beverages",
+   "en:fruits-and-vegetables-based-foods",
+   "en:spreads",
+   "en:fruit-based-foods",
+   "en:plant-based-spreads",
+   "en:sweet-spreads",
+   "en:fruit-and-vegetable-preserves",
+   "en:fruit-preserves",
+   "en:jams",
+   "en:fruit-jams",
+   "en:mixed-jams",
+   "en:berry-jams",
+   "en:mixed-fruit-jams",
+   "en:mixed-berry-jams"
+  ],
+  "code": "8000080004358",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/800/008/000/4358/ingredients_it.18.400.jpg",
+  "ingredients_text": "mirtilli, fragole, succo di more da concentrato, lamponi, acqua edulcoranti (sciroppo di sorbitolo, glicosidi steviolici, sucralosio, acesulfame K), succO concentrato di limone, gelificante (pectina), conservante (sorbato di potassio), stabilizzante (cloruro di calcio).",
+  "ingredients_text_it": "mirtilli, fragole, succo di more da concentrato, lamponi, acqua edulcoranti (sciroppo di sorbitolo, glicosidi steviolici, sucralosio, acesulfame K), succO concentrato di limone, gelificante (pectina), conservante (sorbato di potassio), stabilizzante (cloruro di calcio).",
+  "lang": "it",
+  "product_name": "Marmellata Hero frutti di bosco",
+  "product_name_it": "Marmellata Hero frutti di bosco",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "",
+  "allergens_tags": [],
+  "brands": "Coca-Cola",
+  "categories_tags": [
+   "en:beverages-and-beverages-preparations",
+   "en:beverages",
+   "en:non-alcoholic-beverages",
+   "en:soft-drinks",
+   "en:artificially-sweetened-beverages",
+   "en:carbonated-drinks",
+   "en:flavoured-soft-drinks",
+   "en:diet-beverages",
+   "en:sodas",
+   "en:colas",
+   "en:diet-sodas",
+   "en:cola-sodas-without-caffeine",
+   "en:diet-cola-soft-drink",
+   "en:sweetened-beverages"
+  ],
+  "code": "5449000214799",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/544/900/021/4799/ingredients_fr.390.400.jpg",
+  "ingredients_text": "Eau gazéifiée; colorant: E150d; acidifiant: acide phosphorique; édulcorants: aspartame, acésulfame-K, glycosides de stéviol produits par voie enzymatique; arômes naturels; arôme caféine; correcteur d'acidité: citrates de Sodium",
+  "ingredients_text_it": "Ingrédients : eau gazéifiée; colorant : E150d; acidifiant: acide phosphorique; edulcorants: aspartame, acésulfame-K; arômes naturels dont cafeine; correcteur d'acidité: citrates de sodium.\r\nContient une source de phénylalanine.",
+  "lang": "fr",
+  "product_name": "Coca-Cola sans sucres",
+  "product_name_it": "Coca-Cola Zero",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "",
+  "allergens_tags": [],
+  "brands": "Lidl, Maribel",
+  "categories_tags": [
+   "en:breakfasts",
+   "en:spreads",
+   "en:sweet-spreads",
+   "en:bee-products",
+   "en:farming-products",
+   "en:sweeteners",
+   "en:honeys",
+   "en:flower-honeys",
+   "fr:miels-cremeux"
+  ],
+  "code": "20276515",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/000/002/027/6515/ingredients_en.51.400.jpg",
+  "ingredients_text": "Miel biologique.",
+  "ingredients_text_it": "Miele di fiori",
+  "lang": "fr",
+  "product_name": "Miel de fleurs crémeux",
+  "product_name_it": "Miele di fiori",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "",
+  "allergens_tags": [],
+  "brands": "Valfrutta",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:legumes-and-their-products",
+   "en:canned-foods",
+   "en:legumes",
+   "en:seeds",
+   "en:canned-plant-based-foods",
+   "en:legume-seeds",
+   "en:pulses",
+   "en:chickpeas",
+   "en:canned-legumes",
+   "en:canned-chickpeas"
+  ],
+  "code": "8001440001376",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/800/144/000/1376/ingredients_it.46.400.jpg",
+  "ingredients_text": "Ceci secchi reidratati, acqua, sale",
+  "ingredients_text_it": "Ceci secchi reidratati, acqua, sale",
+  "lang": "it",
+  "product_name": "Ceci italiani",
+  "product_name_it": "Ceci italiani",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "",
+  "allergens_tags": [],
+  "brands": "Fuzetea",
+  "categories_tags": [
+   "en:beverages-and-beverages-preparations",
+   "en:beverages",
+   "en:artificially-sweetened-beverages",
+   "en:diet-beverages",
+   "en:tea-based-beverages",
+   "en:iced-teas",
+   "en:light-iced-teas",
+   "en:sweetened-beverages"
+  ],
+  "code": "5449000255426",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/544/900/025/5426/ingredients_en.16.400.jpg",
+  "ingredients_text": "eau : extrait de thé noir+ (0.12%): acidifiants: acide citrique, acide malique ; correcteurs d'acidité: citrates de sodium, gluconate de sodium: jus de pêche à base de concentré (0.1%); arômes naturels arôme naturel de rose; édulcorants: cyclamate de sodium, acésulfame-K, sucralose; antioxydant : acide ascorbique ; extrait de rose. *Certifié Rainforest Alliance.",
+  "ingredients_text_it": "Acqua, estratto di tè nero**, acidificanti acido citrico e acido malico, correttori di acidità cit bisodico e gluconato di sodio, succo di pesca da concentrato (0.1%), aromi naturali, edulcorat dlammato di sodio, acesulfame K e sucralosio, antiossidante acido ascorbico, estratto di rosa",
+  "lang": "fr",
+  "product_name": "Fuze Tea",
+  "product_name_it": "Fuze Tea",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "",
+  "allergens_tags": [],
+  "brands": "Dennree, Bonduelle",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:cereals-and-potatoes",
+   "en:fruits-and-vegetables-based-foods",
+   "en:seeds",
+   "en:vegetable-based-foods-and-beverages",
+   "en:canned-foods",
+   "en:cereals-and-their-products",
+   "en:vegetables-based-foods",
+   "en:canned-plant-based-foods",
+   "en:processed-vegetables",
+   "en:canned-vegetables",
+   "en:cereal-grains",
+   "en:canned-cereals",
+   "en:corn",
+   "en:canned-corn",
+   "en:sweet-corn",
+   "en:canned-sweet-corn"
+  ],
+  "code": "3083680025881",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/308/368/002/5881/ingredients_fr.163.400.jpg",
+  "ingredients_text": "Maïs doux en grains sans OGM (Organisme Génétiquement Modifié), eau, sel. Contient des sucres naturellement présents.",
+  "ingredients_text_it": "Mais dolce in grani, acqua, sale.",
+  "lang": "fr",
+  "product_name": "Maïs SSA 1/2",
+  "product_name_it": "Mais 1/2",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "gluten, lait, fruits à coque, soja",
+  "allergens_tags": [
+   "en:gluten",
+   "en:milk",
+   "en:nuts",
+   "en:soybeans"
+  ],
+  "brands": "Ferrero Technical Services Srl, Nutella biscuits",
+  "categories_tags": [
+   "en:snacks",
+   "en:sweet-snacks",
+   "en:biscuits-and-cakes",
+   "en:biscuits-and-crackers",
+   "en:biscuits",
+   "en:biscuits-cookies-shelf-stable",
+   "en:Biscotti",
+   "en:Snack dolci"
+  ],
+  "code": "8000500310427",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/800/050/031/0427/ingredients_fr.475.400.jpg",
+  "ingredients_text": "Pâte à tartiner aux NOISETTES et au cacao 40% (sucre, huile de palme, NOISETTES 13%**, LAIT écrémé en poudre 8,7%**, cacao maigre 7,4%**, émulsifiants : lécithines [SOJA]; vanilline), farine de FROMENT 32,5%, graisses végétales (palme, palmiste), sucre de canne (contient BLE) 8,5%, LACTOSE, son de BLE, LAIT en poudre, miel, poudres à lever (diphosphate disodique, carbonate acide de sodium, carbonate acide d'ammonium), farine d'ORGE malté, cacao maigre en poudre, sel, extrait en poudre de malt d'ORGE et de maïs, amidon de FROMENT, émulsifiants: lécithines [SOJA]; vanilline.",
+  "ingredients_text_it": "Crema alle nocciole e al cacao 81,5% (zucchero, olio di palma, nocciole 13%, latte scremato in polvere 8,7%, cacao magro 7,4%, emulsionanti: lecitine (soia); vanillina), cialda 16% (farina di frumento, lievito di birra, estratto di malto d'orzo, sale, latte scremato in polvere, emulsionanti: lecitine (soia), proteine di frumento, proteine del latte), chicchi di soia 2,5%.",
+  "lang": "fr",
+  "product_name": "Biscuits NUTELLA Biscuits Noisettes et Cacao x22 - 304g",
+  "product_name_it": "Nutella B-ready",
+  "traces": "moutarde",
+  "traces_tags": [
+   "en:mustard"
+  ]
+ },
+ {
+  "allergens": "gluten, lait, fruits à coque, soja",
+  "allergens_tags": [
+   "en:gluten",
+   "en:milk",
+   "en:nuts",
+   "en:soybeans"
+  ],
+  "brands": "Kinder",
+  "categories_tags": [
+   "en:snacks",
+   "en:sweet-snacks",
+   "en:cocoa-and-its-products",
+   "en:confectioneries",
+   "en:chocolate-candies",
+   "en:bars",
+   "en:candy-chocolate-bars"
+  ],
+  "code": "80052760",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/000/008/005/2760/ingredients_en.474.400.jpg",
+  "ingredients_text": "Chocolat au LAIT_31,5%, sucre, huile de palme, farine de blé, noisettes 10,8%, lait écrémé en poudre 8,5%, lait en poudre 5,5%, chocolat noir 1,5%, cacao maigre, lécithines, carbonate acide de sodium, sel, vanilline.",
+  "ingredients_text_it": "Cioccolato al LATTE 31,5% (zucchero, burro di cacao, pasta di cacao, LATTE Scremato in polvere, BURRO anidro, emulsionanti: lecitine (SOIA); vanillina), zucchero, olio di palma, farina di FRUMENTO, NOCCIOLE (10,8%), LATTE Scremato in polvere, LATTE intero in polvere, cioccolato extra (zucchero, pasta di cacao, burro di cacao, emulsionanti: lecitine (SOIA); vanillina), cacao magro, emulsionante: lecitine (SOIA), agenti levitanti (carbonato acido di sodio, carbonato acido d'ammonio), sale, vanillina. Sul totale: latte scremato e latte intero in polvere e componenti solidi del latte 19,5%.",
+  "lang": "fr",
+  "product_name": "Kinder bueno",
+  "product_name_it": "Kinder bueno",
+  "traces": "gluten, lait, fruits à coque, soja",
+  "traces_tags": [
+   "en:gluten",
+   "en:milk",
+   "en:nuts",
+   "en:soybeans"
+  ]
+ },
+ {
+  "allergens": "gluten, soja",
+  "allergens_tags": [
+   "en:gluten",
+   "en:soybeans"
+  ],
+  "brands": "Oreo",
+  "categories_tags": [
+   "en:snacks",
+   "en:sweet-snacks",
+   "en:biscuits-and-cakes",
+   "en:biscuits-and-crackers",
+   "en:biscuits",
+   "en:biscuits-cookies-shelf-stable"
+  ],
+  "code": "7622300336738",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/762/230/033/6738/ingredients_en.208.400.jpg",
+  "ingredients_text": "Farine de BLÉ, sucre, huiles végétales (palme, palmiste), cacao maigre en poudre 4,6 %, amidon de BLÉ, sirop de glucose-fructose, poudre à lever (carbonate acide de potassium, carbonate acide d'ammonium, carbonate acide de sodium), sel, émulsifiants (lécithine de SOJA, lécithine de tournesol), arôme (vanille),",
+  "ingredients_text_it": "Farina di FRUMENTO, zucchero, olio di palma, olio di colza, cacao magro in polvere 4,3%, amido di FRUMENTO, sciroppo di glucosie-fruttosio, agenti lievitanti (carbonati di ammonio, carbonati di pota carbonati di sodio), sale, emulsionante (lecitine di SOIA), correttore E midità lin) aroma",
+  "lang": "nl",
+  "product_name": "OREO ORIGINAL",
+  "product_name_it": "Oreo Original",
+  "traces": "melk",
+  "traces_tags": [
+   "en:milk"
+  ]
+ },
+ {
+  "allergens": "uova, glutine",
+  "allergens_tags": [
+   "en:eggs",
+   "en:gluten"
+  ],
+  "brands": "Barilla, Barilla G. e R. Fratelli SpA",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:cereals-and-potatoes",
+   "en:cereals-and-their-products",
+   "en:pastas-and-dumplings",
+   "en:pastas",
+   "en:cereal-pastas",
+   "en:durum-wheat-pasta",
+   "en:dry-pastas",
+   "en:egg-pastas",
+   "en:dry-egg-pastas",
+   "en:lasagna-sheets",
+   "fr:Lasagnes à garnir aux œufs"
+  ],
+  "code": "8076800376999",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/807/680/037/6999/ingredients_it.295.400.jpg",
+  "ingredients_text": "Semola di grano duro, uova fresche di categoria A (19.36%).",
+  "ingredients_text_it": "Semola di grano duro, uova fresche di categoria A (19.36%).",
+  "lang": "it",
+  "product_name": "Lasagne all'uovo",
+  "product_name_it": "Lasagne all'uovo",
+  "traces": "senape, soia",
+  "traces_tags": [
+   "en:mustard",
+   "en:soybeans"
+  ]
+ },
+ {
+  "allergens": "gluten, soja",
+  "allergens_tags": [
+   "en:gluten",
+   "en:soybeans"
+  ],
+  "brands": "Rummo",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:cereals-and-potatoes",
+   "en:pastas-and-dumplings",
+   "en:potatoes-and-their-products",
+   "en:gnocchi",
+   "en:potato-gnocchi",
+   "nl:Kruidenierswaren/Droge voeding"
+  ],
+  "code": "8008343201179",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/800/834/320/1179/ingredients_en.76.400.jpg",
+  "ingredients_text": "Pomme de terre fraîches 80%,semoule de blé dur 10%, amidon de pomme de terre 6,5%, farine de riz 1,5%, sel, acide lactique, acide sorbique, arôme naturel, curcuma.",
+  "ingredients_text_it": "Patate fresche 80%, semola di grano duro 10%, fecola di patate 6,5%, farina di riso 1,5%, sale 1,4%, correttore di acidità: acido lattico 0,45%, conservante: acido sorbico 0,08%, aroma naturale 0,06%, curcuma 0,01%, Può contenere tracce di soia,",
+  "lang": "fr",
+  "product_name": "Gnocchi di Patate",
+  "product_name_it": "Gnocchi di Patate",
+  "traces": "soja",
+  "traces_tags": [
+   "en:soybeans"
+  ]
+ },
+ {
+  "allergens": "uova, glutine, latte",
+  "allergens_tags": [
+   "en:eggs",
+   "en:gluten",
+   "en:milk"
+  ],
+  "brands": "Rana, Rana",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:meals",
+   "en:pasta-dishes",
+   "en:pastas",
+   "en:pastas-and-dumplings",
+   "en:stuffed-pastas",
+   "en:egg-pastas",
+   "en:fresh-pasta",
+   "en:tortellini",
+   "en:fresh-egg-pasta",
+   "en:tortelloni",
+   "it:Stuffed fresh egg pasta"
+  ],
+  "code": "8001665124621",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/800/166/512/4621/ingredients_it.49.400.jpg",
+  "ingredients_text": "Ripieno 50%: (ricotta 39% (siero di latte, latte, sale), spinaci 20%, siero di latte in polvere, olio di girasole, pangrattato (farina di grano tenero, acqua, sale, lievito). formaggio mascarpone, amidi, fibre vegetali (di mais e patata), fiocco di patate, aromi naturali, sale, aglio, noce moscata). \n\nPasta 50%:( farina di grano tenero, uovo 30%, semola di grano duro. Allergeni: vedi ingredienti in grassetto).\n\nPuò contenere frutta a guscio, pesce crostacei, molluschi, senape, soia, sedano.",
+  "ingredients_text_it": "Ripieno 50%: (ricotta 39% (siero di latte, latte, sale), spinaci 20%, siero di latte in polvere, olio di girasole, pangrattato (farina di grano tenero, acqua, sale, lievito). formaggio mascarpone, amidi, fibre vegetali (di mais e patata), fiocco di patate, aromi naturali, sale, aglio, noce moscata). \n\nPasta 50%:( farina di grano tenero, uovo 30%, semola di grano duro. Allergeni: vedi ingredienti in grassetto).\n\nPuò contenere frutta a guscio, pesce crostacei, molluschi, senape, soia, sedano.",
+  "lang": "it",
+  "product_name": "Ravioli Ricotta e Spinaci",
+  "product_name_it": "Ravioli Ricotta e Spinaci",
+  "traces": "sedano, crostacei, pesce, molluschi, senape, frutta a guscio, soia",
+  "traces_tags": [
+   "en:celery",
+   "en:crustaceans",
+   "en:fish",
+   "en:molluscs",
+   "en:mustard",
+   "en:nuts",
+   "en:soybeans"
+  ]
+ },
+ {
+  "allergens": "",
+  "allergens_tags": [],
+  "brands": "Lindt",
+  "categories_tags": [
+   "en:snacks",
+   "en:sweet-snacks",
+   "en:cocoa-and-its-products",
+   "en:chocolates",
+   "en:chocolate-bars",
+   "en:dark-chocolates",
+   "en:dark-chocolate-bars",
+   "en:extra-fine-dark-chocolates",
+   "en:Botanas",
+   "en:Cacao y sus productos",
+   "en:Chocolates negros",
+   "en:Chocolates negros extra finos",
+   "en:Snacks dulces"
+  ],
+  "code": "3046920029759",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/304/692/002/9759/ingredients_en.566.400.jpg",
+  "ingredients_text": "Cocoa mass, cocoa butter, low fat cocoa powder, sugar",
+  "ingredients_text_it": "Pasta di cacao, burro di cacao, cacao magro in polvere, zucchero. Può contenere nocciole, mandorle, altra frutta a guscio, latte, soia.",
+  "lang": "en",
+  "product_name": "Extra fine dark chocolate",
+  "product_name_it": "Fondente Prodigioso 90% Cacao",
+  "traces": "nuts, milk, soybeans",
+  "traces_tags": [
+   "en:milk",
+   "en:nuts",
+   "en:soybeans"
+  ]
+ },
+ {
+  "allergens": "soia",
+  "allergens_tags": [
+   "en:soybeans"
+  ],
+  "brands": "J. D. Gross (Lidl)",
+  "categories_tags": [
+   "en:snacks",
+   "en:sweet-snacks",
+   "en:cocoa-and-its-products",
+   "en:chocolates",
+   "en:chocolate-bars",
+   "en:dark-chocolates",
+   "en:dark-chocolate-bars",
+   "en:dark-chocolate-bars-with-70-cocoa-or-more"
+  ],
+  "code": "20095291",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/000/002/009/5291/ingredients_en.266.400.jpg",
+  "ingredients_text": "Massa di cacao, zucchero, burro di cacao, emulsionante: lecitine (soia); estratto di vaniglia",
+  "ingredients_text_it": "Massa di cacao, zucchero, burro di cacao, emulsionante: lecitine (soia); estratto di vaniglia",
+  "lang": "it",
+  "product_name": "Cioccolato fondente",
+  "product_name_it": "Cioccolato fondente",
+  "traces": "latte, frutta a guscio",
+  "traces_tags": [
+   "en:milk",
+   "en:nuts"
+  ]
+ },
+ {
+  "allergens": "milk, nuts, soybeans, eggs",
+  "allergens_tags": [
+   "en:eggs",
+   "en:milk",
+   "en:nuts",
+   "en:soybeans"
+  ],
+  "brands": "Ferrero",
+  "categories_tags": [
+   "en:breakfasts",
+   "en:spreads",
+   "en:sweet-spreads",
+   "fr:pates-a-tartiner",
+   "en:hazelnut-spreads",
+   "en:chocolate-spreads",
+   "en:cocoa-and-hazelnuts-spreads",
+   "en:Hazelnut spread with cocoa"
+  ],
+  "code": "80177173",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/000/008/017/7173/ingredients_en.491.400.jpg",
+  "ingredients_text": "SUGAR, PALM OIL, HAZELNUTS (13%), SKIMMED COW MILK POWDER (8.7%), LOW FAT COCOA POWDER (7.4%), EMULSIFIER (LECITHIN - INS 322), NATURE-IDENTICAL FLAVOURING SUBSTANCE-VANILLIN.",
+  "ingredients_text_it": "Zucchero, olio di palma, _NOCCIOLE_ (13%), _LATTE_ scremato in polvere (8,7%), cacao magro (7,4%), emulsionanti: lecitine (_SOIA_), vanillina.",
+  "lang": "en",
+  "product_name": "Nutella",
+  "product_name_it": "",
+  "traces": "nuts, milk, soybeans",
+  "traces_tags": [
+   "en:milk",
+   "en:nuts",
+   "en:soybeans"
+  ]
+ },
+ {
+  "allergens": "latte",
+  "allergens_tags": [
+   "en:milk"
+  ],
+  "brands": "Fage",
+  "categories_tags": [
+   "en:dairies",
+   "en:fermented-foods",
+   "en:fermented-milk-products",
+   "en:desserts",
+   "en:dairy-desserts",
+   "en:fermented-dairy-desserts",
+   "en:yogurts"
+  ],
+  "code": "5201054017111",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/520/105/401/7111/ingredients_en.29.400.jpg",
+  "ingredients_text": "Latte scremato, fermenti lattici vivi.",
+  "ingredients_text_it": "Latte scremato, fermenti lattici vivi.",
+  "lang": "it",
+  "product_name": "Yogurt Total 0%",
+  "product_name_it": "Yogurt Total 0%",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "milk",
+  "allergens_tags": [
+   "en:milk"
+  ],
+  "brands": "OLUF LORENTZEN AS",
+  "categories_tags": [
+   "en:dairies",
+   "en:fermented-foods",
+   "en:fermented-milk-products",
+   "en:cheeses",
+   "en:fresh-foods",
+   "en:cow-cheeses",
+   "en:firm-ripened-cheeses",
+   "en:hard-cheeses",
+   "en:italian-cheeses",
+   "en:extra-hard-cheeses",
+   "en:grated-cheese",
+   "en:parmigiano-reggiano"
+  ],
+  "code": "8010721001509",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/801/072/100/1509/ingredients_en.54.400.jpg",
+  "ingredients_text": "milk, salt, rennet",
+  "ingredients_text_it": "_latte_, sale, gaglio",
+  "lang": "en",
+  "product_name": "Parmigiano Reggiano Revet Fersk Parmesan DOP 60g",
+  "product_name_it": "Parmigiano Reggiano DOP grattugiato fresco",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "pesce",
+  "allergens_tags": [
+   "en:fish",
+   "en:gluten"
+  ],
+  "brands": "Insalatissime - Rio Mare - Bolton-Gruppe, Rio Mare",
+  "categories_tags": [
+   "en:seafood",
+   "en:fishes-and-their-products",
+   "en:canned-foods",
+   "en:fishes",
+   "en:meals",
+   "en:canned-seafood",
+   "en:fatty-fishes",
+   "en:prepared-salads",
+   "en:canned-fishes",
+   "en:salads-with-egg-or-meat-or-fish",
+   "en:tunas",
+   "en:canned-tunas",
+   "en:meals-with-fish",
+   "en:salads-with-fish",
+   "en:tuna-salads",
+   "en:albacore"
+  ],
+  "code": "8004030026018",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/800/403/002/6018/ingredients_en.169.400.jpg",
+  "ingredients_text": "Fagioli rossi 25%, tonno** 23%, mais 22%, olio di semi di mais 12%, carote 6%, peperoni 6%, sale, aroma. Può contenere cereali contenenti glutine.",
+  "ingredients_text_it": "Fagioli rossi 25%, tonno** 23%, mais 22%, olio di semi di mais 12%, carote 6%, peperoni 6%, sale, aroma. Può contenere cereali contenenti glutine.",
+  "lang": "it",
+  "product_name": "Rio mare Light tuna salad",
+  "product_name_it": "Rio mare Light tuna salad",
+  "traces": "glutine",
+  "traces_tags": [
+   "en:gluten"
+  ]
+ },
+ {
+  "allergens": "pesce",
+  "allergens_tags": [
+   "en:fish"
+  ],
+  "brands": "Rio Mare",
+  "categories_tags": [
+   "en:seafood",
+   "en:fishes-and-their-products",
+   "en:canned-foods",
+   "en:fishes",
+   "en:canned-seafood",
+   "en:fatty-fishes",
+   "en:canned-fishes",
+   "en:tunas",
+   "en:canned-tunas",
+   "en:tunas-in-oil",
+   "en:tuna-in-olive-oil"
+  ],
+  "code": "8004030344938",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/800/403/034/4938/ingredients_en.111.400.jpg",
+  "ingredients_text": "tonno, olio di oliva, sale",
+  "ingredients_text_it": "tonno, olio di oliva, sale",
+  "lang": "it",
+  "product_name": "tonno rio mare oliva",
+  "product_name_it": "tonno rio mare oliva",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "eggs, milk, nuts",
+  "allergens_tags": [
+   "en:eggs",
+   "en:milk",
+   "en:nuts"
+  ],
+  "brands": "Barilla",
+  "categories_tags": [
+   "en:condiments",
+   "en:sauces",
+   "en:pestos",
+   "en:cooking-sauces",
+   "en:red-pestos"
+  ],
+  "code": "8076809523547",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/807/680/952/3547/ingredients_en.463.400.jpg",
+  "ingredients_text": "Tomato pulp 37%, sunflower oil, tomato concentrate 15%, Grana Padano PDO cheese (milk, lysozyme from egg), cashews, sugar, salt, basil, Balsamic Vinegar of Modena (wine vinegar, cooked grape must) 2%, whey powder (milk), Pecorino Romano PDO cheese (sheep's milk), rice starch, garlic, acidity regulator: lactic acid, natural flavouring (milk).",
+  "ingredients_text_it": "Polpa di pomodoro 37%, olio di girasole, concentrato di pomodoro 15%, Grana Padano DOP (latte, lisozima da uovo), anacardi, zucchero, sale, basilico, Aceto Balsamico di Modena IGP 2% (aceto di vino, mosto d'uva cotto), siero di latte in polvere, Pecorino Romano DOP (latte di pecora), amido di riso, aglio, correttore di acidità (acido lattico), aroma naturale (latte). Origine del pomodoro: Italia. Può contenere tracce di: altra frutta a guscio.",
+  "lang": "en",
+  "product_name": "Pesto Rosso 200g",
+  "product_name_it": "Pesto Rosso",
+  "traces": "nuts",
+  "traces_tags": [
+   "en:nuts"
+  ]
+ },
+ {
+  "allergens": "œufs, lait",
+  "allergens_tags": [
+   "en:eggs",
+   "en:milk"
+  ],
+  "brands": "Barilla",
+  "categories_tags": [
+   "en:condiments",
+   "en:sauces",
+   "en:pestos",
+   "en:cooking-sauces",
+   "en:pesto-alla-calabrese",
+   "en:red-pestos"
+  ],
+  "code": "8076809517751",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/807/680/951/7751/ingredients_en.275.400.jpg",
+  "ingredients_text": "Poivrons rouges 37%, huile de tournesol, fromage ricotta 14% (lactosérum (LAIT), LAIT), oignons, concentré de tomates, sel, sucre, lactosérum en poudre (LAIT), fromage Pecorino Romano AOP (LAIT de brebis), fromage Grana Padano AOP (LAIT, lysozyme d'OEUF), amidon de riz, correcteur d'acidité : acide lactique, piment 0,1%, origan, arôme naturel (LAIT).",
+  "ingredients_text_it": "peperoni rossi 37%, olio di semi di girasole, ricotta (siero di latte, latte) 14% siroppo di glucosio, cipolla, concentrato di pomodoro 3%, sale, siero di latte in polvere, Pecerino Romano DOP 1,6%, Grana Padano 1,4% (risozima da uovo), amido di riso, zucchero, correttore di acidità: acido lattico, peperonicino 0,1%, origano 0,08%, aroma naturale (latte)",
+  "lang": "fr",
+  "product_name": "Pesto alla Calabrese 190g",
+  "product_name_it": "Pesto alla Calabrese",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "arachidi",
+  "allergens_tags": [
+   "en:peanuts"
+  ],
+  "brands": "Maribel",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:legumes-and-their-products",
+   "en:spreads",
+   "en:plant-based-spreads",
+   "en:oilseed-purees",
+   "en:legume-butters",
+   "en:peanut-butters",
+   "en:Vegan",
+   "it:Burro-d-arachidi"
+  ],
+  "code": "4056489891529",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/405/648/989/1529/ingredients_en.38.400.jpg",
+  "ingredients_text": "100% arachidi tostate.",
+  "ingredients_text_it": "100% arachidi tostate.",
+  "lang": "it",
+  "product_name": "Crema di Arachidi Maribel",
+  "product_name_it": "Crema di Arachidi Maribel",
+  "traces": "frutta a guscio",
+  "traces_tags": [
+   "en:nuts"
+  ]
+ },
+ {
+  "allergens": "arachides",
+  "allergens_tags": [
+   "en:peanuts"
+  ],
+  "brands": "Carrefour",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:legumes-and-their-products",
+   "en:snacks",
+   "en:legumes",
+   "en:salty-snacks",
+   "en:nuts-and-their-products",
+   "en:nuts",
+   "en:roasted-nuts",
+   "en:peanuts",
+   "en:salted-nuts",
+   "en:peanut-grilled-salted",
+   "en:roasted-peanuts",
+   "en:salted-peanuts"
+  ],
+  "code": "3270190175216",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/327/019/017/5216/ingredients_fr.48.400.jpg",
+  "ingredients_text": "Cacahuètes (_arachides_) 97% (origine Argentine ou Brésil ou Etats-Unis), sel, dextrose, arômes, épices (piment, oignon), colorant: extrait de paprika, fibre de canne à sucre, épaississant : gomme arabique.\n\nPeut contenir des traces de fruits à coque.",
+  "ingredients_text_it": "Arachidi (_arachidi_) 97% (origine: Nord America o Sud America), sale, destrosio, aromi naturali, aroma, aroma di affumicatura, spezia: peperoncino, colorante: estratto di paprica, addensante: gomma arabica.\nPuò contenere frutta a guscio.",
+  "lang": "fr",
+  "product_name": "Cacahuètes",
+  "product_name_it": "Arachidi",
+  "traces": "fruits à coque",
+  "traces_tags": [
+   "en:nuts"
+  ]
+ },
+ {
+  "allergens": "",
+  "allergens_tags": [],
+  "brands": "wasa",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:frozen-foods",
+   "en:snacks",
+   "en:cereals-and-potatoes",
+   "en:salty-snacks",
+   "en:appetizers",
+   "en:biscuits-and-crackers",
+   "en:cereals-and-their-products",
+   "en:breads",
+   "en:crackers-appetizers",
+   "en:crispbreads",
+   "it:panificati",
+   "it:sostitutivo-del-pane"
+  ],
+  "code": "7300400117975",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/730/040/011/7975/ingredients_it.95.400.jpg",
+  "ingredients_text": "Farina di segale integrale 110g, sale. può contenere tracce di lupini, latte, senape, semi di sesamo, soia",
+  "ingredients_text_it": "Farina di segale integrale 110g, sale. può contenere tracce di lupini, latte, senape, semi di sesamo, soia",
+  "lang": "it",
+  "product_name": "Wasa integrale",
+  "product_name_it": "Wasa integrale",
+  "traces": "lupini, latte, senape, semi di sesamo, soia, glutine",
+  "traces_tags": [
+   "en:gluten",
+   "en:lupin",
+   "en:milk",
+   "en:mustard",
+   "en:sesame-seeds",
+   "en:soybeans"
+  ]
+ },
+ {
+  "allergens": "glutine, semi di sesamo",
+  "allergens_tags": [
+   "en:gluten",
+   "en:sesame-seeds"
+  ],
+  "brands": "Galbusera",
+  "categories_tags": [
+   "en:snacks",
+   "en:salty-snacks",
+   "en:appetizers",
+   "en:biscuits-and-crackers",
+   "en:crackers-appetizers",
+   "en:crackers"
+  ],
+  "code": "8002190002965",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/800/219/000/2965/ingredients_it.53.400.jpg",
+  "ingredients_text": "Farine di cereali 87% (grano tenero tipo 2 48%, grano tenero integrale 20%, segale integrale 9,5%, grano farro 6,5%, mais integrale 3%, sul prodotto finito), segale soffiata 12%, olio di girasole alto oleico, fibra alimentare (inulina), glutine di frumento 1,3%, malto d'orzo (farina, estratto) 1,3%, correttore di acidità (della lievitazione) carbonato acido di sodio. lievito madre naturale (frumento) 1%, semi di sesamo 0,6%, semi di papavero 0,6%, semi di chia (Salvia hispanica) 0.6%, sale marino integrale, lievito per panificazione (lievito di birra), antiossidante: estratto di rosmarino. Può contenere soia, senape e uova.",
+  "ingredients_text_it": "Farine di cereali 87% (grano tenero tipo 2 48%, grano tenero integrale 20%, segale integrale 9,5%, grano farro 6,5%, mais integrale 3%, sul prodotto finito), segale soffiata 12%, olio di girasole alto oleico, fibra alimentare (inulina), glutine di frumento 1,3%, malto d'orzo (farina, estratto) 1,3%, correttore di acidità (della lievitazione) carbonato acido di sodio. lievito madre naturale (frumento) 1%, semi di sesamo 0,6%, semi di papavero 0,6%, semi di chia (Salvia hispanica) 0.6%, sale marino integrale, lievito per panificazione (lievito di birra), antiossidante: estratto di rosmarino. Può contenere soia, senape e uova.",
+  "lang": "it",
+  "product_name": "Più integrali Ricchi di Fibre Segale",
+  "product_name_it": "Più integrali Ricchi di Fibre Segale",
+  "traces": "uova, senape, soia",
+  "traces_tags": [
+   "en:eggs",
+   "en:mustard",
+   "en:soybeans"
+  ]
+ },
+ {
+  "allergens": "glutine",
+  "allergens_tags": [
+   "en:gluten"
+  ],
+  "brands": "Mulino Bianco",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:snacks",
+   "en:cereals-and-potatoes",
+   "en:salty-snacks",
+   "en:appetizers",
+   "en:biscuits-and-crackers",
+   "en:cereals-and-their-products",
+   "en:breads",
+   "en:crackers-appetizers",
+   "en:breadsticks"
+  ],
+  "code": "8076809520003",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/807/680/952/0003/ingredients_en.83.400.jpg",
+  "ingredients_text": "Farina di frumento, acqua, olio di oliva 5.8%, estratto di malto d'orzo e mais, sale, carbonato acido di sodio.",
+  "ingredients_text_it": "Farina di frumento, acqua, olio di oliva 5.8%, estratto di malto d'orzo e mais, sale, carbonato acido di sodio.",
+  "lang": "it",
+  "product_name": "Fiori d'acqua",
+  "product_name_it": "Fiori d'acqua",
+  "traces": "uova, latte, senape, frutta a guscio, soia",
+  "traces_tags": [
+   "en:eggs",
+   "en:milk",
+   "en:mustard",
+   "en:nuts",
+   "en:soybeans"
+  ]
+ },
+ {
+  "allergens": "Soja",
+  "allergens_tags": [
+   "en:soybeans"
+  ],
+  "brands": "alpro",
+  "categories_tags": [
+   "en:beverages-and-beverages-preparations",
+   "en:beverages"
+  ],
+  "code": "5411188115496",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/541/118/811/5496/ingredients_de.117.400.jpg",
+  "ingredients_text": "SOJABASIS (98,8%) (Wasser, geschälte SOJABOHNEN (8,7%)), Säureregulator (Kaliumphosphate), Calcium (Calciumcarbonat), Aromen, Meersalz, Stabilisator (Gellan), Vitamine (B2, B12, D2)",
+  "ingredients_text_it": "Acqua, semi di soia decorticati (8,7%), correttori di acidità (fosfati di potassio), calcio (carbonato di calcio), aromi, stabilizzante (gomma di gellano), sale marino, ioduro di potassio, vitamine B2, B12, D2. Senza latte, derivati del latte e glutine. Naturalmente senza lattosio.",
+  "lang": "de",
+  "product_name": "Soja Milch",
+  "product_name_it": "Bevanda di Soia Senza Zuccheri",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "uova",
+  "allergens_tags": [
+   "en:eggs"
+  ],
+  "brands": "Calvé",
+  "categories_tags": [
+   "en:condiments",
+   "en:sauces",
+   "en:emulsified-sauces",
+   "en:mayonnaises"
+  ],
+  "code": "8720182394439",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/872/018/239/4439/ingredients_it.62.400.jpg",
+  "ingredients_text": "Olio di semi di girasole 70%, acqua, aceto di vino bianco, tuorlo d'uovo, sale, amido modificato, addensante: gomma di xanthan; succo di limone concentrato, aromi.",
+  "ingredients_text_it": "Olio di semi di girasole 70%, acqua, aceto di vino bianco, tuorlo d'uovo, sale, amido modificato, addensante: gomma di xanthan; succo di limone concentrato, aromi.",
+  "lang": "it",
+  "product_name": "Maionese ml 450 calve",
+  "product_name_it": "Maionese ml 450 calve",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "uova, soia",
+  "allergens_tags": [
+   "en:eggs",
+   "en:soybeans"
+  ],
+  "brands": "Calvé",
+  "categories_tags": [
+   "en:condiments",
+   "en:sauces",
+   "en:emulsified-sauces",
+   "en:mayonnaises",
+   "it:groceries"
+  ],
+  "code": "8720182138835",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/872/018/213/8835/ingredients_en.55.400.jpg",
+  "ingredients_text": "Oli vegetali 70% (girasole, soia), acqua, aceto di vino bianco, tuorlo d'UOVO pastorizzato 5%, sale, amido modificato, addensante: gomma dixanthan, succo di limone concentrato, aromi,",
+  "ingredients_text_it": "Oli vegetali 70% (girasole, soia), acqua, aceto di vino bianco, tuorlo d'UOVO pastorizzato 5%, sale, amido modificato, addensante: gomma dixanthan, succo di limone concentrato, aromi,",
+  "lang": "it",
+  "product_name": "Maionese Classica",
+  "product_name_it": "Maionese Classica",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "gluten",
+  "allergens_tags": [
+   "en:gluten"
+  ],
+  "brands": "Crownfield",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:breakfasts",
+   "en:cereals-and-potatoes",
+   "en:cereals-and-their-products",
+   "en:breakfast-cereals",
+   "en:flakes",
+   "en:cereal-flakes",
+   "en:extruded-flakes",
+   "en:rolled-flakes",
+   "en:rolled-oats",
+   "en:flocons d'avoine",
+   "ro:Cereale"
+  ],
+  "code": "20003166",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/000/002/000/3166/ingredients_ca.60.400.jpg",
+  "ingredients_text": "100% flocons d'avoine complets.",
+  "ingredients_text_it": "Fiocchi d'avena",
+  "lang": "en",
+  "product_name": "FLOCONS D'AVOINE",
+  "product_name_it": "Fiocchi d'avena",
+  "traces": "gluten",
+  "traces_tags": [
+   "en:gluten"
+  ]
+ },
+ {
+  "allergens": "Gluten",
+  "allergens_tags": [
+   "en:gluten"
+  ],
+  "brands": "Crownfield, Lidl",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:breakfasts",
+   "en:cereals-and-potatoes",
+   "en:fruit-based-foods-and-beverages",
+   "en:fruits-and-vegetables-based-foods",
+   "en:cereals-and-their-products",
+   "en:fruit-based-foods",
+   "en:fruits",
+   "en:breakfast-cereals",
+   "en:berries",
+   "en:cereals-with-fruits",
+   "en:mueslis",
+   "en:crunchy-mueslis",
+   "en:mueslis-with-fruits",
+   "en:crunchy-mueslis-with-fruits"
+  ],
+  "code": "4056489296805",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/405/648/929/6805/ingredients_en.76.400.jpg",
+  "ingredients_text": "46% Hafervollkornflocken, 14% Weizenvollkornflocken, Rohrzucker, Glukosesirup, Sonnenblumenöl, Kokosraspel, Hafervollkornmehl, Honig, 1,5% gefriergetrocknete Brombeeren, 0,5% gefriergetrocknete Himbeere, 0,5% gefriergetrocknete Erdbeerstücke, Meersalz, Antioxidationsmittel: stark tocopherolhaltige Extrakte",
+  "ingredients_text_it": "46% fiocchi di, avena' integrale, 14% fiocchi di frumento' integrale, zucchero di canna', sciroppo di glucosio', olio di semi di girasole', cocco' grattugiato, farina di avena' integrale, miele, 1,5% more' liofilizzate, 0,5% lamponi¹ liofilizzati a pezzetti, 0,5% fragole' liofilizzate a pezzetti, sale marino, antiossidante: estratto ricco di tocoferolo. 'Da agricoltura biologica. Può contenere tracce di arachidi, frutta a guscio (nocciole, mandorle, noci, noci di pecan, noci del Brasile, noci macadamia, pistacchi, noci di acagiù), altri cereali contenenti glutine (orzo, segale), latte, soia, semi di sesamo, senape e lupini.",
+  "lang": "de",
+  "product_name": "Bio Knusper Müsli Früchte",
+  "product_name_it": "",
+  "traces": "Milch, Schalenfrüchte, Erdnüsse, Sesam, Soja",
+  "traces_tags": [
+   "en:milk",
+   "en:nuts",
+   "en:peanuts",
+   "en:sesame-seeds",
+   "en:soybeans"
+  ]
+ },
+ {
+  "allergens": "gluten, mustard",
+  "allergens_tags": [
+   "en:gluten",
+   "en:mustard"
+  ],
+  "brands": "Heinz",
+  "categories_tags": [
+   "en:condiments",
+   "en:sauces",
+   "en:mustards",
+   "en:mustard-sauces"
+  ],
+  "code": "87157451",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/000/008/715/7451/ingredients_es.66.400.jpg",
+  "ingredients_text": "water, mustard seeds, malt vinegar (barley), sugar, salt, honey, spices, natural aroma, thickening (xanthan gum), paprika extract,",
+  "ingredients_text_it": "Acqua, semi di senape (17%), aceto di alcool, aceto di malto (orzo), zucchero, sale, miele, spezie, aroma naturale, stabilizzante (gomma di xanthan), estratto di paprica.",
+  "lang": "en",
+  "product_name": "Mostarda Heinz Yellow Top Down 220 ml",
+  "product_name_it": "Yellow Mustard - Senape classica",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "anidride solforosa e solfiti",
+  "allergens_tags": [
+   "en:sulphur-dioxide-and-sulphites"
+  ],
+  "brands": "Penny",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:fruit-based-foods-and-beverages",
+   "en:fruits-and-vegetables-based-foods",
+   "en:fruit-based-foods",
+   "en:dried-products",
+   "en:dried-plant-based-foods",
+   "en:dried-fruits",
+   "en:dried-apricots"
+  ],
+  "code": "8024370104597",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/802/437/010/4597/ingredients_it.10.400.jpg",
+  "ingredients_text": "Albicocche, conservante ANIDRIDE SOLFOROSA",
+  "ingredients_text_it": "Albicocche, conservante ANIDRIDE SOLFOROSA",
+  "lang": "it",
+  "product_name": "Albicocche essiccate",
+  "product_name_it": "Albicocche essiccate",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "anidride solforosa e solfiti",
+  "allergens_tags": [
+   "en:sulphur-dioxide-and-sulphites"
+  ],
+  "brands": "Cantine Caviro, Tavernello",
+  "categories_tags": [
+   "en:beverages-and-beverages-preparations",
+   "en:beverages",
+   "en:alcoholic-beverages",
+   "en:wines",
+   "en:white-wines"
+  ],
+  "code": "8008530008673",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/800/853/000/8673/ingredients_it.9.400.jpg",
+  "ingredients_text": "Uva, mosto d'uva concentrato, anidride solforosa, metabisolfito di potassio, acido tartarico ([L(+)-])",
+  "ingredients_text_it": "Uva, mosto d'uva concentrato, anidride solforosa, metabisolfito di potassio, acido tartarico ([L(+)-])",
+  "lang": "it",
+  "product_name": "Vino bianco d'Italia",
+  "product_name_it": "Vino bianco d'Italia",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "Sesam",
+  "allergens_tags": [
+   "en:sesame-seeds"
+  ],
+  "brands": "Vemondo",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:condiments",
+   "en:spreads",
+   "en:plant-based-spreads",
+   "en:salted-spreads",
+   "en:sauces",
+   "en:dips",
+   "en:hummus",
+   "en:classic-hummus"
+  ],
+  "code": "20757809",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/000/002/075/7809/ingredients_de.181.400.jpg",
+  "ingredients_text": "55% Kichererbsen, Rapsöl, Trinkwasser, 12% Sesam, Branntweinessig, Zucker, Speisesalz, modifizierte Stärke, Stärke, Zitronensaftkonzentrat, Knoblauch, Gewürze, Chili, Kräuter, Säureregulator (Natriumacetate), Verdickungsmittel (Guarkernmehl)",
+  "ingredients_text_it": "55% ceci, olio di colza, acqua, 12% sesamo, aceto d'alcol, zucchero, sale, amido modificato, amido, succo concentrato di limone, 0,2% aglio, spezie, pepe - roncino piccante, piante aromatiche, correttore di acidità: acetati di sodio; addensanti: gomma di guar.",
+  "lang": "de",
+  "product_name": "Hummus Classic",
+  "product_name_it": "Hummus Classico",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "gluten, melk, noten, pinda, soja",
+  "allergens_tags": [
+   "en:gluten",
+   "en:milk",
+   "en:nuts",
+   "en:peanuts",
+   "en:soybeans"
+  ],
+  "brands": "Sammontana",
+  "categories_tags": [
+   "en:desserts",
+   "en:frozen-foods",
+   "en:frozen-desserts",
+   "en:ice-creams-and-sorbets",
+   "en:frozen-sticks",
+   "en:ice-creams",
+   "en:ice-cream-bars",
+   "en:coated-ice-cream-bars"
+  ],
+  "code": "8005840008928",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/800/584/000/8928/ingredients_it.10.400.jpg",
+  "ingredients_text": "rehydrated skimmed milk - pistachio coating (28%)(sunflower oil, sugar, sal fat, pistachios 5%, whole milk powder, skimmed milk powder, whey powder, lactose, coconut oil, emulsifier: sunflower lecithins, salt, colorants: anthocyanins, carotenes, natural flavor) - pistachio variegation (10%)(sugar, peanut oil, pistachio paste 15%,  skimmed milk powder, emulsifier: soy lecithins, salt) - sugar - glucose syrup - chopped pistachios (4%) - coconut oil - butter - biscuit grains (2%)(wheat flour, sugar, whole wheat flour, butter, invert sugar syrup, skimmed milk powder, raising agents: sodium carbonates, ammonium carbonates, salt, natural vanilla flavor) - semi-lactose-free skimmed whey powder - emulsifier:  mono - and diglycerides of fatty acids - stabilizers: sodium alginate, locust bean gum - flavoring,",
+  "ingredients_text_it": "Latte scremato reidratato, Copertura al pistacchio (28%)(olio di semi di girasole, Zucchero, Grasso di sal, Pistacchi 5%, Latte intero in polvere, Latte scremato in polvere, Siera di latte in polvere, Lattosia, Olio di cocco, lecitine di girasole, Sale, antociani, caroteni, Aroma naturale), Variegatura al pistacchio (10%)(Zucchero, Olio di arachidi, Pasta di pistacchi 15%, Latte scremato in polvere, lecitine di soia, Sale), Zucchero, Sciroppo di glucosio, Granella di pistacchi (4%), Olio di cocco, Burro, Granella di biscotti (2%)(Farina di frumento, Zucchero, Farina di frumento integrale, Burro, Sciroppo di zucchero invertito, Latte scremato in polvere, Agenti lievitanti: carbonati di sodio, carbonati di ammonio, Sale, Aroma naturale di vaniglia), Siero di latte scremato parzialmente delattosato in polvere, mono e digliceridi degli acidi grassi, alginato di sodio, farina di semi di carrube",
+  "lang": "nl",
+  "product_name": "",
+  "product_name_it": "Gruvi Pistacchio",
+  "traces": "eieren, mosterd, noten",
+  "traces_tags": [
+   "en:eggs",
+   "en:mustard",
+   "en:nuts"
+  ]
+ },
+ {
+  "allergens": "glutine",
+  "allergens_tags": [
+   "en:gluten"
+  ],
+  "brands": "wasa",
+  "categories_tags": [
+   "en:plant-based-foods-and-beverages",
+   "en:plant-based-foods",
+   "en:cereals-and-potatoes",
+   "en:snacks",
+   "en:cereals-and-their-products",
+   "en:salty-snacks",
+   "en:appetizers",
+   "en:biscuits-and-crackers",
+   "en:breads",
+   "en:crackers-appetizers",
+   "en:crispbreads",
+   "en:rye-crispbreads"
+  ],
+  "code": "7300400118101",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/730/040/011/8101/ingredients_it.187.400.jpg",
+  "ingredients_text": "Farina integrale di segale (77 g), farina di segale (28 g), lievito, sale.  Può contenere tracce di latte e semi di sesamo.",
+  "ingredients_text_it": "Farina integrale di segale (77 g), farina di segale (28 g), lievito, sale.  Può contenere tracce di latte e semi di sesamo.",
+  "lang": "it",
+  "product_name": "Original",
+  "product_name_it": "Original",
+  "traces": "latte, semi di sesamo",
+  "traces_tags": [
+   "en:milk",
+   "en:sesame-seeds"
+  ]
+ },
+ {
+  "allergens": "uova, pesce, glutine, soia",
+  "allergens_tags": [
+   "en:eggs",
+   "en:fish",
+   "en:gluten",
+   "en:soybeans"
+  ],
+  "brands": "oggi PESCE",
+  "categories_tags": [
+   "en:seafood",
+   "en:fishes-and-their-products",
+   "en:frozen-foods",
+   "en:fishes",
+   "en:meals",
+   "en:fish-preparations",
+   "en:frozen-seafood",
+   "en:meals-with-fish",
+   "en:surimi"
+  ],
+  "code": "8033389262099",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/803/338/926/2099/ingredients_it.7.400.jpg",
+  "ingredients_text": "SURIMI 40% [GALLINELLA australe (Chelidonichthys kumu), zucchero, polifosfati: E452], acqua, amido di FRUMENTO, pastella 10% (acqua, amido di FRUMENTO, farina di FRUMENTO, sale, colorante: E160-C), pangrattato 7% (farina di FRUMENTO, acqua, olio di SOIA, glucosio, sale, lievito, colorante: E160-c), amido di mais, zucchero, sale, proteine della SOIA, olio di SOIA, estratto di GRANCHI0, esaltatore di sapidita: E621 (glutammato monosodico), UOVO. Chela di GRANCHIO. Prote Fibre Sale Lotto:",
+  "ingredients_text_it": "SURIMI 40% [GALLINELLA australe (Chelidonichthys kumu), zucchero, polifosfati: E452], acqua, amido di FRUMENTO, pastella 10% (acqua, amido di FRUMENTO, farina di FRUMENTO, sale, colorante: E160-C), pangrattato 7% (farina di FRUMENTO, acqua, olio di SOIA, glucosio, sale, lievito, colorante: E160-c), amido di mais, zucchero, sale, proteine della SOIA, olio di SOIA, estratto di GRANCHI0, esaltatore di sapidita: E621 (glutammato monosodico), UOVO. Chela di GRANCHIO. Prote Fibre Sale Lotto:",
+  "lang": "it",
+  "product_name": "Chele di surimi al gusto di granchio",
+  "product_name_it": "Chele di surimi al gusto di granchio",
+  "traces": "",
+  "traces_tags": []
+ },
+ {
+  "allergens": "anidride solforosa e solfiti",
+  "allergens_tags": [
+   "en:sulphur-dioxide-and-sulphites"
+  ],
+  "brands": "Ponti",
+  "categories_tags": [
+   "en:condiments",
+   "en:vinegars",
+   "en:balsamic-vinegars",
+   "en:traditional-balsamic-vinegars",
+   "en:balsamic-vinegars-of-modena",
+   "en:traditional-balsamic-vinegar-of-modena"
+  ],
+  "code": "80228486",
+  "image_ingredients_url": "https://images.openfoodfacts.org/images/products/000/008/022/8486/ingredients_it.34.400.jpg",
+  "ingredients_text": "Aceto di vino, mosto d'uve concentrato, mosto cotto, colorante caramello E 150d.",
+  "ingredients_text_it": "Aceto di vino, mosto d'uve concentrato, mosto cotto, colorante caramello E 150d.",
+  "lang": "it",
+  "product_name": "Aceto Balsamico Di Modena",
+  "product_name_it": "Aceto Balsamico Di Modena",
+  "traces": "anidride solforosa e solfiti",
+  "traces_tags": [
+   "en:sulphur-dioxide-and-sulphites"
+  ]
+ }
+]
