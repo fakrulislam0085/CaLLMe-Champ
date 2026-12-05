@@ -22,6 +22,9 @@ At home these rules are easy to forget, especially when hungry, tired or alone. 
 3. **During the meal** the counts (bites, sips, bites that were too fast) are shown live on the screen. A saved report for the carer or therapist is not built yet.
 
 ## How it works: each model does the one job it is good at
+
+![How SafePlate works: the plate photo and the webcam are perceived by local models, plain code decides, a small model only phrases the warning, and nothing leaves the laptop](assets/workflow.png)
+
 | Step | Model / method | Why this one |
 |---|---|---|
 | Name foods and texture on the plate | **Gemma 3 4B** (Ollama) **or qwen3-vl-4b-instruct** (LM Studio): `SAFEPLATE_VLM` | Reads any food without training; runs once per meal. Same JSON contract and the same code rules for both; the laptop uses whichever model server it has |
@@ -118,11 +121,11 @@ PowerShell example for Ayşe's laptop: `$env:SAFEPLATE_LM_URL="http://127.0.0.1:
 - `measure_plate.py`: speed, tokens and memory of the plate check
 - `evidence/`: offline checks and measurements
 
-## Who built what
-- **SafePlate: Ayşe Naz Karakuyu.** The idea, the plate check, the live bite and sip counter, the pacing rules and their tuned values, the UI, and the measurements on her laptop.
-- **From Arif's LabelGuard (Fakrul Islam):** never crash on a model problem, the second vision backend (LM Studio, OpenAI-compatible API, image downscaled before sending), tokens and seconds on every call, the offline voice, and the measurement script.
-- **From Uluhan's REACH (Uluhan Simsek):** the offline guard, and the "abstain, never guess" rule for the live detector.
-- The red team's top finding (liquid, firm and unknown textures got *OK*) is fixed in this merged build.
+## How we built it: three builds in parallel, then the best ideas merged
+Each of us built a solo version of a local health app in the morning. Our own red-team agents (jury scorer, devil's advocate, failure hunter) attacked all three, and the team chose SafePlate as the base. We then merged the best ideas of the other two into it:
 
-## How we built it
-Each of us first built a solo version of a local health app; the team then chose SafePlate and merged the best parts of the other two into it. All three solo builds (Ayşe's SafePlate, Arif's LabelGuard allergen-label checker, Uluhan's REACH audio guidance) stay in this repo's history: tag [`solo-builds-2026-12-05`](../../tree/solo-builds-2026-12-05).
+- **Ayşe:** the base. The idea, the plate check, the live bite and sip counter, the pacing rules and their tuned values, the UI, and the measurements on her laptop.
+- **Arif:** from his LabelGuard: never crash on a model problem, the second vision backend (LM Studio, image downscaled before sending), tokens and seconds on every call, the offline voice, and the measurement script.
+- **Uluhan:** from his REACH: the offline guard, and the "abstain, never guess" rule for the live detector.
+
+The red team's top finding (liquid, firm and unknown textures got *OK*) is fixed in this merged build. The three original solo builds are in the Git history of this repo, at tag [`solo-builds-2026-12-05`](../../tree/solo-builds-2026-12-05); only SafePlate is in the current tree.
