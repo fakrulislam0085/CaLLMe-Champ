@@ -206,13 +206,15 @@ def parse_foods(content, cut=False):
         raise ModelProblem("the model's answer is not valid JSON")
     if not isinstance(data, dict) or not isinstance(data.get("foods"), list):
         raise ModelProblem("the model's answer has no food list")
+    if len(content) > 6000 or len(data["foods"]) > 12:
+        raise ModelProblem("the model's answer is unexpectedly long")
     foods = []
     for x in data["foods"]:
         if not isinstance(x, dict):
             raise ModelProblem("the model's food list is malformed")
         if not str(x.get("name") or "").strip():
             continue
-        foods.append({"name": str(x["name"]).lower().strip(),
+        foods.append({"name": re.sub(r"[\x00-\x1f\x7f]+", " ", str(x["name"])).lower().strip()[:60],
                       "texture": str(x.get("texture") or "").lower().strip(),
                       "mixed": x.get("pieces_in_thin_liquid") is True,
                       "sure": x.get("sure") is not False})
@@ -277,16 +279,34 @@ def decide(foods):
     return rows
 
 
+LLM_SENTENCE = os.environ.get("SAFEPLATE_LLM_SENTENCE", "0") == "1"   # off: the sentence is built by code, no model call
+
+
+def plain_text(rows):
+    """Deterministic sentence built only from the decision rows and the care-plan list."""
+    parts = []
+    for n, v, why, alt in rows:
+        if v == "AVOID":
+            parts.append(f"{n}: matches a care-plan flag ({why})" + (f"; the plan lists instead: {alt}" if alt else ""))
+        elif v == "CHECK":
+            parts.append(f"{n}: please check it against your care plan ({why})")
+    return "Careful: " + "; ".join(parts)
+
+
 def explain(rows):
-    """Qwen writes 1-2 kind sentences from the decision. Falls back to plain text if LM Studio is off."""
+    """Text for the user. Built by code from the validated rows. A language model rewrites it only if
+    SAFEPLATE_LLM_SENTENCE=1 (off by default: one model call less, and no model-written advice)."""
     if not rows:
-        return "No food found. Take the photo again, closer to the plate.", 0.0
+        return "No food found. This does not mean the plate is empty. Take the photo again, closer to the plate.", 0.0
     risky = [r for r in rows if r[1] != "OK"]
-    if not risky:   # nothing to warn about: code writes it, the model is not even called
-        return "Nothing on your plate is on the avoid list. Enjoy your meal, slowly.", 0.0
+    if not risky:   # nothing flagged
+        return ("No item matches the care-plan avoid list. This is only what the model saw in a photo: "
+                "please still check each item yourself."), 0.0
+    plain = plain_text(risky)
+    if not LLM_SENTENCE:
+        return plain, 0.0
     facts = "; ".join(f"{n}: AVOID, {why}, instead: {alt}" if v == "AVOID" else
                       f"{n}: ASK FIRST, {why}" for n, v, why, alt in risky)
-    plain = "Careful: " + facts
     t = time.perf_counter()
     try:
         r = _post(LM_URL + "/chat/completions", {"model": LLM, "temperature": 0.3, "max_tokens": 80, "messages": [
