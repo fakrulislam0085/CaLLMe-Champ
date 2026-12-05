@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import base64
 import html
 import json
 import os
@@ -10,54 +9,12 @@ import time
 
 import cv2
 import gradio as gr
-import numpy as np
 import psutil
-import requests
 
+import vlm
 from audio_cursor import AudioCursor
-from tracker import (ACQUIRING, ALIGNED, AMBIGUOUS, DEMO_CLASSES, GUIDING, LOST, OCCLUDED, PAUSED, Config, Engine)
+from tracker import AMBIGUOUS, DEMO_CLASSES, Config, Engine
 
-LM_URL = os.environ.get("REACH_LM_URL", "http://127.0.0.1:1234/v1")
-VLM_TIMEOUT = 20
-
-
-def vlm_pick(frame, cands, request):
-    """One-shot VLM disambiguation over a numbered contact sheet. Returns (idx|None, info dict).
-    Never auto-selects on ambiguity / invalid output; caller falls back to manual choice."""
-    info = {"ok": False}
-    t0 = time.perf_counter()
-    try:
-        models = requests.get(f"{LM_URL}/models", timeout=2).json()["data"]
-        vlm = [m["id"] for m in models if any(k in m["id"].lower() for k in ("vl", "llava", "smolvlm", "gemma-3", "pixtral", "moondream"))]
-        if not vlm:
-            info["error"] = "no image-capable model loaded"; return None, info
-        crops = []
-        for i, c in enumerate(cands):
-            x1, y1, x2, y2 = [int(v) for v in c["box"]]
-            cr = cv2.resize(frame[max(0, y1):y2, max(0, x1):x2], (200, 200))
-            cv2.putText(cr, str(i), (6, 30), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (0, 0, 255), 3)
-            crops.append(cr)
-        sheet = np.hstack(crops)
-        b64 = base64.b64encode(cv2.imencode(".jpg", sheet)[1]).decode()
-        prompt = (f"The image shows numbered candidate crops (0..{len(cands) - 1}). User request: \"{request}\". "
-                  'Reply ONLY JSON: {"candidate_id": <int>, "description": "<short>", "ambiguous": <bool>}')
-        r = requests.post(f"{LM_URL}/chat/completions", timeout=VLM_TIMEOUT, json={
-            "model": vlm[0], "temperature": 0, "max_tokens": 120,
-            "messages": [{"role": "user", "content": [{"type": "text", "text": prompt},
-                         {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}]}]}).json()
-        info["usage"] = r.get("usage"); info["model"] = vlm[0]
-        txt = r["choices"][0]["message"]["content"]
-        j = json.loads(txt[txt.index("{"):txt.rindex("}") + 1])
-        cid = j["candidate_id"]
-        if j.get("ambiguous") or not isinstance(cid, int) or not 0 <= cid < len(cands):
-            info["error"] = "ambiguous or out-of-range VLM answer"; return None, info
-        info.update(ok=True, description=j.get("description"))
-        return cid, info
-    except Exception as e:
-        info["error"] = f"{type(e).__name__}: {e}"
-        return None, info
-    finally:
-        info["latency_s"] = round(time.perf_counter() - t0, 2)
 
 
 def build(engine: Engine, audio: AudioCursor):
@@ -98,7 +55,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
                 b_sel = gr.Button("1. Select target", elem_id="btn-select")
                 cand = gr.Number(value=0, precision=0, label="Candidate number (when ambiguous)")
                 b_conf = gr.Button("Confirm candidate", elem_id="btn-confirm")
-                b_vlm = gr.Button("Ask local VLM to choose candidate", elem_id="btn-vlm")
+                b_vlm = gr.Button("Choose by description (local VLM if running, else phrase match)", elem_id="btn-vlm")
                 b_start = gr.Button("2. Start / resume guidance (Space)", variant="primary", elem_id="btn-start")
                 b_pause = gr.Button("Pause (Esc)", elem_id="btn-pause")
                 b_stop = gr.Button("Stop", elem_id="btn-stop")
@@ -114,14 +71,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         def confirm(i):
             return "Locked. Press Start." if engine.confirm_candidate(int(i)) else "Nothing to confirm."
 
-        def vlm(request, c):
+        def vlm_choose(request, c):
             if engine.state != AMBIGUOUS:
-                return "VLM is only used when several candidates are found."
-            idx, info = vlm_pick(engine.cands_frame, engine.cands, request or c)
+                return "Description matching is only used when several candidates are found."
+            idx, info = vlm.choose(engine.cands_frame, engine.cands, request or c)
+            how = info.get("method", "?")
             if idx is None:
-                return f"VLM unavailable/invalid ({info.get('error')}); choose a candidate number manually. {info}"
+                return f"No automatic choice ({info.get('error') or info.get('vlm_attempt')}). Choose a candidate number manually."
             engine.confirm_candidate(idx)
-            return f"VLM chose candidate {idx}: {info.get('description')} ({info['latency_s']}s, tokens {info.get('usage')}). Please confirm visually."
+            extra = f", model {info['model']}, tokens {info.get('usage')}" if info.get("model") else " (model-free phrase/colour match, not a VLM)"
+            return f"Chose candidate {idx} via {how} in {info['latency_s']}s{extra}. Please confirm visually before Start."
 
         def start():
             ok = engine.start(); audio.say("Guiding") if ok else None
@@ -136,7 +95,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
         def repeat():
             t = engine.status_text(); audio.say(t, cooldown=0); return t
 
-        b_sel.click(select, cls, msg); b_conf.click(confirm, cand, msg); b_vlm.click(vlm, [req, cls], msg)
+        b_sel.click(select, cls, msg); b_conf.click(confirm, cand, msg); b_vlm.click(vlm_choose, [req, cls], msg)
         b_start.click(start, None, msg); b_pause.click(pause, None, msg); b_stop.click(stop, None, msg)
         b_rep.click(repeat, None, msg)
 

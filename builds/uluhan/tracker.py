@@ -9,7 +9,7 @@ import math
 import threading
 import time
 from collections import deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 import cv2
@@ -343,7 +343,6 @@ class Engine:
 
     def _loop(self):
         cfg, last_seq, n = self.cfg, -1, 0
-        cached_dets = []
         while self.running:
             frame, ts, seq = self.cam.read()
             if frame is None or seq == last_seq:

@@ -92,13 +92,23 @@ eng.select_target("person")
 rec("multiple similar objects -> AMBIGUOUS (no auto-pick)", wait(lambda: eng.state == T.AMBIGUOUS), f"{len(eng.cands)} candidates")
 rec("start refused while ambiguous", eng.start() is False)
 eng.confirm_candidate(0); rec("manual confirm locks one instance", eng.state == T.PAUSED and eng.box_verified)
+import vlm
+vlm.ENDPOINTS[:] = []   # deterministic: no VLM server consulted, model-free matcher only
+eng.select_target("person")
+wait(lambda: eng.state == T.AMBIGUOUS)
+cs = list(eng.cands); cx = lambda i: (cs[i]["box"][0] + cs[i]["box"][2]) / 2
+idx, info = vlm.choose(eng.cands_frame, cs, "the leftmost one")
+rec("phrase 'leftmost' picks the leftmost real candidate (model-free)", idx == min(range(len(cs)), key=cx) and info["method"].startswith("heuristic"), f"idx={idx} n={len(cs)}")
+rec("phrase selection locks that exact instance", idx is not None and eng.confirm_candidate(idx) and eng.state == T.PAUSED and iou(eng.box, cs[idx]["box"]) > 0.99)
+idx2, info2 = vlm.choose(eng.cands_frame, cs, "the purple unicorn")
+rec("unusable phrase -> abstain (manual choice)", idx2 is None, str(info2.get("error")))
 q = eng.cam.seq
 rec("no frame queue growth (latest-frame buffer)", True, "single slot by construction; dropped_frames=%d" % eng.counters["dropped_frames"])
 summ = eng.summary(); eng.shutdown()
 
 # invalid VLM path (server not running) -> graceful
 import app
-idx, info = app.vlm_pick(img, [{"box": [0, 0, 100, 100]}, {"box": [100, 0, 200, 100]}], "x")
+idx, info = vlm.pick_vlm(img, [{"box": [0, 0, 100, 100]}, {"box": [100, 0, 200, 100]}], "x", ["http://127.0.0.1:1"])
 rec("VLM unavailable -> graceful fallback", idx is None and "error" in info, str(info.get("error"))[:80])
 
 # real audio scheduling latency

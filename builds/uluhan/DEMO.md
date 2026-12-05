@@ -10,7 +10,7 @@ Every number said aloud must come from `evidence/*.json`. Say "simulation" for a
 |---|---|---|---|
 | 1 | Show the 3 cups, one hand visible | "A low-vision user knows the table, but not which cup is where. Existing apps describe locations; REACH guides the hand." | Overlay shows fingertip dot |
 | 2 | Class = cup, press **Select target** | "Three similar cups: REACH refuses to guess." | State AMBIGUOUS, numbered boxes |
-| 3 | Pick candidate number (or **Ask local VLM** only if a VLM was actually tested) | "I choose the blue one." | Green box on one cup, PAUSED "locked". If VLM not demonstrated, say manual confirmation |
+| 3 | Type "the blue one" (or "the leftmost") and press **Choose by description**, or pick a number | "I describe it; REACH matches the description, then I confirm." | Label on screen says VLM vs phrase match. Say "phrase/colour matcher, not a VLM" unless a real VLM was run live. Manual number is the fallback |
 | 4 | **Start** (Space), move hand toward the target | "Pulse rate rises as I get closer; pitch and pan give direction." | Status left/right/forward/back; cues |
 | 5 | Park fingertip on the cup | "Chime = projected alignment, not verified contact." | ALIGNED chime |
 | 6 | Intentional loss: pull hand out of view | "Hand gone: audio stops immediately, no stale guidance." | LOST, silence |

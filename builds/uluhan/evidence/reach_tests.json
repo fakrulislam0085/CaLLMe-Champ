@@ -92,48 +92,63 @@
    "detail": ""
   },
   {
+   "test": "phrase 'leftmost' picks the leftmost real candidate (model-free)",
+   "pass": true,
+   "detail": "idx=3 n=4"
+  },
+  {
+   "test": "phrase selection locks that exact instance",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "unusable phrase -> abstain (manual choice)",
+   "pass": true,
+   "detail": "no candidate looks ['purple']"
+  },
+  {
    "test": "no frame queue growth (latest-frame buffer)",
    "pass": true,
-   "detail": "single slot by construction; dropped_frames=1"
+   "detail": "single slot by construction; dropped_frames=0"
   },
   {
    "test": "VLM unavailable -> graceful fallback",
    "pass": true,
-   "detail": "ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=1234): Max retries ex"
+   "detail": "http://127.0.0.1:1: ConnectionError"
   },
   {
    "test": "audio stream runs (real device)",
    "pass": true,
-   "detail": "{\"n\": 41, \"p50_ms\": 4.833333994611166, \"p95_ms\": 9.797874998184852, \"pulses\": 4, \"samplerate\": 48000, \"active\": true}"
+   "detail": "{\"n\": 41, \"p50_ms\": 4.530416998022702, \"p95_ms\": 10.417083001811989, \"pulses\": 4, \"samplerate\": 48000, \"active\": true}"
   }
  ],
  "engine_summary": {
   "det_ms": {
-   "n": 86,
-   "p50": 0.00520850153407082,
-   "p95": 26.84942749874608
+   "n": 87,
+   "p50": 0.0061250029830262065,
+   "p95": 14.149258100951556
   },
   "hand_ms": {
-   "n": 88,
-   "p50": 0.0018124992493540049,
-   "p95": 0.0037335517845349373
+   "n": 92,
+   "p50": 0.0013749995559919626,
+   "p95": 0.007056252798065543
   },
   "e2e_ms": {
-   "n": 88,
-   "p50": 2.1810420003021136,
-   "p95": 33.72759789635891
+   "n": 92,
+   "p50": 2.507334000256378,
+   "p95": 16.861577602685433
   },
   "frame_ms": {
-   "n": 88,
-   "p50": 0.2959375015052501,
-   "p95": 30.940112503230885
+   "n": 92,
+   "p50": 0.31433350159204565,
+   "p95": 14.567102050568794
   },
   "counters": {
-   "frames": 88,
-   "det_calls": 88,
+   "frames": 92,
+   "det_calls": 90,
    "id_switches": 0,
    "loss_events": 2,
-   "dropped_frames": 1,
+   "dropped_frames": 0,
    "guidance_while_invalid": 0
   }
  }
