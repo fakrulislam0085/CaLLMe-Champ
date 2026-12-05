@@ -283,7 +283,7 @@ def explain(rows):
         return "No food found. Take the photo again, closer to the plate.", 0.0
     risky = [r for r in rows if r[1] != "OK"]
     if not risky:   # nothing to warn about: code writes it, the model is not even called
-        return "Everything on your plate is on your therapist's list. Enjoy your meal, slowly.", 0.0
+        return "Nothing on your plate is on the avoid list. Enjoy your meal, slowly.", 0.0
     facts = "; ".join(f"{n}: AVOID, {why}, instead: {alt}" if v == "AVOID" else
                       f"{n}: ASK FIRST, {why}" for n, v, why, alt in risky)
     plain = "Careful: " + facts
