@@ -1,0 +1,4 @@
+{"id":"e1","x":1,"expect":2}
+{"id":"e2","x":2,"expect":4}
+{"id":"e3","x":3,"expect":6}
+{"id":"bad","x":0,"expect":0}

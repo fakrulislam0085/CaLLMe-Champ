@@ -1,0 +1,39 @@
+{
+ "hardware": "Apple M1 8GB, torch CPU",
+ "frames": 100,
+ "input": "bus.jpg 640x480 fixture",
+ "runs": {
+  "640": {
+   "det_p50_ms": 41.28710450095241,
+   "det_p95_ms": 55.626758301878,
+   "n": 100,
+   "hand_p50_ms": 28.82627049984876,
+   "pipeline_fps_p50": 14.262613944751244,
+   "detections": [
+    "bus",
+    "person",
+    "person",
+    "person",
+    "person"
+   ],
+   "rss_mb": 239
+  },
+  "320": {
+   "det_p50_ms": 14.400187003047904,
+   "det_p95_ms": 14.931649998834473,
+   "n": 100,
+   "hand_p50_ms": 29.437062003125902,
+   "pipeline_fps_p50": 22.81165042676755,
+   "detections": [
+    "bus",
+    "person",
+    "person",
+    "person",
+    "person"
+   ],
+   "rss_mb": 276
+  }
+ },
+ "speedup_det": 2.8671228014062384,
+ "quality_note": "detections at 640 vs 320 on this single fixture: ['bus', 'person', 'person', 'person', 'person'] vs ['bus', 'person', 'person', 'person', 'person']"
+}
