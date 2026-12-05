@@ -1,0 +1,59 @@
+﻿{
+  "model": "ov-qwen3-4b-int4",
+  "device": "NPU",
+  "load_s": 16.4,
+  "line_median_s": 1.45,
+  "line_max_s": 5.15,
+  "passed": 4,
+  "of": 7,
+  "long_answer": {
+    "tokens": 200,
+    "seconds": 16.9,
+    "first_token_s": 1.29,
+    "tokens_per_s": 12.8
+  },
+  "lines": [
+    {
+      "kind": "slouching",
+      "seconds": 5.15,
+      "passed": true,
+      "text": "<think>user Okay"
+    },
+    {
+      "kind": "sitting too close to the screen",
+      "seconds": 1.28,
+      "passed": false,
+      "text": ""
+    },
+    {
+      "kind": "leaning to one side",
+      "seconds": 5.13,
+      "passed": true,
+      "text": "<think> ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **"
+    },
+    {
+      "kind": "tilting the head",
+      "seconds": 1.44,
+      "passed": true,
+      "text": "<think>"
+    },
+    {
+      "kind": "phone in view",
+      "seconds": 5.12,
+      "passed": false,
+      "text": ""
+    },
+    {
+      "kind": "sitting too long without a break",
+      "seconds": 1.28,
+      "passed": false,
+      "text": ""
+    },
+    {
+      "kind": "none",
+      "seconds": 1.45,
+      "passed": true,
+      "text": "<think>"
+    }
+  ]
+}
