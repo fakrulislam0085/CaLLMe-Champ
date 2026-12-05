@@ -14,6 +14,7 @@ Safeguards (each one has a test in tests/test_pacing.py):
 """
 from __future__ import annotations
 
+from collections import deque
 from dataclasses import dataclass, field
 
 # tracking quality of one frame
@@ -25,6 +26,13 @@ QUALITY_TEXT = {
     LOW_CONFIDENCE: "Face or shoulders not clearly visible",
     CAMERA_LOST: "Camera not delivering frames",
 }
+
+
+# observation states shown to the user (derived from the engine, never a second state machine)
+IDLE, OBSERVING, GESTURE_IN_PROGRESS, GESTURE_RECORDED, INTERVAL_REMINDER, TRACKING_UNCERTAIN, PAUSED = (
+    "IDLE", "OBSERVING", "GESTURE_IN_PROGRESS", "GESTURE_RECORDED", "INTERVAL_REMINDER", "TRACKING_UNCERTAIN", "PAUSED")
+SHOW_RECORDED_S = 4.0       # how long GESTURE_RECORDED / INTERVAL_REMINDER stay on screen
+TIMELINE_MAX = 300          # rolling buffer: old events fall off
 
 
 @dataclass
@@ -83,6 +91,12 @@ class Meal:
         self.paused = False
         self.quality = OK
         self.message = "Waiting for the camera"
+        self.timeline: deque = deque(maxlen=TIMELINE_MAX)   # {"t","kind","label"} with observation-engine timestamps
+        self.reminder_events = 0
+        self._loss_open = False
+        self._recorded_until = -1e9
+        self._recorded_close = False
+        self._first_t: float | None = None
         self._ev: _Open | None = None
         self._armed = False
         self._away_since: float | None = None
@@ -90,14 +104,19 @@ class Meal:
         self._last_t: float | None = None
         self._started_at: float | None = None
 
+    def _tl(self, t: float, kind: str, label: str):
+        self.timeline.append({"t": round(t, 3), "kind": kind, "label": label})
+
     # ---- control ----
     def pause(self, now: float):
         self._drop_open("paused", now)
         self.paused = True
+        self._tl(now, "pause", "Session paused")
         self.message = "Paused"
 
     def resume(self, now: float):
         self.paused = False
+        self._tl(now, "resume", "Session resumed")
         self._armed, self._away_since, self._last_t, self._invalid_since = False, None, None, None
         self.message = "Resumed - waiting for a clear view"
 
@@ -108,6 +127,7 @@ class Meal:
         now = o.t
         if self._started_at is None:
             self._started_at = now
+        self._first_t = self._first_t if self._first_t is not None else now
         if self._last_t is not None:
             dt = now - self._last_t
             if dt < 0:                                   # clock went backwards: do not trust anything open
@@ -129,6 +149,9 @@ class Meal:
             self._invalid(o)
             return
         self._invalid_since = None
+        if self._loss_open:
+            self._loss_open = False
+            self._tl(now, "recovered", "Tracking recovered")
         if o.near:
             self._on_near(o)
         else:
@@ -143,6 +166,8 @@ class Meal:
             self.camera_gap_events += 1
             self.tracking_loss_events += 1
             self.quality = CAMERA_LOST
+            self._loss_open = True
+            self._tl(now, "lost", "Tracking interrupted: " + QUALITY_TEXT[CAMERA_LOST])
             self.message = QUALITY_TEXT[CAMERA_LOST]
 
     # ---- internals ----
@@ -150,6 +175,8 @@ class Meal:
         if self._invalid_since is None:
             self._invalid_since = o.t
             self.tracking_loss_events += 1
+            self._loss_open = True
+            self._tl(o.t, "lost", "Tracking interrupted: " + QUALITY_TEXT.get(o.quality, "unavailable"))
         self._armed, self._away_since = False, None
         self.message = QUALITY_TEXT.get(o.quality, "Tracking unavailable")
         if self._ev is not None:
@@ -204,6 +231,8 @@ class Meal:
         if kind == "drink":
             self.sips += 1
             self.bites_since_sip = 0
+            self._tl(ev.start, "cup", "Estimated cup-to-mouth gesture")
+            self._recorded_until, self._recorded_close = now + SHOW_RECORDED_S, False
             self.message = "Estimated cup-to-mouth gesture"
         else:
             close = False
@@ -216,6 +245,14 @@ class Meal:
             self.gestures += 1
             self.bites_since_sip += 1
             self.last_gesture_start = ev.start
+            self._tl(ev.start, "gesture", "Estimated hand-to-mouth gesture")
+            self._recorded_until, self._recorded_close = now + SHOW_RECORDED_S, close
+            if close:
+                self._tl(ev.start, "short_interval", "Observed interval below the configured care-plan setting")
+            if c.sip_after_bites and self.bites_since_sip == c.sip_after_bites:
+                self.reminder_events += 1
+                self._recorded_until, self._recorded_close = now + SHOW_RECORDED_S, True
+                self._tl(ev.start, "reminder", f"Configured reminder: drink after {c.sip_after_bites} gestures")
             self.message = ("Estimated hand-to-mouth gesture, closer than the plan's gap" if close
                             else "Estimated hand-to-mouth gesture")
         self._log(ev, True, kind)
@@ -233,11 +270,29 @@ class Meal:
     def _log(self, ev: _Open, counted: bool, why: str):
         if not counted:
             self.discarded[why] = self.discarded.get(why, 0) + 1
+            self._tl(ev.last_near, "discarded", "Discarded as uncertain: " + why.replace("_", " "))
         if len(self.events) < MAX_LOG:
             self.events.append({"start": round(ev.start, 3), "duration": round(ev.last_near - ev.start, 3),
                                 "frames": ev.frames, "counted": counted, "kind" if counted else "reason": why})
 
     # ---- output ----
+    def observation_state(self, now: float) -> str:
+        """The user-facing state, derived from the engine. Order matters: uncertainty beats everything else."""
+        if self.paused:
+            return PAUSED
+        if self._last_t is None:
+            return IDLE
+        if self.quality != OK:
+            return TRACKING_UNCERTAIN
+        if self._ev is not None and not self._ev.discarded:
+            return GESTURE_IN_PROGRESS
+        if now < self._recorded_until:
+            return INTERVAL_REMINDER if self._recorded_close else GESTURE_RECORDED
+        return OBSERVING
+
+    def recent_timeline(self, now: float, window_s: float = 120.0) -> list[dict]:
+        return [e for e in self.timeline if now - e["t"] <= window_s]
+
     def pacing(self, now: float) -> dict:
         """Care-plan timing reminders. Shown only while tracking is valid; never invented while it is not."""
         c = self.cfg
@@ -252,6 +307,7 @@ class Meal:
         return {"state": "ok", "wait_s": wait, "sip_reminder_due": sip_due}
 
     def summary(self) -> dict:
+        iv_raw = list(self.intervals)
         iv = sorted(self.intervals)
         n = len(iv)
         median = (iv[n // 2] if n % 2 else (iv[n // 2 - 1] + iv[n // 2]) / 2) if n else None
@@ -262,6 +318,10 @@ class Meal:
             "plan_min_gap_s": self.cfg.min_gap_s,
             "median_gap_between_gestures_s": median,
             "discarded_or_uncertain_events": dict(self.discarded),
+            "observation_duration_s": round((self._last_t - self._first_t), 1) if self._first_t is not None and self._last_t is not None else 0.0,
+            "observed_intervals_s": list(iv_raw),
+            "configured_reminder_events": self.reminder_events,
+            "discarded_total": sum(self.discarded.values()),
             "tracking_loss_events": self.tracking_loss_events,
             "camera_gap_events": self.camera_gap_events,
             "seconds_tracking_valid": round(self.valid_s, 1),

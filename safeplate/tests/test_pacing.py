@@ -207,3 +207,74 @@ class TestPacing(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from safeplate.pacing import (GESTURE_IN_PROGRESS, GESTURE_RECORDED, IDLE, INTERVAL_REMINDER, OBSERVING, PAUSED,
+                              TRACKING_UNCERTAIN)
+
+
+class TestStatesAndTimeline(unittest.TestCase):
+    def kinds(self, d):
+        return [e["kind"] for e in d.m.timeline]
+
+    def test_states_walk(self):
+        d = Driver()
+        self.assertEqual(d.m.observation_state(d.t), IDLE)
+        d.away(1.0)
+        self.assertEqual(d.m.observation_state(d.t), OBSERVING)
+        d.run(0.6, near=True)
+        self.assertEqual(d.m.observation_state(d.t), GESTURE_IN_PROGRESS)
+        d.away(1.0)
+        self.assertEqual(d.m.observation_state(d.t), GESTURE_RECORDED)
+        d.away(6.0)
+        self.assertEqual(d.m.observation_state(d.t), OBSERVING)
+        d.run(0.3, quality=NO_PERSON)
+        self.assertEqual(d.m.observation_state(d.t), TRACKING_UNCERTAIN)
+        d.m.pause(d.t)
+        self.assertEqual(d.m.observation_state(d.t), PAUSED)
+
+    def test_interval_reminder_state_when_below_configured_gap(self):
+        d = Driver(min_gap_s=15).ready()
+        d.gesture(1.0); d.away(1.0); d.gesture(1.0)
+        self.assertEqual(d.m.observation_state(d.t), INTERVAL_REMINDER)
+        self.assertIn("short_interval", self.kinds(d))
+
+    def test_timeline_has_loss_recovery_pause_resume_with_engine_timestamps(self):
+        d = Driver().ready()
+        d.gesture(1.0)
+        t_loss = d.t
+        d.run(1.0, quality=NO_PERSON)
+        d.away(1.0)
+        d.m.pause(d.t); d.m.resume(d.t)
+        ks = self.kinds(d)
+        for k in ("gesture", "lost", "recovered", "pause", "resume"):
+            self.assertIn(k, ks)
+        lost = next(e for e in d.m.timeline if e["kind"] == "lost")
+        self.assertAlmostEqual(lost["t"], t_loss, places=1)
+
+    def test_configured_reminder_is_logged_once_per_threshold(self):
+        d = Driver(sip_after_bites=3, min_gap_s=0).ready()
+        for _ in range(3):
+            d.gesture(1.0)
+        self.assertEqual(self.kinds(d).count("reminder"), 1)
+        self.assertEqual(d.m.reminder_events, 1)
+
+    def test_no_reminder_when_not_configured(self):
+        d = Driver(sip_after_bites=0, min_gap_s=0).ready()
+        for _ in range(5):
+            d.gesture(1.0)
+        self.assertEqual(d.m.reminder_events, 0)
+
+    def test_timeline_is_bounded(self):
+        d = Driver(fps=10, min_gap_s=0, sip_after_bites=0).ready()
+        for _ in range(400):
+            d.gesture(0.5)
+        self.assertLessEqual(len(d.m.timeline), 300)
+
+    def test_summary_fields(self):
+        d = Driver().ready()
+        d.gesture(1.0); d.run(0.1, near=True); d.away(1.0)
+        s = d.m.summary()
+        self.assertGreater(s["observation_duration_s"], 0)
+        self.assertEqual(s["discarded_total"], 1)
+        self.assertIn("configured_reminder_events", s)
