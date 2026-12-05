@@ -25,6 +25,8 @@ ALLERGENS: "OrderedDict[str, dict]" = OrderedDict([
         r"glutine", r"frumento", r"grano", r"farro", r"segale", r"orzo", r"avena", r"kamut",
         r"malto", r"semola", r"semolino", r"spelta", r"triticale", r"cous\s?cous", r"cus\s?cus", r"bulgur",
         r"seitan",
+        # "farina 00" / "farina 0" / "farina tipo 00" is soft-wheat flour by Italian law (DPR 187/2001)
+        r"farina\s+(?:di\s+)?(?:tipo\s+)?0{1,2}",
         # en
         r"gluten", r"wheat", r"rye", r"barley", r"oats?", r"spelt", r"malt", r"semolina", r"durum",
         r"khorasan",
@@ -214,10 +216,25 @@ _FALSE_FRIENDS = [re.compile(_B0 + "(?:" + p + ")" + _B1) for p in [
 
 # --------------------------------------------------------------------------
 # 3. Negations ("senza glutine") -> claims, never "contains".
-#    Narrow scope: up to the next comma. Wide scope ("Senza latte, derivati del
-#    latte e glutine."): the whole list up to the full stop, but ONLY when the
-#    negation opens its sentence and the list looks like a claim, not like an
-#    ingredients list. When unsure we stay narrow: a false alarm is safer than a miss.
+#    Narrow scope: up to the next comma, and never past " e / ed / con / ai / al /
+#    and / with" (and their de/fr/es twins), a digit or "%":
+#      "Senza glutine e con latte."               -> only "glutine" is negated
+#      "cioccolato senza zucchero e nocciole 30%" -> only "zucchero" is negated
+#    Wide scope ("Senza latte, derivati del latte e glutine."): the whole list up
+#    to the end of the sentence, but ONLY when all of these hold:
+#      - the negation opens its sentence (at most 40 characters in, no comma before);
+#      - the list really ENDS the sentence (full stop, ; ! ?, line break, closing
+#        bracket or end of text), not a positive turn ("con", "ma", "contiene" ...);
+#      - no digits or %, no list item longer than 6 words, and an "e/o/and" or a ":";
+#      - it is a PURE list of allergen words: every item, once the joining words
+#        (e, o, and ...) and a few filler words (derivati, del, prodotti ...) are
+#        removed, is nothing but allergen words.
+#    Why: "senza glutine e latte" is ambiguous ("without gluten and milk" or
+#    "gluten-free, and milk"). A false alarm is safer than a miss, so the word after
+#    "e" is reported unless the clause is a pure allergen list that ends the
+#    sentence; only then it is read as a claim. So "Senza zucchero e nocciole." and
+#    "Senza glutine e latte intero, zucchero" report the nuts / the milk, while
+#    "Senza glutine e latte." and "Non contiene glutine, latte o uova." stay claims.
 # --------------------------------------------------------------------------
 _NEG_MARK = re.compile(
     _B0 + r"(?P<mark>senza|priv[oaie]\s+di|non\s+contien[ei]|non\s+contengono|free\s+from|free\s+of|"
@@ -231,6 +248,16 @@ _NEG_STOP = re.compile(_B0 + r"(?:contiene|contengono|contains?|contient|enthalt
 _NEG_STOP_WIDE = re.compile(_B0 + r"(?:contiene|contengono|contains?|contient|enthalt|ingredient\w*|zutaten|"
                             r"puo|potrebbe|may|peut|kann|tracce|traces?|spuren|trazas|"
                             r"con|with|avec|mit|ma|pero|but|aber)" + _B1)
+# where a NARROW negation scope ends (besides , . ; : brackets and the stops above)
+_NEG_NARROW_END = re.compile(
+    r"(?<![a-z0-9'])(?:e|ed|et|und|y|and|con|with|avec|mit|ai|al|allo|alla|agli|alle|au|aux)(?![a-z0-9'])"
+    r"|(?<![a-z0-9'])all'|[0-9%]")
+# the only non-allergen words a PURE negated list may hold ("senza latte e derivati del latte")
+_PURE_FILLER = {"e", "ed", "o", "od", "ne", "and", "or", "nor", "et", "ou", "ni", "und", "oder", "y",
+                "di", "del", "dello", "della", "dei", "degli", "delle", "d", "of", "de", "du", "des", "von",
+                "suoi", "loro", "its", "their", "derivati", "derivato", "derivatives", "derivative",
+                "derived", "prodotti", "prodotto", "products", "product", "a", "base", "aggiunti",
+                "aggiunto", "added"}
 _NEG_WORD = re.compile(
     _B0 + r"(?:[a-z]+-free|[a-z]+\s+free(?!\s+(?:range|from|of)" + _B1 + r")|[a-z]+frei)" + _B1)
 _NEG_CONJ = re.compile(_B0 + r"(?:e|ed|o|ne|and|or|nor|et|ou|ni|und|oder|y)" + _B1)
@@ -319,9 +346,22 @@ def _dedup(words):
     return out
 
 
-def _prepare(text: str, false_friends):
+def _pure_allergen_list(scope: str) -> bool:
+    """True when `scope` is nothing but allergen words, joining words and filler
+    ("latte, derivati del latte e glutine"). Blanked false friends ("#") are not pure."""
+    work = list(scope)
+    for rx in _COMPILED.values():
+        for m in rx.finditer(scope):
+            for i in range(m.start(), m.end()):
+                work[i] = " "
+    rest = re.split(r"[\s,:;'/]+", "".join(work))
+    return all(not w or w in _PURE_FILLER for w in rest)
+
+
+def _prepare(text: str, false_friends, negate_on: bool = True):
     """Shared, deterministic pre-processing: normalise, blank false friends and
     negated phrases, find the "may contain" spans.
+    negate_on=False skips the negations (used for the second look's quotes).
     Returns None for empty input, else (text, idx, cur, spans, negations)."""
     if not text or not isinstance(text, str):
         return None
@@ -404,6 +444,9 @@ def _prepare(text: str, false_friends):
             cut = cur.rfind(" ", s, b)                  # 60-char cap hit mid-word: back off
             if cut > 0:
                 b = cut
+        end = _NEG_NARROW_END.search(cur, s, b)        # never past " e ", " con ", a digit, "%" ...
+        if end:
+            b = end.start()
         return newline_cut(cur, s, b)
 
     def wide_end(cur, a, s):
@@ -413,9 +456,11 @@ def _prepare(text: str, false_friends):
             return None
         end = None
         for i in range(s, min(len(cur), s + _WIDE_CAP)):
-            if is_stop_char(cur, i) or cur[i] in "()[]":
+            if is_stop_char(cur, i) or cur[i] in ")]":
                 end = i
                 break
+            if cur[i] in "([":
+                return None                             # "Senza glutine e latte (intero)": not a clean end
             if is_nl[i] and cur[s:i].strip() and not _CONNECTOR_END.search(cur[s:i].rstrip()):
                 end = i
                 break
@@ -423,9 +468,8 @@ def _prepare(text: str, false_friends):
             if len(cur) - s > _WIDE_CAP:
                 return None                             # no sentence end in sight: stay narrow
             end = len(cur)
-        stop = _NEG_STOP_WIDE.search(cur, s, end)
-        if stop:
-            end = stop.start()
+        if _NEG_STOP_WIDE.search(cur, s, end):
+            return None                                 # turns positive ("... e lattosio, con uova"): stay narrow
         scope = cur[s:end]
         if re.search(r"[0-9%]", scope):
             return None                                 # quantities: this is an ingredients list
@@ -433,6 +477,8 @@ def _prepare(text: str, false_friends):
             return None                                 # "A, B, C" with no "e/o": could be a list
         if any(len(seg.split()) > 6 for seg in re.split(r"[,:]", scope)):
             return None
+        if not _pure_allergen_list(scope):
+            return None                                 # "senza zucchero e nocciole": report the nuts
         return end
 
     # (a2) recipe / serving-suggestion text is not the ingredients list
@@ -463,7 +509,7 @@ def _prepare(text: str, false_friends):
 
     cur = "".join(work)
     done = 0
-    for m in _NEG_MARK.finditer(cur):
+    for m in (_NEG_MARK.finditer(cur) if negate_on else ()):
         a, s = m.start(), m.end()
         if a < done:
             continue                                    # already inside a wider negation
@@ -475,7 +521,7 @@ def _prepare(text: str, false_friends):
         done = b
     # a misread "Senza" in front of an allergen word, opening a sentence
     cur = "".join(work)
-    for m in _SENZA_LIKE.finditer(cur):
+    for m in (_SENZA_LIKE.finditer(cur) if negate_on else ()):
         tok = m.group("tok")
         if tok == "senza" or _edit_distance(tok, "senza") > 2:
             continue
@@ -485,7 +531,7 @@ def _prepare(text: str, false_friends):
         if not any(rx.match(cur, m.end()) for rx in _COMPILED.values()):
             continue
         negate(m.start(), narrow_end(cur, m.end()))
-    for m in _NEG_WORD.finditer("".join(work)):
+    for m in (_NEG_WORD.finditer("".join(work)) if negate_on else ()):
         negate(m.start(), m.end())
 
     # (c) traces spans
@@ -524,8 +570,18 @@ def find_allergens(text: str) -> dict:
              "traces":   {key: [words as printed]},
              "claims":   ["senza glutine", ...]}
     """
+    return _find(text, negate_on=True)
+
+
+def find_allergens_quoted(text: str) -> dict:
+    """find_allergens with negation OFF: for the second look's quotes, where a quoted
+    word is evidence that the word is printed. False friends and traces still apply."""
+    return _find(text, negate_on=False)
+
+
+def _find(text: str, negate_on: bool) -> dict:
     result = {"contains": {}, "traces": {}, "claims": []}
-    prep = _prepare(text, _FALSE_FRIENDS)
+    prep = _prepare(text, _FALSE_FRIENDS, negate_on)
     if prep is None:
         return result
     text, idx, _, _, negations = prep
@@ -663,6 +719,15 @@ def _custom_regex(word: str):
 def find_custom_split(text: str, words: list) -> dict:
     """Like find_custom, but split into {"contains": {...}, "traces": {...}}.
     Negated phrases ("senza pomodoro") are not counted."""
+    return _custom_split(text, words, negate_on=True)
+
+
+def find_custom_quoted(text: str, words: list) -> dict:
+    """find_custom_split with negation OFF (for the second look's quotes)."""
+    return _custom_split(text, words, negate_on=False)
+
+
+def _custom_split(text: str, words: list, negate_on: bool) -> dict:
     compiled, seen_groups = OrderedDict(), set()
     for word in words or []:
         key = _clean_word(word)
@@ -673,7 +738,7 @@ def find_custom_split(text: str, words: list) -> dict:
         if rx is not None:
             seen_groups.add(ident)
             compiled[key] = rx
-    prep = _prepare(text, _CUSTOM_FALSE_FRIENDS)
+    prep = _prepare(text, _CUSTOM_FALSE_FRIENDS, negate_on)
     if prep is None or not compiled:
         return {"contains": {}, "traces": {}}
     return _match(prep, compiled)
@@ -835,6 +900,52 @@ def _selftest() -> int:
     check("Ingredienti: cuscus di mais e riso, sale.", not_contains=["gluten"])
     # a real misread of "anidride solforosa"
     check("Ingredienti: Albicocche, conservante ANIDRIE SOLFOROSA", contains=["sulphites"])
+
+    # --- demo fixes (5 Dec, afternoon) ----------------------------------------------------
+    # 7. a negation must not hide an allergen that comes after " e / con / al / a digit / %"
+    r = check("Senza glutine e con latte.", contains=["milk"], not_contains=["gluten"], claims=1)
+    assert r["contains"]["milk"] == ["latte"], r; n += 1
+    check("cioccolato senza zucchero e nocciole 30%", contains=["nuts"])
+    check("Cioccolato senza zucchero e nocciole.", contains=["nuts"])          # not a pure allergen list
+    check("Senza glutine e latte intero, zucchero, sale.", contains=["milk"], not_contains=["gluten"])
+    check("Senza glutine ed uova fresche 20%.", contains=["eggs"], not_contains=["gluten"])
+    check("Senza zucchero aggiunto al latte intero.", contains=["milk"])
+    check("Senza glutine ai frutti di bosco e nocciole.", contains=["nuts"], not_contains=["gluten"])
+    check("Pasta senza glutine all'uovo.", contains=["eggs"], not_contains=["gluten"])
+    check("Gluten free with milk chocolate.", contains=["milk"], not_contains=["gluten"])
+    check("Free from gluten and made with milk.", contains=["milk"], not_contains=["gluten"])
+    check("Senza glutine 100% latte.", contains=["milk"], not_contains=["gluten"])
+    check("Senza glutine e lattosio, con uova.", contains=["milk", "eggs"], not_contains=["gluten"])
+    # ... but a pure list of allergen words that ends the sentence is still a claim
+    for claim, keys in (("Senza latte, derivati del latte e glutine.", ["milk", "gluten"]),
+                        ("Non contiene glutine, latte o uova.", ["gluten", "milk", "eggs"]),
+                        ("Senza: glutine, lattosio.", ["gluten", "milk"]),
+                        ("Senza glutine e latte.", ["gluten", "milk"]),
+                        ("Prodotto senza glutine e senza lattosio.", ["gluten", "milk"]),
+                        ("Free from gluten, milk and eggs.", ["gluten", "milk", "eggs"]),
+                        ("Senza latte e derivati.", ["milk"]),
+                        ("Senza uova e latte\nIngredienti: farina di riso, zucchero.", ["eggs", "milk"])):
+        r = check(claim, not_contains=keys, claims=1)
+        assert not r["contains"], r; n += 1
+    # the second look's quotes are matched with negation OFF
+    q = find_allergens_quoted("Senza glutine e con latte . senza nocciole")
+    assert {"gluten", "milk", "nuts"} <= set(q["contains"]), q; n += 1
+    q = find_allergens_quoted("burro di cacao . può contenere tracce di latte")
+    assert "milk" not in q["contains"] and "milk" in q["traces"], q; n += 1
+    assert "tomato" in find_custom_quoted("senza pomodoro", ["tomato"])["contains"]; n += 1
+    assert "tomato" not in find_custom_split("senza pomodoro", ["tomato"])["contains"]; n += 1
+    # 8. "farina 00" is soft-wheat flour
+    for word in ("farina 00", "Farina 0", "farina tipo 00", "FARINA TIPO 0", "farina di tipo 00"):
+        check("Ingredienti: " + word + ", acqua, sale.", contains=["gluten"])
+    check("Ingredienti: farina di riso, acqua.", not_contains=["gluten"])
+    check("Ingredienti: farina di mais 00, acqua.", not_contains=["gluten"])
+    # 9. surimi and fish named by species
+    for word in ("surimi", "nasello", "orata", "aringa", "aringhe", "gallinella", "merluzzo", "tonno",
+                 "salmone", "acciughe", "alici", "sgombro", "sardine", "branzino", "spigola", "platessa",
+                 "pangasio", "trota", "baccalà", "stoccafisso"):
+        check("Ingredienti: " + word + ", olio, sale.", contains=["fish"])
+    check("Ingredienti: pesca, pesche, zucchero.", not_contains=["fish"])
+    check("Ingredienti: purea di pesca 40%, zucchero. Pesca sostenibile.", not_contains=["fish"])
 
     # traces
     check("Ingredients: sugar, cocoa. May contain traces of milk and nuts.",

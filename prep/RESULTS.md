@@ -93,3 +93,18 @@ Model: `OpenVINO/Qwen3-4B-int4-ov` (Intel's ready-made file, 2.1 GB, with `/no_t
 1. **The NPU runs the model but its answers are broken** with this file. The same file answers well on the CPU and GPU, so the problem is the NPU, most likely how the file is compressed: the NPU wants a different kind of 4-bit compression. Fix (not tried): convert the original Qwen ourselves with symmetric, channel-wise int4 (`optimum-cli export openvino --weight-format int4 --sym --group-size -1`), an ~8 GB download plus about 30 minutes.
 2. **LM Studio is faster than OpenVINO on the GPU** for this job on this laptop, so the build keeps LM Studio.
 3. Lesson for the app: the number check alone let junk through (4 of the broken NPU answers "passed" because they had no digits). LM Studio never produced junk in 42 answers, but a stricter check would also reject empty, `<think>` and non-English text. **Done, 5 Dec:** `coach.what_is_wrong` also rejects empty, tags and markup, other alphabets, under 4 or over 40 words, and repetition. Tested with `prep/test_coach_check.py` on today's real output: 58/58 good lines accepted, 12/12 broken or number lines rejected. With the app's summary code and Qwen 2.5 in LM Studio: 21/21 still pass on the first try.
+
+## Vision-language model: Qwen3-VL-4B in LM Studio, 5 Dec 2026 11:55 (script `prep/vlm_smoke.py`)
+File: `lmstudio-community/Qwen3-VL-4B-Instruct-GGUF`, Q4_K_M (2.50 GB) + vision part mmproj F16 (0.84 GB); LM Studio shows 3.33 GB loaded, context 8192. Downloaded straight from Hugging Face (LM Studio's catalogue was rate-limited at the venue).
+Test: `bus.jpg` (810×1080), prompt "Describe this photo in one sentence, then list the objects you see.", temperature 0, max 120 output tokens. 3 runs.
+
+| Run | Seconds | Prompt tokens (photo + text) | Output tokens |
+|---|---|---|---|
+| 1 (cold) | 10.79 | 874 | 120 |
+| 2 | 4.42 | 874 | 120 |
+| 3 | 4.39 | 874 | 120 |
+
+- **About 4.4 s per photo once warm**, for ~874 input tokens and 120 output tokens. One photo costs ~1,000 tokens.
+- The answer was cut at 120 tokens: shorter answers (or JSON) will be faster.
+- Quality: read the text on the bus ("EMT MADRID", "cero emisiones") correctly, but said "two men": check the people count against YOLO on the same photo before trusting VLM counts. **Counts should come from the detector or the code, not the VLM.**
+- Not measured yet: RAM of the LM Studio process, which chip it ran on (GPU or CPU), speed with a smaller image.

@@ -160,5 +160,5 @@ No idea slides were given for Sustainability (only this intro slide, in both the
 1. (Answered: the Technical Quality slide is in the Drive deck, copied above.)
 2. 90 points are listed: is the VLM bonus the other 10? Does it apply to every track?
 3. Deliverables: slides format, repo required? Pitch length and Q&A?
-4. May we use code written before the event?
+4. (Answered 5 Dec ~12:15, told to Arif: **yes, code written before today is allowed.**)
 5. Must we pick one track, and do we tell them which?

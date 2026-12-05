@@ -318,15 +318,24 @@ def build() -> gr.Blocks:
         outs = [card, audio, numbers, transcript, reasons]
         ins = [image, profile, custom, speak_on]
         def _busy():
-            return _card("busy", "", ["Reading the label on this laptop…"],
-                         ["Usually about 5 seconds."])
-        # the "Reading…" card appears at once (not queued), then the check runs.
-        # (No inputs on purpose: with queue=False the photo is not always sent along.)
-        button.click(_busy, outputs=card, queue=False, show_progress="hidden").then(
-            run_check, inputs=ins, outputs=outs, show_progress="hidden")
-        # any new photo (uploaded OR taken with the webcam) is checked straight away
-        image.change(_busy, outputs=card, queue=False, show_progress="hidden").then(
-            run_check, inputs=ins, outputs=outs, show_progress="hidden")
+            return (_card("busy", "", ["Reading the label on this laptop…"], ["Usually 5 to 12 seconds."]),
+                    gr.update(interactive=False))
+
+        def _ready():
+            return gr.update(interactive=True)
+        # One upload = one check. A new photo (uploaded OR taken with the webcam) is checked straight
+        # away; the button only re-checks when pressed. Both triggers share ONE listener, so Gradio's
+        # trigger_mode="always_last" applies to both: while a check runs, a second trigger is not
+        # started in parallel, only the latest one runs after it (a newer photo is never skipped).
+        # The button is also greyed out while a check runs, so pressing it right after an upload
+        # cannot queue a duplicate check; concurrency_limit=1 keeps the model to one check at a time.
+        # The "Reading…" card appears at once (not queued). No inputs on purpose: with queue=False
+        # the photo is not always sent along.
+        gr.on([image.change, button.click], _busy, outputs=[card, button], queue=False,
+              show_progress="hidden")
+        gr.on([image.change, button.click], run_check, inputs=ins, outputs=outs, show_progress="hidden",
+              trigger_mode="always_last", concurrency_limit=1, concurrency_id="labelguard_check").then(
+            _ready, outputs=button, queue=False, show_progress="hidden")   # .then runs even after an error
         # the profile is saved whenever it changes, and loaded when the page opens
         profile.input(save_profile, inputs=[profile, custom], outputs=saved_note, show_progress="hidden")
         custom.blur(save_profile, inputs=[profile, custom], outputs=saved_note, show_progress="hidden")

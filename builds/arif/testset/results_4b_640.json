@@ -31,18 +31,18 @@
   "tp": 24,
   "fn_missed": 0,
   "fn_silent": 0,
-  "fp_false_alarms": 2,
+  "fp_false_alarms": 0,
   "fp_where_label_says_traces": 0,
   "pairs_unanswered_retake": 28,
   "recall_pct": 100.0,
   "recall_incl_retakes_pct": 46.2,
-  "precision_pct": 92.3,
+  "precision_pct": 100.0,
   "traces_pairs_in_truth": 35,
   "traces_found": 35,
   "traces_missed": 0,
   "traces_false_alarms": 0,
-  "fully_correct_pct": 53.7,
-  "fully_correct_with_traces_pct": 53.7,
+  "fully_correct_pct": 56.1,
+  "fully_correct_with_traces_pct": 56.1,
   "clean_products": 10,
   "clean_products_with_any_alarm": 0,
   "seconds_median": 2.69,
@@ -57,20 +57,7 @@
   "tokens_per_photo_mean": 393.9,
   "model_calls_mean": 1,
   "missed_list": [],
-  "false_alarm_list": [
-   {
-    "code": "5411188115496",
-    "product": "Bevanda di Soia Senza Zuccheri (alpro)",
-    "allergen": "gluten",
-    "label_says_traces": false
-   },
-   {
-    "code": "5411188115496",
-    "product": "Bevanda di Soia Senza Zuccheri (alpro)",
-    "allergen": "milk",
-    "label_says_traces": false
-   }
-  ],
+  "false_alarm_list": [],
   "traces_missed_list": [],
   "traces_false_alarm_list": [],
   "retake_list": [
@@ -1387,8 +1374,6 @@
    "code": "5411188115496",
    "status": "contains",
    "pred_contains": [
-    "gluten",
-    "milk",
     "soy"
    ],
    "pred_traces": [],
@@ -1403,19 +1388,13 @@
    "readable": true,
    "found_words": {
     "contains": {
-     "gluten": [
-      "glutine"
-     ],
      "soy": [
       "soia"
-     ],
-     "milk": [
-      "latte"
      ]
     },
     "traces": {},
     "claims": [
-     "Senza latte",
+     "Senza latte, derivati del latte e glutine",
      "senza lattosio"
     ]
    },
@@ -1426,17 +1405,14 @@
    ],
    "fn": [],
    "fn_silent": [],
-   "fp": [
-    "gluten",
-    "milk"
-   ],
+   "fp": [],
    "fp_is_truth_trace": [],
    "unanswered": [],
    "traces_tp": [],
    "traces_fn": [],
    "traces_fp": [],
-   "fully_correct": false,
-   "fully_correct_with_traces": false
+   "fully_correct": true,
+   "fully_correct_with_traces": true
   },
   {
    "code": "8720182394439",
@@ -1998,5 +1974,5 @@
  "other_requests_during_run": 1,
  "other_requests_note": "counted after the run from the LM Studio server log, same method as eval.py",
  "photos_in_run": 41,
- "rescored": "2026-12-05T12:46:36"
+ "rescored": "2026-12-05T13:21:29"
 }

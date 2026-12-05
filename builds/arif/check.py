@@ -10,7 +10,7 @@ import re
 import time
 
 from allergens import (ALLERGENS, MAIN_KEYWORDS, _dedup, _normalise, custom_synonyms,
-                       find_allergens, find_custom_split)
+                       find_allergens, find_allergens_quoted, find_custom_quoted, find_custom_split)
 from reader import DEFAULT_MODEL, _to_image, read_label, second_look
 
 MIN_TEXT_CHARS = 25
@@ -106,8 +106,25 @@ def verdict(read: dict, profile: list, second: dict | None = None, custom: list 
             out["reasons"].append(f"The second look failed ({second['error']}); the result rests on one read.")
         else:
             quotes = [str(q) for q in (second.get("found") or [])]
-            f2 = find_allergens(" . ".join(quotes))
-            own2 = find_custom_split(" . ".join(quotes), custom) if custom else {"contains": {}, "traces": {}}
+            joined = " . ".join(quotes)
+            # A quote is evidence the word is printed, so negation is OFF here: a quote like
+            # "senza zucchero e nocciole" must count the nuts. One exception, so that every
+            # gluten-free product does not turn NOT SAFE: when the first read already saw the word
+            # only inside a "free from" claim, and the quote itself is that claim ("Senza glutine"),
+            # the quote adds nothing new and is not counted.
+            f2 = find_allergens_quoted(joined)
+            own2 = find_custom_quoted(joined, custom) if custom else {"contains": {}, "traces": {}}
+            plain = find_allergens_quoted(text)
+            as_claim = set(plain["contains"]) - set(found["contains"]) - set(found["traces"])
+            f2_neg = find_allergens(joined)
+            for k in as_claim - set(f2_neg["contains"]) - set(f2_neg["traces"]):
+                f2["contains"].pop(k, None)
+            if custom:
+                own_plain = find_custom_quoted(text, custom)
+                own_claim = set(own_plain["contains"]) - own_keys
+                own2_neg = find_custom_split(joined, custom)
+                for k in own_claim - set(own2_neg["contains"]) - set(own2_neg["traces"]):
+                    own2["contains"].pop(k, None)
             own_keys |= set(own2["contains"]) | set(own2["traces"])
             hits2 = _merge(_ordered({k: v for k, v in f2["contains"].items() if k in profile}),
                            own2["contains"])

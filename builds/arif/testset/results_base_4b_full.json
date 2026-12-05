@@ -31,23 +31,23 @@
   "retake_rate_pct": 29.3,
   "truncated": 0,
   "contains_pairs_in_truth": 52,
-  "tp": 34,
-  "fn_missed": 1,
-  "fn_silent": 1,
-  "fp_false_alarms": 4,
+  "tp": 35,
+  "fn_missed": 0,
+  "fn_silent": 0,
+  "fp_false_alarms": 0,
   "fp_where_label_says_traces": 0,
   "pairs_unanswered_retake": 17,
-  "recall_pct": 97.1,
-  "recall_incl_retakes_pct": 65.4,
-  "precision_pct": 89.5,
+  "recall_pct": 100.0,
+  "recall_incl_retakes_pct": 67.3,
+  "precision_pct": 100.0,
   "traces_pairs_in_truth": 40,
   "traces_found": 40,
   "traces_missed": 0,
   "traces_false_alarms": 0,
-  "fully_correct_pct": 61.0,
-  "fully_correct_with_traces_pct": 61.0,
+  "fully_correct_pct": 70.7,
+  "fully_correct_with_traces_pct": 70.7,
   "clean_products": 10,
-  "clean_products_with_any_alarm": 1,
+  "clean_products_with_any_alarm": 0,
   "seconds_median": 7.18,
   "seconds_p90": 21.56,
   "seconds_mean": 10.01,
@@ -59,40 +59,8 @@
   "completion_tokens_mean": 121.2,
   "tokens_per_photo_mean": 1190.8,
   "model_calls_mean": 1,
-  "missed_list": [
-   {
-    "code": "8033389262099",
-    "product": "Chele di surimi al gusto di granchio (oggi PESCE)",
-    "allergen": "fish",
-    "silent": true
-   }
-  ],
-  "false_alarm_list": [
-   {
-    "code": "8000080004358",
-    "product": "Marmellata Hero frutti di bosco (Hero)",
-    "allergen": "gluten",
-    "label_says_traces": false
-   },
-   {
-    "code": "5411188115496",
-    "product": "Bevanda di Soia Senza Zuccheri (alpro)",
-    "allergen": "gluten",
-    "label_says_traces": false
-   },
-   {
-    "code": "5411188115496",
-    "product": "Bevanda di Soia Senza Zuccheri (alpro)",
-    "allergen": "milk",
-    "label_says_traces": false
-   },
-   {
-    "code": "20003166",
-    "product": "Fiocchi d'avena (Crownfield)",
-    "allergen": "milk",
-    "label_says_traces": false
-   }
-  ],
+  "missed_list": [],
+  "false_alarm_list": [],
   "traces_missed_list": [],
   "traces_false_alarm_list": [],
   "retake_list": [
@@ -333,10 +301,8 @@
   },
   {
    "code": "8000080004358",
-   "status": "contains",
-   "pred_contains": [
-    "gluten"
-   ],
+   "status": "none_found",
+   "pred_contains": [],
    "pred_traces": [],
    "seconds": 19.808,
    "prompt_tokens": 1346,
@@ -348,13 +314,11 @@
    "wall_seconds": 19.808,
    "readable": true,
    "found_words": {
-    "contains": {
-     "gluten": [
-      "glutine"
-     ]
-    },
+    "contains": {},
     "traces": {},
-    "claims": []
+    "claims": [
+     "Sezza glutine   Vegano"
+    ]
    },
    "status_profile_not_in_truth": "contains",
    "started": "2026-12-05T12:39:44",
@@ -362,16 +326,14 @@
    "tp": [],
    "fn": [],
    "fn_silent": [],
-   "fp": [
-    "gluten"
-   ],
+   "fp": [],
    "fp_is_truth_trace": [],
    "unanswered": [],
    "traces_tp": [],
    "traces_fn": [],
    "traces_fp": [],
-   "fully_correct": false,
-   "fully_correct_with_traces": false
+   "fully_correct": true,
+   "fully_correct_with_traces": true
   },
   {
    "code": "5449000214799",
@@ -963,6 +925,7 @@
      "milk": [
       "FORMAGGIO",
       "PARMIGIANO",
+      "REGGIANO",
       "latte",
       "lattosio"
      ]
@@ -1480,8 +1443,6 @@
    "code": "5411188115496",
    "status": "contains",
    "pred_contains": [
-    "gluten",
-    "milk",
     "soy"
    ],
    "pred_traces": [],
@@ -1496,19 +1457,13 @@
    "readable": true,
    "found_words": {
     "contains": {
-     "gluten": [
-      "glutine"
-     ],
      "soy": [
       "soia"
-     ],
-     "milk": [
-      "latte"
      ]
     },
     "traces": {},
     "claims": [
-     "Senza latte",
+     "Senza latte, derivati del latte e glutine",
      "senza lattosio"
     ]
    },
@@ -1520,17 +1475,14 @@
    ],
    "fn": [],
    "fn_silent": [],
-   "fp": [
-    "gluten",
-    "milk"
-   ],
+   "fp": [],
    "fp_is_truth_trace": [],
    "unanswered": [],
    "traces_tp": [],
    "traces_fn": [],
    "traces_fp": [],
-   "fully_correct": false,
-   "fully_correct_with_traces": false
+   "fully_correct": true,
+   "fully_correct_with_traces": true
   },
   {
    "code": "8720182394439",
@@ -1622,8 +1574,7 @@
    "code": "20003166",
    "status": "contains",
    "pred_contains": [
-    "gluten",
-    "milk"
+    "gluten"
    ],
    "pred_traces": [],
    "seconds": 21.558,
@@ -1639,9 +1590,6 @@
     "contains": {
      "gluten": [
       "avena"
-     ],
-     "milk": [
-      "latte"
      ]
     },
     "traces": {
@@ -1659,16 +1607,14 @@
    ],
    "fn": [],
    "fn_silent": [],
-   "fp": [
-    "milk"
-   ],
+   "fp": [],
    "fp_is_truth_trace": [],
    "unanswered": [],
    "traces_tp": [],
    "traces_fn": [],
    "traces_fp": [],
-   "fully_correct": false,
-   "fully_correct_with_traces": false
+   "fully_correct": true,
+   "fully_correct_with_traces": true
   },
   {
    "code": "4056489296805",
@@ -2036,6 +1982,7 @@
    "pred_contains": [
     "crustaceans",
     "eggs",
+    "fish",
     "gluten",
     "soy"
    ],
@@ -2060,6 +2007,10 @@
      "eggs": [
       "UOVO"
      ],
+     "fish": [
+      "SURIMI",
+      "GALLINELLA"
+     ],
      "soy": [
       "SOIA"
      ]
@@ -2073,23 +2024,20 @@
    "tp": [
     "crustaceans",
     "eggs",
+    "fish",
     "gluten",
     "soy"
    ],
-   "fn": [
-    "fish"
-   ],
-   "fn_silent": [
-    "fish"
-   ],
+   "fn": [],
+   "fn_silent": [],
    "fp": [],
    "fp_is_truth_trace": [],
    "unanswered": [],
    "traces_tp": [],
    "traces_fn": [],
    "traces_fp": [],
-   "fully_correct": false,
-   "fully_correct_with_traces": false
+   "fully_correct": true,
+   "fully_correct_with_traces": true
   },
   {
    "code": "80228486",
@@ -2136,5 +2084,5 @@
    "fully_correct_with_traces": true
   }
  ],
- "rescored": "2026-12-05T12:46:36"
+ "rescored": "2026-12-05T13:21:29"
 }

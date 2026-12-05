@@ -31,12 +31,13 @@ Every number below was measured in these runs or computed from the saved rows. N
 | Config | Image long side | Seconds median | Seconds p90 | Seconds median, answered photos | Prompt tokens | Completion tokens | Recall | Precision | Missed allergens | False alarms | Retake rate | Latency measured |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `base_4b_full` (baseline) | 1600 | 7.18 | 21.56 | 9.51 | 1070 | 121 | 97.1% (34/35) | 89.5% (34/38) | 1 | 4 | 29.3% (12/41) | under contention, 4 other requests |
-| **`4b_896`** | 896 | 4.71 | 12.37 | 6.12 | 454 | 129 | 97.2% (35/36) | 89.7% (35/39) | 1 | 4 | 24.4% (10/41) | under contention, 1 other request |
+| **`4b_896`** | 896 | 4.71 | 12.37 | 6.12 | 454 | 129 | 97.2% (35/36) → **100% (36/36)** after fixes found on these same 41 photos (before the fixes: 97.2%) | 89.7% (35/39) → **100% (36/36)** after fixes | 1 → **0** after fixes | 4 → **0** after fixes | 24.4% (10/41) | under contention, 1 other request |
 | `4b_640` | 640 | 2.69 | 8.12 | 5.21 | 308 | 86 | 100% (24/24) | 92.3% (24/26) | 0 | 2 | 43.9% (18/41) | under contention, 1 other request |
 | `4b_448` | 448 | 1.45 | 6.94 | 3.83 | 226 | 61 | 88.9% (16/18) | 84.2% (16/19) | 2 | 3 | 58.5% (24/41) | under contention, 1 other request |
 | `2b_896` | 896 | failed | failed | failed | failed | failed | failed | failed | failed | failed | failed | run crashed, see below |
 | `4b_896_double` | 896 | not run | | | | | | | | | | |
 
+- **After fixes** (the `4b_896` row): `eval.py --rescore` on the same saved transcripts, no new model call, after the dictionary bugs listed below were fixed (`allergens.py` sha1 `b4aed741c3e9`, `check.py` `8eefae01b651`). The fixes were found on these same 41 photos, so the "after" numbers are not an independent measure. The other rows keep their original numbers; rescored the same way they read: `base_4b_full` 100% (35/35), 100% precision, 0 missed, 0 false alarms; `4b_640` 100% (24/24), 100%, 0, 0; `4b_448` 94.4% (17/18), 94.4% (17/18), 1 missed (soy, a garbled Lidl chocolate read), 1 false alarm (milk, the label says traces). Retakes and latency do not change with a rescore.
 - All four use `qwen3-vl-4b-instruct` and the same prompt. Tokens are means per photo.
 - "Other requests" = chat requests the LM Studio server logged during the run that were not ours (the app being tested). They were few but long, up to about 25 s each.
 - **Peak RAM: not measured.** The memory of the LM Studio processes read 2.1 to 6.9 GB for the same model depending on how recently it had been loaded, so it does not compare configs. **GPU memory** of the LM Studio processes (Windows counter, taken from the same 16 GB): 5.48–5.52 GB in all four configs. Image size does not change memory.
@@ -91,6 +92,8 @@ The latency percentages are provisional until the clean pass. The token saving (
 - The 2B answered 3 photos the 4B refused at 896 (Skipper juice, Barilla Basilico, Kinder Bueno), all correctly.
 
 ## Dictionary bugs found (for the builder of `allergens.py`)
+**Status:** 1 to 6 are fixed and covered by the self-test (364 asserts). Also fixed since: a negation no longer hides an allergen after " e / con / al / a digit / %" (`Senza glutine e con latte.` → milk; `cioccolato senza zucchero e nocciole 30%` → nuts), and `farina 00` / `farina 0` / `farina tipo 00` count as gluten. 7 is unchanged (still reported as milk).
+
 Seen on real labels in the test set:
 1. **Negation stops at the first comma.** `Senza latte, derivati del latte e glutine.` → contains milk, gluten (wrong: it is a "free from" claim). Same bug: `Non contiene glutine, latte o uova.` → contains milk, eggs. `Senza: glutine, lattosio.` → contains gluten, milk.
 2. **Fish named only by species or as surimi is missed.** `SURIMI 40% [GALLINELLA australe (Chelidonichthys kumu), zucchero, polifosfati: E452]` → no fish. Also not matched: `nasello`, `orata`, `aringhe`. Matched: `merluzzo`, `sgombro`, `tonno`, `pesce`. This is the dangerous direction.

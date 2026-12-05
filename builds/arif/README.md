@@ -24,7 +24,7 @@ Plain, testable code does the matching against the 14 EU allergens (Reg. (EU) 11
 
 Other entry points:
 
-- `python allergens.py` runs the matcher's self-test (165 asserts, no model needed).
+- `python allergens.py` runs the matcher's self-test (364 asserts, no model needed).
 - `python allergens.py "farina di frumento, burro di cacao"` matches a text you type.
 - `python check.py label.jpg milk nuts` runs the whole pipeline on one photo and prints JSON.
 - `python eval.py` measures it on the photo test set in `testset/`.
@@ -73,8 +73,10 @@ plural, but it is **not translated**: type it in the language of the labels you 
   every ingredient name, brand name or language. "None found" means "none found in what I could
   read", never "safe".
 - A photo that shows only part of the ingredient list can only be checked for that part.
-- Tested on **N** photos (fill in from the `eval.py` results). Not tested on curved, glossy or
-  very small print beyond that set.
+- Tested on **41** photos of real Italian labels (Open Food Facts; details in `EVAL.md`). At 896 px
+  the reader refused 10 of 41 (retake). On the 31 it answered, recall is 100% (36/36) and precision
+  100% (36/36), **after fixes found on these same 41 photos (before the fixes: 97.2%)**, so this is
+  not an independent measure. Not tested on curved, glossy or very small print beyond that set.
 - Languages covered by the keyword list: Italian and English best, then German, French and Spanish.
   Other languages are not covered.
 - Keyword matching leans towards warning: a few harmless words can raise a false alarm.

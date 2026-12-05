@@ -286,7 +286,7 @@
     "contains": {},
     "traces": {},
     "claims": [
-     "SENZA GLUTINE\nMERSFRUCHTSÄFTKONZENTRATEN"
+     "SENZA GLUTINE"
     ]
    },
    "status_profile_not_in_truth": "none_found",
@@ -1831,5 +1831,5 @@
    "fully_correct_with_traces": false
   }
  ],
- "rescored": "2026-12-05T12:46:36"
+ "rescored": "2026-12-05T13:21:29"
 }
