@@ -142,10 +142,10 @@ from ultralytics import YOLO
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 def weights(name):
-    r"""SAFEPLATE_YOLO_DIR, else models\ next to this file, else ..\..\prep\models\.
+    r"""SAFEPLATE_YOLO_DIR, else models\ next to this file, else prep\models\ next to it (our hackathon laptop).
     Never downloads during the demo: a missing file stops the app with a clear message."""
     dirs = [os.environ.get("SAFEPLATE_YOLO_DIR", os.path.join(HERE, "models")),
-            os.path.join(HERE, "..", "..", "prep", "models")]
+            os.path.join(HERE, "prep", "models")]
     for d in dirs:
         p = os.path.abspath(os.path.join(d, name))
         if os.path.isfile(p):

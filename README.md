@@ -1,6 +1,8 @@
 # SafePlate · a local pacing coach for people with swallowing difficulties
 
-**Track:** Health (CaLLMe Champ, 5 Dec 2026) · **Status:** working prototype, built in one day · **Runs:** fully offline on a laptop CPU
+**Track:** Health (CaLLMe Champ, 5 Dec 2026) · **Status:** working prototype, built in one day · **Runs:** on the laptop, models included: no outside connection attempts in our logged runs (`evidence/`)
+
+**Team Token Mafia:** Ayşe Naz Karakuyu, Fakrul Islam (Arif), Uluhan Simsek
 
 ## Who it is for
 People with **dysphagia** (swallowing difficulty) who eat at home, often alone:
@@ -80,8 +82,7 @@ Today's help sits outside the meal: a printed sheet, a therapy session, a carer 
 From the repo root:
 ```
 python -m venv .venv
-.venv\Scripts\pip install -r builds\safeplate\requirements.txt
-cd builds\safeplate
+.venv\Scripts\pip install -r requirements.txt
 python bite_test.py --selftest      # pacing rules, no camera
 python plate.py --selftest          # plate rules + every model failure, no server
 python bite_test.py                 # the app: http://127.0.0.1:7860
@@ -89,7 +90,7 @@ python bite_test.py                 # the app: http://127.0.0.1:7860
 Needs:
 - **A vision model server:** Ollama with `gemma3:4b`, or LM Studio serving `qwen3-vl-4b-instruct`. With the default `SAFEPLATE_VLM=auto` the app uses Ollama if it is running with the model, otherwise LM Studio.
 - **LM Studio** with `qwen2.5-3b-instruct` for the kind sentence (optional: without it the code's own sentence is shown).
-- **`yolo11n.pt` and `yolo11n-pose.pt`** in `builds\safeplate\models\`, or `prep\models\`, or the folder in `SAFEPLATE_YOLO_DIR`. They are never downloaded during the demo: if they are missing the app stops and says where to put them.
+- **`yolo11n.pt` and `yolo11n-pose.pt`** in `models\` (next to the code), or the folder in `SAFEPLATE_YOLO_DIR`. They are never downloaded during the demo: if they are missing the app stops and says where to put them.
 
 | Setting (environment variable) | Default | Ayşe's laptop |
 |---|---|---|
@@ -99,7 +100,7 @@ Needs:
 | `SAFEPLATE_LM_VLM` · `SAFEPLATE_LLM` | `qwen3-vl-4b-instruct` · `qwen2.5-3b-instruct` | |
 | `SAFEPLATE_IMG_SIDE` | `896` (px, long side of the photo sent) | |
 | `SAFEPLATE_VLM_TIMEOUT` · `SAFEPLATE_LLM_TIMEOUT` | `180` · `30` s | |
-| `SAFEPLATE_YOLO_DIR` | `models\` next to the code, then `..\..\prep\models\` | |
+| `SAFEPLATE_YOLO_DIR` | `models\` next to the code | |
 | `SAFEPLATE_PORT` | `7860` | |
 | `SAFEPLATE_ALLOW_NET` | off (the offline guard is on) | |
 
@@ -122,3 +123,6 @@ PowerShell example for Ayşe's laptop: `$env:SAFEPLATE_LM_URL="http://127.0.0.1:
 - **From Arif's LabelGuard (Fakrul Islam):** never crash on a model problem, the second vision backend (LM Studio, OpenAI-compatible API, image downscaled before sending), tokens and seconds on every call, the offline voice, and the measurement script.
 - **From Uluhan's REACH (Uluhan Simsek):** the offline guard, and the "abstain, never guess" rule for the live detector.
 - The red team's top finding (liquid, firm and unknown textures got *OK*) is fixed in this merged build.
+
+## How we built it
+Each of us first built a solo version of a local health app; the team then chose SafePlate and merged the best parts of the other two into it. All three solo builds (Ayşe's SafePlate, Arif's LabelGuard allergen-label checker, Uluhan's REACH audio guidance) stay in this repo's history: tag [`solo-builds-2026-12-05`](../../tree/solo-builds-2026-12-05).

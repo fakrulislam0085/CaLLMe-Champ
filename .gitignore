@@ -1,27 +1,15 @@
+# secrets and local environments
 .env
 .env.*
 .venv/
 venv/
-node_modules/
 __pycache__/
 .pytest_cache/
-state/
 .DS_Store
 *.log
+state/
 
-# private: profiles real people (judges), stays out of the public repo
-docs/research.md
-
-# downloaded and exported model weights (big, re-downloadable)
-prep/models/
+# model weights: copy yolo11n.pt and yolo11n-pose.pt into models/ (never downloaded by the app)
+models/
 *.pt
 *.onnx
-*_openvino_model/
-
-# private: personal meeting notes, not for the public repo
-docs/meeting-cheatsheet.html
-docs/group-message.txt
-builds/*/models/
-
-# kick-off photos of the organisers' slides (people in frame): keep out of the public repo
-docs/kickoff-photos/

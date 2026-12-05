@@ -1,4 +1,4 @@
-"""SafePlate - offline proof. Graft from Uluhan's REACH (builds/uluhan/offline_guard.py), reused as-is
+"""SafePlate - offline proof. Graft from Uluhan's REACH (his offline_guard.py, in this repo's history at tag solo-builds-2026-12-05), reused as-is
 in its core: every non-local DNS lookup or connection is blocked and logged.
 
 Two ways to use it:

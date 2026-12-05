@@ -1,6 +1,6 @@
 """SafePlate - offline spoken reminders.
 
-Graft from Arif's LabelGuard (builds/arif/speak.py): the Windows built-in System.Speech
+Graft from Arif's LabelGuard (his speak.py, in this repo's history at tag solo-builds-2026-12-05): the Windows built-in System.Speech
 synthesiser through PowerShell, cached by text. Nothing is downloaded, nothing leaves the laptop.
 SafePlate adds say(): plays in a background thread and never blocks the live loop; if a sentence
 is already being spoken, the new one is skipped (no queue of stale reminders).
